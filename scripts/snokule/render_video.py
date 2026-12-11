@@ -1,0 +1,66 @@
+"""Render den aktive snøkulescenen til H.264/MP4."""
+
+import argparse
+import sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+import bpy
+
+
+def render_video(scene, output, device):
+    output = output.resolve()
+    if output.suffix.lower() != ".mp4":
+        raise ValueError("Velg et filnavn som ender på .mp4.")
+    if output.exists():
+        raise FileExistsError(output)
+    output.parent.mkdir(parents=True, exist_ok=True)
+
+    scene.cycles.device = "CPU"
+    if device == "CUDA":
+        preferences = bpy.context.preferences.addons["cycles"].preferences
+        preferences.compute_device_type = "CUDA"
+        preferences.refresh_devices()
+        cuda_devices = [item for item in preferences.devices if item.type == "CUDA"]
+        if not cuda_devices:
+            raise RuntimeError("Ingen CUDA-enhet funnet. Bruk --enhet CPU.")
+        for item in preferences.devices:
+            item.use = item.type == "CUDA"
+        scene.cycles.device = "GPU"
+
+    render = scene.render
+    render.resolution_percentage = 60
+    render.image_settings.media_type = "VIDEO"
+    render.ffmpeg.format = "MPEG4"
+    render.ffmpeg.codec = "H264"
+    render.ffmpeg.constant_rate_factor = "HIGH"
+    render.ffmpeg.audio_codec = "NONE"
+    scene.cycles.samples = 16
+    scene.cycles.use_adaptive_sampling = True
+    scene.cycles.adaptive_threshold = .12
+    scene.cycles.use_denoising = True
+
+    with TemporaryDirectory(prefix="snokule-render-", dir=output.parent) as folder:
+        render.filepath = str(Path(folder) / "snokule-")
+        result = bpy.ops.render.render(animation=True)
+        if "FINISHED" not in result:
+            raise RuntimeError(f"Videorenderingen ble avbrutt: {result}")
+        videos = list(Path(folder).glob("*.mp4"))
+        if len(videos) != 1 or videos[0].stat().st_size == 0:
+            raise RuntimeError("Blender produserte ikke én ferdig MP4-fil.")
+        if output.exists():
+            raise FileExistsError(output)
+        videos[0].rename(output)
+    print(f"Lagret video: {output}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("utdata", type=Path)
+    parser.add_argument("--enhet", choices=("CPU", "CUDA"), default="CPU")
+    args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+    render_video(bpy.context.scene, args.utdata, args.enhet)
+
+
+if __name__ == "__main__":
+    main()
