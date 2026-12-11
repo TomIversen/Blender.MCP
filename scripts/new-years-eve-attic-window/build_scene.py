@@ -98,7 +98,5 @@ for j,(pos,color,start,r) in enumerate(bursts):
 
 s.light("Blue dusk beyond the gable",(3,4,7),(0,7,-1),630,(.37,.55,1),8)
 s.light("Dim reflected light in the attic",(0,-2.3,2.9),(0,0,1.3),28,(.38,.47,.71),3)
-s.camera((0,-3.85,1.73),(0,6,1.96),lens=43)
-s.finish(ROOT/"scenes/new-years-eve-attic-window/new-years-eve-attic-window.blend",hero=35,end=96)
-
-
+s.camera((0,-3.85,2.07),(0,6,1.68),lens=43)
+s.finish(ROOT/"scenes/new-years-eve-attic-window/new-years-eve-attic-window-generated.blend",hero=28,end=96)

@@ -86,7 +86,7 @@ for i in range(11):
            (rng.uniform(.12,.24),rng.uniform(.10,.20),rng.uniform(.052,.095)),snow)
 
 s.group("The approaching gnome and bootprints")
-gx,gy=-1.72,2.91
+gx,gy=-2.48,2.34
 gz=ground(gx,gy)
 s.oval("Felt coat",(gx,gy,gz+.42),(.228,.172,.32),coat)
 for side in (-1,1):
@@ -103,4 +103,4 @@ for i in range(9):
 s.light("Low sunlight",(-6,-4,6),(0,1,0),820,(1,.63,.40),4)
 s.light("Blue fill over plateau",(6,6,7),(0,0,0),790,(.54,.72,1),7)
 s.camera((2.28,-5.62,1.50),(-.29,2.17,.57),lens=49)
-s.finish(ROOT/"scenes/christmas-bauble-mountain-plateau/christmas-bauble-mountain-plateau.blend",samples=56)
+s.finish(ROOT/"scenes/christmas-bauble-mountain-plateau/christmas-bauble-mountain-plateau-generated.blend",samples=56)

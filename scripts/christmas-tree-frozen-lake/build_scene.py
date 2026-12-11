@@ -93,4 +93,4 @@ for f,pos,target,lens in poses:
     key(cam,"location",f,pos)
     key(cam,"rotation_euler",f,(Vector(target)-Vector(pos)).to_track_quat("-Z","Y").to_euler())
     key(cam.data,"lens",f,lens)
-s.finish(ROOT/"scenes/christmas-tree-frozen-lake/christmas-tree-frozen-lake.blend",hero=89,end=96)
+s.finish(ROOT/"scenes/christmas-tree-frozen-lake/christmas-tree-frozen-lake-generated.blend",hero=89,end=96)

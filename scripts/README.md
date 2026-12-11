@@ -172,3 +172,30 @@ blender -b "scenes/barn-gnome-and-porridge/barn-gnome-and-porridge-generated.ble
 ```
 
 Set `BARN_GNOME_OUTPUT` to choose a different Blender file path.
+
+## Final seven winter scenes
+
+| Scene | Build script |
+| --- | --- |
+| Orange and Cloves | [`build_scene.py`](orange-and-cloves/build_scene.py) |
+| A Frozen Pond at Blue Hour | [`build_scene.py`](frozen-pond-blue-hour/build_scene.py) |
+| Polar Night at the Quay | [`build_scene.py`](polar-night-at-the-quay/build_scene.py) |
+| New Year's Eve from an Attic Window | [`build_scene.py`](new-years-eve-attic-window/build_scene.py) |
+| A Christmas Bauble on the Mountain Plateau | [`build_scene.py`](christmas-bauble-mountain-plateau/build_scene.py) |
+| The Christmas Tree on the Frozen Lake | [`build_scene.py`](christmas-tree-frozen-lake/build_scene.py) |
+| The Gnome's Christmas Workshop Beneath the Snow | [`build_scene.py`](gnomes-christmas-workshop-beneath-snow/build_scene.py) |
+
+These scripts use [shared scene primitives](scene_tools.py) and save a separate `-generated.blend` file by default. Set `BLENDER_SCENE_OUTPUT` to choose a new Blender file path. The scripts require only Blender and the files in this repository.
+
+Run these commands from the repository root. Change the scene folder and filename to render a different project. Omit the video command and the MP4 argument to verify a still-only scene.
+
+```powershell
+$scene = 'frozen-pond-blue-hour'
+$built = "scenes/$scene/$scene-generated"
+blender -b --factory-startup --python-exit-code 1 --python "scripts/$scene/build_scene.py"
+blender -b "$built.blend" --python-exit-code 1 --python scripts/render_scene.py -- "$built.png"
+blender -b "$built.blend" --python-exit-code 1 --python scripts/render_scene.py -- "$built.mp4" --device CUDA
+blender -b "$built.blend" --python-exit-code 1 --python scripts/verify_scene.py -- "$built.png" "$built.mp4"
+```
+
+The [shared renderer](render_scene.py) supports `--frame <number>` for PNGs. It uses the CPU by default. The [verification script](verify_scene.py) checks the camera, image dimensions, and the MP4's frame count, resolution, and frame rate.

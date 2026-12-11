@@ -184,5 +184,5 @@ s.light("Warm workshop fill",(1.35,-.40,2.17),(0,.6,1.17),151,(1,.55,.27),3)
 s.light("Cool sky across the spruce",(-3,-1,7),(0,0,2.60),725,(.46,.67,1),6)
 s.light("Warm reflection at snowy edge",(4,-4,4),(0,0,2.74),315,(1,.71,.54),5)
 s.camera((2.85,-12.1,6.65),(-.06,.28,2.91),ortho=8.85)
-s.finish(ROOT/"scenes/gnomes-christmas-workshop-beneath-snow/gnomes-christmas-workshop-beneath-snow.blend",
+s.finish(ROOT/"scenes/gnomes-christmas-workshop-beneath-snow/gnomes-christmas-workshop-beneath-snow-generated.blend",
          hero=5,end=96,samples=48)
