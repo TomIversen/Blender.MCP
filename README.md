@@ -14,6 +14,8 @@ The first finished scene is **Cabin in a Snow Globe**. A warmly lit cabin sits a
 
 **Parametric City** is a miniature urban model with three Geometry Nodes controls for grid size, building height, and park coverage. See the [scene guide](scenes/parametric-city/README.md), [Blender project](scenes/parametric-city/parametric-city.blend), and [still render](scenes/parametric-city/parametric-city.png).
 
+**Marble Run** follows a striped marble down a spiral and through a 13-domino chain reaction that rings a brass bell. See the [scene guide](scenes/marble-run/README.md), [Blender project](scenes/marble-run/marble-run.blend), and [animation with sound](scenes/marble-run/marble-run.mp4).
+
 ## Repository layout
 
 - [`scenes/`](scenes/) holds Blender projects, renders, and videos, one folder per scene.

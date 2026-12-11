@@ -53,3 +53,18 @@ blender -b "scenes/parametric-city/parametric-city-generated.blend" --python-exi
 ```
 
 The build writes to [`scenes/parametric-city/`](../scenes/parametric-city/). Set `PARAMETRIC_CITY_OUTPUT` to choose a different Blender file path.
+
+## Marble Run
+
+- [`build_scene.py`](marble-run/build_scene.py) builds the spiral, marble, dominoes, and bell, then animates the seven-second chain reaction.
+- [`synthesize_audio.py`](marble-run/synthesize_audio.py) generates rail taps, domino impacts, and bell tones at the animation cue frames. The build script packs the sound into the Blender file.
+- [`render_scene.py`](marble-run/render_scene.py) renders a PNG or an MP4 with AAC audio. Add `--device CUDA` to use a compatible GPU.
+- [`verify_scene.py`](marble-run/verify_scene.py) checks the animation cues and sound. Add `--video <path>` to check an exported MP4.
+
+```powershell
+blender -b --factory-startup --python-exit-code 1 --python scripts/marble-run/build_scene.py
+blender -b "scenes/marble-run/marble-run-generated.blend" --python-exit-code 1 --python scripts/marble-run/render_scene.py -- "scenes/marble-run/marble-run-generated.png"
+blender -b "scenes/marble-run/marble-run-generated.blend" --python-exit-code 1 --python scripts/marble-run/render_scene.py -- "scenes/marble-run/marble-run-generated.mp4"
+```
+
+Set `MARBLE_RUN_OUTPUT` to choose a different Blender file path.
