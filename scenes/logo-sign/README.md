@@ -2,7 +2,7 @@
 
 An original **BLENDER.MCP** wordmark made from cyan and amber neon tubes mounted in brushed-aluminum channels. The sign sits in a dark enamel housing with recessed fasteners. Over four seconds, the two lighting circuits flicker on in sequence and settle at full power.
 
-<img src="blender-mcp-sign.png" alt="The BLENDER.MCP sign lit in cyan and amber neon" width="640">
+<img src="blender-mcp-sign.png" alt="The BLENDER.MCP sign lit in cyan and amber neon" width="320">
 
 [Blender project](blender-mcp-sign.blend) · [Still render](blender-mcp-sign.png) · [Power-on animation](blender-mcp-sign.mp4)
 

@@ -2,7 +2,7 @@
 
 An open matchbox drawer holds a miniature café with a tiled espresso counter, two bistro tables, coffee cups, pastries, and plants. A glowing matchstick serves as the streetlamp outside.
 
-<img src="matchbox-cafe.png" alt="A miniature caf&#233; in an open matchbox with a glowing matchstick streetlamp" width="640">
+<img src="matchbox-cafe.png" alt="A miniature caf&#233; in an open matchbox with a glowing matchstick streetlamp" width="320">
 
 [Blender project](matchbox-cafe.blend) · [Still render](matchbox-cafe.png)
 
