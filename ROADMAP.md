@@ -10,6 +10,7 @@
 | [Parametric City](scenes/parametric-city/) | Use Geometry Nodes to control the number of blocks, building height, and amount of green space. | Complete |
 | [Marble Run](scenes/marble-run/) | A marble rolls down a spiral, knocks over dominoes, and rings a bell. | Complete |
 | [Room from a Sketch](scenes/room-from-sketch/) | Turn a hand-drawn floor plan into a furnished room that can be viewed from several camera angles. | Complete |
+| [Santa's Emergency Landing](scenes/santas-emergency-landing/) | Santa digs out a stranded sleigh while the reindeer sits on a gift. The sleigh breaks loose and slides downhill. | Complete |
 
 ## New scene ideas
 
@@ -27,7 +28,6 @@
 | A Christmas Bauble on the Mountain Plateau | Set a large, glossy glass bauble halfway into the snow in an open mountain landscape. Let it reflect the mountains and sky, with a small gnome walking toward it. From a low camera angle, the bauble fills much of the frame, while just a few footprints break up the snow. | Idea |
 | Christmas Mail in a Snowstorm | A gnome on skis stops at a red mailbox to deliver a letter. A lamp on the post catches the snow blowing sideways, and the ski tracks gradually disappear behind the gnome. In a short animation, the letter can nearly blow away before the gnome gets it into the slot. | Idea |
 | The Christmas Tree on the Frozen Lake | Place a decorated tree alone on the ice, with a dark forest in the background. Warm lights reflect in the bare patches of ice between the snow, and a red bauble has rolled all the way to the shore. The camera can start close to the bauble and glide low over the ice until the whole tree comes into view. | Idea |
-| Santa's Emergency Landing | Set the sleigh at an angle in a snowdrift, with presents scattered along the drag marks. Santa digs around the runner while a reindeer lies on top of a present. In an animation, the sleigh can break loose just as Santa leans on the shovel and slide about a meter farther downhill. | Idea |
 | The Gnome's Christmas Workshop Beneath the Snow | A little workshop sits beneath the roots of a large spruce. Above ground, only a brass chimney, footprints, and a round door with a Christmas wreath are visible. Show the scene as a cutaway through the ground so the gnome can be seen painting a wooden train at the workbench while finished presents pile up along the wall. In a short animation, the train can make its first test run around the workshop as smoke rises from the chimney in the snow. | Idea |
 
 <details>
@@ -41,5 +41,6 @@
 | Parametric City | Build a stylized city in Geometry Nodes with three controls for block count, building height, and the amount of green space. Keep the same angled camera view while going from a low-rise neighborhood with parks to a denser city center. The result is a scene you can explore directly in Blender. |
 | Marble Run | Start close to a shiny marble as it is released down a spiral. The camera follows it onto a straight section, where it topples a row of dominoes. The last domino triggers a small bell. Wood, metal, and subtle vibrations in the track can make the animation feel more physical. |
 | Room from a Sketch | Use a hand-drawn floor plan to place the walls, doors, windows, and furniture. Set up one camera angle from the doorway to show how the room feels, and one from above so it is easy to compare with the sketch. Use daylight from the window to show how the furniture arrangement affects how bright the room feels. |
+| Santa's Emergency Landing | Set the sleigh at an angle in a snowdrift, with presents scattered along the drag marks. Santa digs around the runner while a reindeer lies on top of a present. In an animation, the sleigh can break loose just as Santa leans on the shovel and slide about a meter farther downhill. |
 
 </details>

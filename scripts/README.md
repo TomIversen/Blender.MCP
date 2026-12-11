@@ -84,3 +84,17 @@ blender -b "scenes/room-from-sketch/reading-room-generated.blend" --python-exit-
 ```
 
 Set `ROOM_SKETCH_OUTPUT` to choose a different Blender file path.
+
+## Santa's Emergency Landing
+
+- [`build_scene.py`](santas-emergency-landing/build_scene.py) builds the snowy diorama, its characters, and the six-second sleigh release animation.
+- [`render_scene.py`](santas-emergency-landing/render_scene.py) writes a PNG or MP4. Add `--device CUDA` to use a compatible GPU, or `--frame <number>` to pick a different still.
+- [`verify_scene.py`](santas-emergency-landing/verify_scene.py) checks the release timing, sleigh displacement, and optional video.
+
+```powershell
+blender -b --factory-startup --python-exit-code 1 --python scripts/santas-emergency-landing/build_scene.py
+blender -b "scenes/santas-emergency-landing/santas-emergency-landing-generated.blend" --python-exit-code 1 --python scripts/santas-emergency-landing/render_scene.py -- "scenes/santas-emergency-landing/santas-emergency-landing-generated.png"
+blender -b "scenes/santas-emergency-landing/santas-emergency-landing-generated.blend" --python-exit-code 1 --python scripts/santas-emergency-landing/render_scene.py -- "scenes/santas-emergency-landing/santas-emergency-landing-generated.mp4"
+```
+
+Set `SANTA_LANDING_OUTPUT` to choose a different Blender file path.

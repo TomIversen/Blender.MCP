@@ -18,6 +18,8 @@ The first finished scene is **Cabin in a Snow Globe**. A warmly lit cabin sits a
 
 **Room from a Sketch** turns a dimensioned floor plan into a furnished reading room with three camera views. See the [scene guide](scenes/room-from-sketch/README.md), [floor plan](scenes/room-from-sketch/floor-plan.svg), and [Blender project](scenes/room-from-sketch/reading-room.blend).
 
+**Santa's Emergency Landing** is a snowbank diorama where Santa's stranded sleigh breaks loose while a reindeer sits on a present. See the [scene guide](scenes/santas-emergency-landing/README.md), [Blender project](scenes/santas-emergency-landing/santas-emergency-landing.blend), and [animation](scenes/santas-emergency-landing/santas-emergency-landing.mp4).
+
 ## Repository layout
 
 - [`scenes/`](scenes/) holds Blender projects, renders, and videos, one folder per scene.
