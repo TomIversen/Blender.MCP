@@ -146,3 +146,16 @@ blender -b "scenes/christmas-market-after-closing/christmas-market-after-closing
 ```
 
 Set `CHRISTMAS_MARKET_OUTPUT` to choose a different Blender file path.
+
+## Christmas Mail in a Snowstorm
+
+- [`build_scene.py`](christmas-mail-in-a-snowstorm/build_scene.py) builds the winter diorama and animates the wind, envelope, gnome, and snow filling the ski tracks.
+- [`render_scene.py`](christmas-mail-in-a-snowstorm/render_scene.py) renders a still PNG or MP4. Add `--device CUDA` to use a compatible GPU or `--frame <number>` to choose another still.
+- [`verify_scene.py`](christmas-mail-in-a-snowstorm/verify_scene.py) checks the gust, catch, envelope delivery, and optional MP4.
+
+```powershell
+blender -b --factory-startup --python-exit-code 1 --python scripts/christmas-mail-in-a-snowstorm/build_scene.py
+blender -b "scenes/christmas-mail-in-a-snowstorm/christmas-mail-in-a-snowstorm-generated.blend" --python-exit-code 1 --python scripts/christmas-mail-in-a-snowstorm/render_scene.py -- "scenes/christmas-mail-in-a-snowstorm/christmas-mail-in-a-snowstorm-generated.mp4"
+```
+
+Set `CHRISTMAS_MAIL_OUTPUT` to choose a different Blender file path.
