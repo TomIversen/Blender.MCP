@@ -3,7 +3,8 @@
 import argparse
 import sys
 from pathlib import Path
-from tempfile import TemporaryDirectory
+from shutil import copyfileobj
+from tempfile import NamedTemporaryFile, TemporaryDirectory
 
 import bpy
 
@@ -48,9 +49,20 @@ def render_video(scene, output, device):
         videos = list(Path(folder).glob("*.mp4"))
         if len(videos) != 1 or videos[0].stat().st_size == 0:
             raise RuntimeError("Blender did not produce a complete MP4 file.")
-        if output.exists():
-            raise FileExistsError(output)
-        videos[0].rename(output)
+        # Create the published file in its destination folder so it inherits
+        # the folder permissions instead of the private render directory ACL.
+        staged_path = None
+        try:
+            with NamedTemporaryFile(dir=output.parent, prefix=".render-", suffix=".mp4", delete=False) as staged:
+                staged_path = Path(staged.name)
+                with videos[0].open("rb") as source:
+                    copyfileobj(source, staged)
+            if output.exists():
+                raise FileExistsError(output)
+            staged_path.rename(output)
+        finally:
+            if staged_path is not None:
+                staged_path.unlink(missing_ok=True)
     print(f"Saved video: {output}")
 
 

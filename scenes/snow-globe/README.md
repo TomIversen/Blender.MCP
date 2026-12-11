@@ -2,6 +2,8 @@
 
 A warmly lit timber cabin sits among snow-covered spruce trees inside a glass globe on a brass-trimmed base. Falling snow and a full camera orbit form an eight-second loop at 24 fps.
 
+<img src="snow-globe-cabin.png" alt="An illuminated cabin and snow-covered spruce trees inside a glass snow globe" width="640">
+
 [Blender project](snow-globe-cabin.blend) · [Still render](snow-globe-cabin.png) · [Animation](snow-globe-cabin.mp4)
 
 The scene was built via MCP. The [build script](../../scripts/snow-globe/build_scene.py) creates the models, materials, lighting, and camera, then runs the [animation script](../../scripts/snow-globe/animate_scene.py). See the [script guide](../../scripts/README.md#cabin-in-a-snow-globe) to rebuild or render it.

@@ -27,3 +27,17 @@ blender -b --factory-startup --python-exit-code 1 --python scripts/matchbox-cafe
 ```
 
 The script writes `matchbox-cafe-generated.blend` and, with rendering enabled, `matchbox-cafe-generated.png` in [`scenes/matchbox-cafe/`](../scenes/matchbox-cafe/). Set `MATCHBOX_OUTPUT` to select a different Blender file path.
+
+## 3D Logo Sign
+
+- [`build_scene.py`](logo-sign/build_scene.py) builds the original lettering, brushed-metal housing, neon circuits, and power-on animation.
+- [`render_scene.py`](logo-sign/render_scene.py) writes a still PNG or animated MP4. Add `--device CUDA` to use a compatible GPU or `--frame <number>` to render a different still.
+- [`verify_scene.py`](logo-sign/verify_scene.py) checks the sequence of the two neon circuits and optionally validates the rendered MP4.
+
+```powershell
+blender -b --factory-startup --python-exit-code 1 --python scripts/logo-sign/build_scene.py
+blender -b "scenes/logo-sign/blender-mcp-sign-generated.blend" --python-exit-code 1 --python scripts/logo-sign/render_scene.py -- "scenes/logo-sign/blender-mcp-sign-generated.png"
+blender -b "scenes/logo-sign/blender-mcp-sign-generated.blend" --python-exit-code 1 --python scripts/logo-sign/render_scene.py -- "scenes/logo-sign/blender-mcp-sign-generated.mp4"
+```
+
+Set `LOGO_SIGN_OUTPUT` to choose a different Blender file path.

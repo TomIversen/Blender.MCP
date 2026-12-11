@@ -1,5 +1,17 @@
 # 3D Logo Sign
 
-**Planned.** Turn a name or simple logo into a 3D sign in brushed metal, glass, or neon. Animate the sign lighting up.
+An original **BLENDER.MCP** wordmark made from cyan and amber neon tubes mounted in brushed-aluminum channels. The sign sits in a dark enamel housing with recessed fasteners. Over four seconds, the two lighting circuits flicker on in sequence and settle at full power.
 
-**Build and render time** will be recorded once the scene and its scripts exist.
+<img src="blender-mcp-sign.png" alt="The BLENDER.MCP sign lit in cyan and amber neon" width="640">
+
+[Blender project](blender-mcp-sign.blend) · [Still render](blender-mcp-sign.png) · [Power-on animation](blender-mcp-sign.mp4)
+
+The scene was built via MCP. The [build script](../../scripts/logo-sign/build_scene.py) creates the sign and animation. The [script guide](../../scripts/README.md#3d-logo-sign) covers building, rendering, and verification.
+
+| Step | Measured time |
+| --- | --- |
+| Build and save the Blender file | About 0.8 s |
+| Render the still at 1200 × 800 | About 13 s |
+| Render the 96-frame MP4 at 600 × 400 | About 1 min 22 s |
+
+Times were measured in Blender 5.2.3. The build includes startup and save. The video was rendered in Cycles with CUDA. Design, scripting, and iteration time was not tracked.

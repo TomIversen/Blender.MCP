@@ -10,6 +10,8 @@ The first finished scene is **Cabin in a Snow Globe**. A warmly lit cabin sits a
 
 **Matchbox Café** is a miniature coffee shop built inside an open matchbox drawer, with a tiled counter, bistro seating, and a glowing matchstick streetlamp. See the [Blender project](scenes/matchbox-cafe/matchbox-cafe.blend) and [still render](scenes/matchbox-cafe/matchbox-cafe.png).
 
+**3D Logo Sign** turns the repository name into an original cyan-and-amber neon sign on a brushed-metal housing. See the [Blender project](scenes/logo-sign/blender-mcp-sign.blend), [still render](scenes/logo-sign/blender-mcp-sign.png), and [power-on animation](scenes/logo-sign/blender-mcp-sign.mp4).
+
 ## Repository layout
 
 - [`scenes/`](scenes/) holds Blender projects, renders, and videos, one folder per scene.
