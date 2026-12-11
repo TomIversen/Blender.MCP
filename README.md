@@ -8,10 +8,12 @@ The first finished scene is **Cabin in a Snow Globe**. A warmly lit cabin sits a
 - [Still render](scenes/snow-globe/snow-globe-cabin.png)
 - [Animation](scenes/snow-globe/snow-globe-cabin.mp4)
 
+**Matchbox Café** is a miniature coffee shop built inside an open matchbox drawer, with a tiled counter, bistro seating, and a glowing matchstick streetlamp. See the [Blender project](scenes/matchbox-cafe/matchbox-cafe.blend) and [still render](scenes/matchbox-cafe/matchbox-cafe.png).
+
 ## Repository layout
 
 - [`scenes/`](scenes/) holds Blender projects, renders, and videos, one folder per scene.
 - [`scripts/`](scripts/) holds the matching build, animation, render, and verification scripts.
 - [`ROADMAP.md`](ROADMAP.md) tracks finished and planned scenes.
 
-Use Blender 5.2 to reproduce the snow globe. See the [script instructions](scripts/README.md) for build and render commands.
+Use Blender 5.2 to reproduce the scenes. See the [script instructions](scripts/README.md) for build and render commands.

@@ -16,3 +16,14 @@ blender -b "scenes/snow-globe/snow-globe-cabin-generated.blend" --python-exit-co
 ```
 
 Set `SNOW_GLOBE_OUTPUT` to choose a different Blender file path, or set `SNOW_GLOBE_RENDER=1` to save a still PNG alongside it. Existing outputs are protected from overwrite.
+
+## Matchbox Café
+
+[`build_scene.py`](matchbox-cafe/build_scene.py) builds the matchbox, café furniture, signage, and lighting, then saves an editable Blender project.
+
+```powershell
+$env:MATCHBOX_RENDER = '1'
+blender -b --factory-startup --python-exit-code 1 --python scripts/matchbox-cafe/build_scene.py
+```
+
+The script writes `matchbox-cafe-generated.blend` and, with rendering enabled, `matchbox-cafe-generated.png` in [`scenes/matchbox-cafe/`](../scenes/matchbox-cafe/). Set `MATCHBOX_OUTPUT` to select a different Blender file path.
