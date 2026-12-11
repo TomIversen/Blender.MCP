@@ -12,6 +12,6 @@ The [build script](../../scripts/new-years-eve-attic-window/build_scene.py) gene
 | --- | --- |
 | Build and save the Blender file | 2.4 s |
 | Render the still at 1200 × 900 | 40.3 s |
-| Render the 96-frame MP4 at 600 × 450 | 158.1 s |
+| Render the 96-frame MP4 at 600 × 450 | 87.2 s |
 
 Times were measured in Blender 5.2.3. The build includes startup and save. The animation runs for 4 seconds and was rendered in Cycles with CUDA. Design and scripting time was untracked.
