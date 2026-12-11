@@ -13,6 +13,7 @@
 | [Santa's Emergency Landing](scenes/santas-emergency-landing/) | Santa digs out a stranded sleigh while the reindeer sits on a gift. The sleigh breaks loose and slides downhill. | Complete |
 | [The Last Bus Stop](scenes/the-last-bus-stop/) | A snowy bus stop at blue hour, with a lone traveler, a trail of footprints, and an animated bus approaching with its headlights on. | Complete |
 | [A Winter Morning Through the Kitchen Window](scenes/winter-kitchen-window/) | A warm kitchen sill and snowy garden, with a camera focus shift from coffee to the neighbor outside. | Complete |
+| [The Gnomes Decorate the Forest](scenes/gnomes-decorate-the-forest/) | Three gnomes bring a sled and a string of lights to a snowy spruce. The tree lights up once the star is in place. | Complete |
 
 ## New scene ideas
 
@@ -24,7 +25,6 @@
 | Polar Night at the Quay | Moor a fishing boat at a snow-covered quay under a deep blue sky. Use a single work light aboard to illuminate the rail, the wet quay, and the drifting snow. In an animation, the boat can rock gently while small waves break up the lamp's reflection. | Idea |
 | New Year's Eve from an Attic Window | Position the camera between dark roof beams, facing a small window that looks out over snow-covered rooftops. Fireworks outside cast brief flashes of color on the glass and wood. Start in near darkness so the first flash gradually reveals where the camera is. | Idea |
 | The Barn Gnome and the Bowl of Porridge | A small barn gnome in a large red hat sits on the barn steps with a steaming bowl of porridge. Place the camera low beside the cat tracks, which lead from the blue evening snow toward the warm light spilling out of the barn door. In a short animation, the cat can sneak onto the top step while the gnome looks away. | Idea |
-| The Gnomes Decorate the Forest | Three little gnomes pull a string of lights through the snow on a sled. One holds the ladder, one gets tangled in the cord, and one works on the star at the top of the tree. Start with dark spruce trees and a small work light. When the star is in place, the whole tree lights up and illuminates the snow around the gnomes. | Idea |
 | A Christmas Bauble on the Mountain Plateau | Set a large, glossy glass bauble halfway into the snow in an open mountain landscape. Let it reflect the mountains and sky, with a small gnome walking toward it. From a low camera angle, the bauble fills much of the frame, while just a few footprints break up the snow. | Idea |
 | Christmas Mail in a Snowstorm | A gnome on skis stops at a red mailbox to deliver a letter. A lamp on the post catches the snow blowing sideways, and the ski tracks gradually disappear behind the gnome. In a short animation, the letter can nearly blow away before the gnome gets it into the slot. | Idea |
 | The Christmas Tree on the Frozen Lake | Place a decorated tree alone on the ice, with a dark forest in the background. Warm lights reflect in the bare patches of ice between the snow, and a red bauble has rolled all the way to the shore. The camera can start close to the bauble and glide low over the ice until the whole tree comes into view. | Idea |
@@ -44,5 +44,6 @@
 | Santa's Emergency Landing | Set the sleigh at an angle in a snowdrift, with presents scattered along the drag marks. Santa digs around the runner while a reindeer lies on top of a present. In an animation, the sleigh can break loose just as Santa leans on the shovel and slide about a meter farther downhill. |
 | The Last Bus Stop | Place a bus shelter and a warm streetlamp beside a snow-covered road at blue hour. One person waits in the light, and a single set of footprints leads to the shelter. That is enough for a finished still. In a short animation, two headlights emerge from the darkness and illuminate the snowflakes as the bus approaches. |
 | A Winter Morning Through the Kitchen Window | Look out from a cozy kitchen with a steaming cup of coffee on the windowsill and frost along the glass. Outside, a neighbor shovels snow beneath a streetlamp as the sky begins to brighten. Start with the cup in focus, then pull focus to the neighbor to show the distance between indoors and out. |
+| The Gnomes Decorate the Forest | Three little gnomes pull a string of lights through the snow on a sled. One holds the ladder, one gets tangled in the cord, and one works on the star at the top of the tree. Start with dark spruce trees and a small work light. When the star is in place, the whole tree lights up and illuminates the snow around the gnomes. |
 
 </details>

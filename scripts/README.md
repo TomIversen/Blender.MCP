@@ -120,3 +120,16 @@ blender -b "scenes/winter-kitchen-window/winter-kitchen-window-generated.blend" 
 ```
 
 Set `WINTER_WINDOW_OUTPUT` to choose a different Blender file path.
+
+## The Gnomes Decorate the Forest
+
+- [`build_scene.py`](gnomes-decorate-the-forest/build_scene.py) creates the clearing, gnomes, sled, light string, and five-second tree-lighting animation.
+- [`render_scene.py`](gnomes-decorate-the-forest/render_scene.py) writes a PNG or MP4. Add `--device CUDA` to render with a compatible GPU or `--frame <number>` to choose a different still.
+- [`verify_scene.py`](gnomes-decorate-the-forest/verify_scene.py) checks that the star is in place before the lights turn on. It also accepts the path to an exported MP4.
+
+```powershell
+blender -b --factory-startup --python-exit-code 1 --python scripts/gnomes-decorate-the-forest/build_scene.py
+blender -b "scenes/gnomes-decorate-the-forest/gnomes-decorate-the-forest-generated.blend" --python-exit-code 1 --python scripts/gnomes-decorate-the-forest/render_scene.py -- "scenes/gnomes-decorate-the-forest/gnomes-decorate-the-forest-generated.mp4"
+```
+
+Set `GNOME_FOREST_OUTPUT` to choose a different Blender file path.
