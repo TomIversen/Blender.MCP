@@ -1,9 +1,17 @@
 # Blender.MCP
 
-[Veikartet](ROADMAP.md) beskriver scenene. Hver scene har to mapper med samme navn.
+Blender.MCP is a collection of small, reproducible 3D scenes developed with Blender and Model Context Protocol (MCP). MCP connects an assistant to a running Blender session for interactive scene creation and inspection. The Python scripts use Blender’s built-in API and can also run directly in Blender.
 
-- `scener/<scene>/` inneholder Blender-filer og rendere. Eldre versjoner ligger i `arkiv/` under scenemappen.
-- `scripts/<scene>/` inneholder bygge-, animasjons-, render- og kontrollskript. Se [kjøreinstruksjonene](scripts/README.md).
+The first finished scene is **Cabin in a Snow Globe**. A warmly lit cabin sits among snow-covered spruce trees while snow falls and the camera makes an eight-second orbit.
 
-Den ferdige snøkulescenen ligger i [scener/snokule/](scener/snokule/).
+- [Editable Blender project](scenes/snow-globe/snow-globe-cabin.blend)
+- [Still render](scenes/snow-globe/snow-globe-cabin.png)
+- [Animation](scenes/snow-globe/snow-globe-cabin.mp4)
 
+## Repository layout
+
+- [`scenes/`](scenes/) holds Blender projects, renders, and videos, one folder per scene.
+- [`scripts/`](scripts/) holds the matching build, animation, render, and verification scripts.
+- [`ROADMAP.md`](ROADMAP.md) tracks finished and planned scenes.
+
+Use Blender 5.2 to reproduce the snow globe. See the [script instructions](scripts/README.md) for build and render commands.

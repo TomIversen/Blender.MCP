@@ -1,4 +1,4 @@
-"""Render den aktive snøkulescenen til H.264/MP4."""
+"""Render the active snow globe scene to H.264/MP4."""
 
 import argparse
 import sys
@@ -11,7 +11,7 @@ import bpy
 def render_video(scene, output, device):
     output = output.resolve()
     if output.suffix.lower() != ".mp4":
-        raise ValueError("Velg et filnavn som ender på .mp4.")
+        raise ValueError("Choose a filename ending in .mp4.")
     if output.exists():
         raise FileExistsError(output)
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -23,7 +23,7 @@ def render_video(scene, output, device):
         preferences.refresh_devices()
         cuda_devices = [item for item in preferences.devices if item.type == "CUDA"]
         if not cuda_devices:
-            raise RuntimeError("Ingen CUDA-enhet funnet. Bruk --enhet CPU.")
+            raise RuntimeError("No CUDA device found. Use --device CPU.")
         for item in preferences.devices:
             item.use = item.type == "CUDA"
         scene.cycles.device = "GPU"
@@ -40,26 +40,26 @@ def render_video(scene, output, device):
     scene.cycles.adaptive_threshold = .12
     scene.cycles.use_denoising = True
 
-    with TemporaryDirectory(prefix="snokule-render-", dir=output.parent) as folder:
-        render.filepath = str(Path(folder) / "snokule-")
+    with TemporaryDirectory(prefix="snow-globe-render-", dir=output.parent) as folder:
+        render.filepath = str(Path(folder) / "snow-globe-")
         result = bpy.ops.render.render(animation=True)
         if "FINISHED" not in result:
-            raise RuntimeError(f"Videorenderingen ble avbrutt: {result}")
+            raise RuntimeError(f"Video rendering was cancelled: {result}")
         videos = list(Path(folder).glob("*.mp4"))
         if len(videos) != 1 or videos[0].stat().st_size == 0:
-            raise RuntimeError("Blender produserte ikke én ferdig MP4-fil.")
+            raise RuntimeError("Blender did not produce a complete MP4 file.")
         if output.exists():
             raise FileExistsError(output)
         videos[0].rename(output)
-    print(f"Lagret video: {output}")
+    print(f"Saved video: {output}")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("utdata", type=Path)
-    parser.add_argument("--enhet", choices=("CPU", "CUDA"), default="CPU")
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--device", "--enhet", choices=("CPU", "CUDA"), default="CPU")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
-    render_video(bpy.context.scene, args.utdata, args.enhet)
+    render_video(bpy.context.scene, args.output, args.device)
 
 
 if __name__ == "__main__":

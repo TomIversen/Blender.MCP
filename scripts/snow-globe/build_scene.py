@@ -1,13 +1,12 @@
-"""Bygg Blender-scenen «Hytte i en snøkule» med Blender 5.2.
+"""Build the Cabin in a Snow Globe scene with Blender 5.2.
 
-Scenen får en åtte sekunders kamerarunde med dalende snø.
+The scene includes an eight-second camera orbit with falling snow.
+Run from the repository root:
+    blender --background --factory-startup --python-exit-code 1 --python scripts/snow-globe/build_scene.py
 
-Kjør fra roten av repoet:
-    blender --background --factory-startup --python-exit-code 1 --python scripts/snokule/bygg_scene.py
-
-Sett SNOKULE_OUTPUT til en ny .blend-sti for å velge et annet mål.
-Sett SNOKULE_RENDER=1 for å lagre en PNG fra produktkameraet også.
-Skriptet stopper hvis en av de valgte utdatafilene allerede finnes.
+Set SNOW_GLOBE_OUTPUT to choose a new .blend path.
+Set SNOW_GLOBE_RENDER=1 to save a still PNG as well.
+The script stops if a selected output already exists.
 """
 
 import bpy
@@ -21,12 +20,13 @@ from mathutils import Matrix, Vector
 
 rng = random.Random(168)
 repo = Path(__file__).resolve().parents[2]
-default_output = repo / "scener" / "snokule" / "Hytte i en snokule - generert.blend"
-output = Path(os.environ.get("SNOKULE_OUTPUT", str(default_output))).expanduser().resolve()
+default_output = repo / "scenes" / "snow-globe" / "snow-globe-cabin-generated.blend"
+output_path = os.environ.get("SNOW_GLOBE_OUTPUT", os.environ.get("SNOKULE_OUTPUT", str(default_output)))
+output = Path(output_path).expanduser().resolve()
 render_output = output.with_suffix(".png")
-render_image = os.environ.get("SNOKULE_RENDER") == "1"
+render_image = os.environ.get("SNOW_GLOBE_RENDER", os.environ.get("SNOKULE_RENDER")) == "1"
 if output.suffix.lower() != ".blend":
-    raise ValueError("SNOKULE_OUTPUT must point to a .blend file")
+    raise ValueError("SNOW_GLOBE_OUTPUT must point to a .blend file")
 if output.exists():
     raise FileExistsError(output)
 if render_image and render_output.exists():
@@ -532,8 +532,8 @@ window=bpy.context.window
 if window is None:
     raise RuntimeError("No Blender window found")
 window.scene=scene
-animation = runpy.run_path(str(Path(__file__).with_name("animer_scene.py")))
-animation["animer"](scene)
+animation = runpy.run_path(str(Path(__file__).with_name("animate_scene.py")))
+animation["animate_scene"](scene)
 for area in window.screen.areas:
     if area.type=="VIEW_3D":
         space=area.spaces.active

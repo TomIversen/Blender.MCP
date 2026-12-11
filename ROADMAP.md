@@ -1,8 +1,10 @@
-| Idé | Hva vi kan lage | Status |
-|---|---|---|
-| **[Hytte i en snøkule](scener/snokule/)** | En liten hytte med lys i vinduene, snødekte grantrær og snø som daler mens kameraet går rundt kula. | Ferdig |
-| **[Kafé i en fyrstikkeske](scener/kafe-i-fyrstikkeske/)** | En åpen fyrstikkeske med disk, bittesmå bord og en fyrstikk som lyktestolpe utenfor. | |
-| **[Din egen 3D-logo](scener/3d-logo/)** | Gjør et navn eller en enkel logo om til et skilt i børstet metall, glass eller neon. Animer lyset som slår seg på. | |
-| **[En by du styrer med tre tall](scener/by-med-tre-tall/)** | Bruk Geometry Nodes til å lage en by der du kan justere antall kvartaler, byggehøyde og hvor mye grønt det er. | |
-| **[En liten kulebane](scener/kulebane/)** | La en kule trille ned en spiral, velte dominobrikker og utløse en bjelle. | |
-| **[Et rom fra en håndskisse](scener/rom-fra-handskisse/)** | Bruk en enkel plantegning som utgangspunkt for et rom du kan møblere og se fra ulike kameravinkler. | |
+# Scene roadmap
+
+| Scene | Description | Status |
+| --- | --- | --- |
+| [Cabin in a Snow Globe](scenes/snow-globe/) | A tiny cabin with glowing windows, snow-covered spruce trees, falling snow, and an orbiting camera. | Complete |
+| [Matchbox Café](scenes/matchbox-cafe/) | An open matchbox with a café counter, miniature tables, and a matchstick streetlamp outside. | Planned |
+| [3D Logo Sign](scenes/logo-sign/) | Turn a name or simple logo into a brushed-metal, glass, or neon sign and animate the lights switching on. | Planned |
+| [Parametric City](scenes/parametric-city/) | Use Geometry Nodes to control the number of blocks, building height, and amount of green space. | Planned |
+| [Marble Run](scenes/marble-run/) | A marble rolls down a spiral, knocks over dominoes, and rings a bell. | Planned |
+| [Room from a Sketch](scenes/room-from-sketch/) | Turn a hand-drawn floor plan into a furnished room that can be viewed from several camera angles. | Planned |

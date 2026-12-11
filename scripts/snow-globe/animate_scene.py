@@ -1,4 +1,4 @@
-"""Legg kamerarunde og dalende snø til «Hytte i en snøkule»."""
+"""Add a camera orbit and falling snow to Cabin in a Snow Globe."""
 
 import math
 import random
@@ -16,7 +16,7 @@ FRAMES = 8 * FPS
 
 
 def flake_components(mesh):
-    """Finn hjørnene som tilhører hvert snøfnugg i det samlede nettet."""
+    """Find the vertices belonging to each snowflake in the combined mesh."""
     neighbors = [[] for _ in mesh.vertices]
     for edge in mesh.edges:
         a, b = edge.vertices
@@ -152,17 +152,17 @@ def snowfall_nodes():
     return tree
 
 
-def animer(scene):
-    """Behold kameravinkelen i bilde 1 og lag én runde på åtte sekunder."""
+def animate_scene(scene):
+    """Keep the original camera view at frame 1 and complete one orbit in eight seconds."""
     camera = scene.camera
     flakes = scene.objects.get(SNOW_NAME)
     if camera is None or flakes is None or flakes.type != "MESH":
-        raise ValueError("Scenen må ha et aktivt kamera og snødrysset fra bygg_scene.py.")
+        raise ValueError("The scene must have an active camera and the snowflake mesh from build_scene.py.")
 
     orbit = scene.objects.get(ORBIT_NAME)
     if orbit is None:
         if camera.parent is not None:
-            raise ValueError("Produktkameraet har allerede et annet overordnet objekt.")
+            raise ValueError("The product camera already has a parent.")
         orbit = bpy.data.objects.new(ORBIT_NAME, None)
         camera.users_collection[0].objects.link(orbit)
         orbit.empty_display_size = .35
@@ -190,5 +190,5 @@ def animer(scene):
 
 
 if __name__ == "__main__":
-    animer(bpy.context.scene)
+    animate_scene(bpy.context.scene)
 
