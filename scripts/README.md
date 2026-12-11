@@ -159,3 +159,16 @@ blender -b "scenes/christmas-mail-in-a-snowstorm/christmas-mail-in-a-snowstorm-g
 ```
 
 Set `CHRISTMAS_MAIL_OUTPUT` to choose a different Blender file path.
+
+## The Barn Gnome and the Bowl of Porridge
+
+- [`build_scene.py`](barn-gnome-and-porridge/build_scene.py) builds the barn doorway, steaming bowl, paw prints, and the cat’s climb up three steps.
+- [`render_scene.py`](barn-gnome-and-porridge/render_scene.py) renders a PNG or MP4. Add `--device CUDA` to use a compatible GPU or `--frame <number>` to choose another still.
+- [`verify_scene.py`](barn-gnome-and-porridge/verify_scene.py) checks the paw prints, gnome’s glance, cat’s climb, and optional MP4.
+
+```powershell
+blender -b --factory-startup --python-exit-code 1 --python scripts/barn-gnome-and-porridge/build_scene.py
+blender -b "scenes/barn-gnome-and-porridge/barn-gnome-and-porridge-generated.blend" --python-exit-code 1 --python scripts/barn-gnome-and-porridge/render_scene.py -- "scenes/barn-gnome-and-porridge/barn-gnome-and-porridge-generated.mp4"
+```
+
+Set `BARN_GNOME_OUTPUT` to choose a different Blender file path.
