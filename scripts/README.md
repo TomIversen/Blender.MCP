@@ -68,3 +68,19 @@ blender -b "scenes/marble-run/marble-run-generated.blend" --python-exit-code 1 -
 ```
 
 Set `MARBLE_RUN_OUTPUT` to choose a different Blender file path.
+
+## Room from a Sketch
+
+- [`layout.json`](room-from-sketch/layout.json) defines the room dimensions, openings, and furniture anchors.
+- [`draw_floor_plan.py`](room-from-sketch/draw_floor_plan.py) turns the layout into a dimensioned SVG sketch.
+- [`build_scene.py`](room-from-sketch/build_scene.py) builds the furnished room with three cameras.
+- [`render_scene.py`](room-from-sketch/render_scene.py) renders a PNG from the `cutaway`, `interior`, or `desk` camera.
+- [`verify_scene.py`](room-from-sketch/verify_scene.py) checks the model against the plan and optionally checks the generated SVG.
+
+```powershell
+python scripts/room-from-sketch/draw_floor_plan.py
+blender -b --factory-startup --python-exit-code 1 --python scripts/room-from-sketch/build_scene.py
+blender -b "scenes/room-from-sketch/reading-room-generated.blend" --python-exit-code 1 --python scripts/room-from-sketch/render_scene.py -- "scenes/room-from-sketch/reading-room-generated-interior.png" --view interior
+```
+
+Set `ROOM_SKETCH_OUTPUT` to choose a different Blender file path.

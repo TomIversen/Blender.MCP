@@ -16,6 +16,8 @@ The first finished scene is **Cabin in a Snow Globe**. A warmly lit cabin sits a
 
 **Marble Run** follows a striped marble down a spiral and through a 13-domino chain reaction that rings a brass bell. See the [scene guide](scenes/marble-run/README.md), [Blender project](scenes/marble-run/marble-run.blend), and [animation with sound](scenes/marble-run/marble-run.mp4).
 
+**Room from a Sketch** turns a dimensioned floor plan into a furnished reading room with three camera views. See the [scene guide](scenes/room-from-sketch/README.md), [floor plan](scenes/room-from-sketch/floor-plan.svg), and [Blender project](scenes/room-from-sketch/reading-room.blend).
+
 ## Repository layout
 
 - [`scenes/`](scenes/) holds Blender projects, renders, and videos, one folder per scene.

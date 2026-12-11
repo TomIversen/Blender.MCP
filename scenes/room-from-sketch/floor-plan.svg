@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="910" height="720" viewBox="0 0 910 720" role="img">
+<title>Reading room floor-plan sketch</title>
+<desc>A dimensioned room with a sofa, table, desk, bookshelf, window and hinged entrance door.</desc>
+<g font-family="Georgia, serif">
+<rect width="910" height="720" fill="#f3eddf"/>
+<path d="M40 110 H870 M40 650 H870" stroke="#d9cdb9" stroke-width="1"/>
+<text x="182.00" y="72.70" fill="#425b51" text-anchor="start" font-size="29">READING ROOM</text>
+<text x="182.00" y="106.30" fill="#8a6850" text-anchor="start" font-size="13">FURNITURE LAYOUT STUDY</text>
+<path d="M 182.00,583.00 Q 181.33,373.52 182.00,163.00" fill="none" stroke="#3e514d" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M 182.52,583.98 L 182.52,163.98" stroke="#3e514d" stroke-width=".55" opacity=".42"/>
+<path d="M 182.00,583.00 Q 454.12,582.25 728.00,583.00" fill="none" stroke="#3e514d" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M 181.01,582.23 L 727.01,582.23" stroke="#3e514d" stroke-width=".55" opacity=".42"/>
+<path d="M 182.00,163.00 Q 246.71,161.96 310.10,163.00" fill="none" stroke="#3e514d" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M 182.09,162.20 L 310.19,162.20" stroke="#3e514d" stroke-width=".55" opacity=".42"/>
+<path d="M 587.30,163.00 Q 657.08,162.81 728.00,163.00" fill="none" stroke="#3e514d" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M 588.25,163.30 L 728.95,163.30" stroke="#3e514d" stroke-width=".55" opacity=".42"/>
+<path d="M 728.00,583.00 Q 726.64,555.07 728.00,528.40" fill="none" stroke="#3e514d" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M 727.01,584.04 L 727.01,529.44" stroke="#3e514d" stroke-width=".55" opacity=".42"/>
+<path d="M 728.00,430.75 Q 728.87,297.73 728.00,163.00" fill="none" stroke="#3e514d" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M 728.91,431.44 L 728.91,163.69" stroke="#3e514d" stroke-width=".55" opacity=".42"/>
+<path d="M 310.10,165.31 Q 449.96,166.13 587.30,165.31" fill="none" stroke="#517a83" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M 309.42,166.29 L 586.62,166.29" stroke="#517a83" stroke-width=".55" opacity=".42"/>
+<path d="M 310.10,160.80 Q 448.66,161.51 587.30,160.80" fill="none" stroke="#517a83" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M 310.28,160.60 L 587.48,160.60" stroke="#517a83" stroke-width=".55" opacity=".42"/>
+<text x="448.70" y="148.30" fill="#517a83" text-anchor="middle" font-size="12">WIDE WINDOW</text>
+<path d="M 728.00,528.40 A 97.65,97.65 0 0 1 643.43,479.58" stroke="#9b7159" stroke-width="1.8" fill="none" stroke-dasharray="5 4"/>
+<path d="M 728.00,430.75 Q 685.34,454.97 643.43,479.58" fill="none" stroke="#9b7159" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M 727.48,429.68 L 642.91,478.50" stroke="#9b7159" stroke-width=".55" opacity=".42"/>
+<text x="713.30" y="419.20" fill="#9b7159" text-anchor="end" font-size="11">ENTRY</text>
+<path d="M 297.50,483.25 Q 298.40,369.64 297.50,254.35" fill="none" stroke="#a78364" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 298.86,483.78 L 298.86,254.88" stroke="#a78364" stroke-width=".55" opacity=".42"/>
+<path d="M 297.50,254.35 Q 252.50,255.05 207.20,254.35" fill="none" stroke="#a78364" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 296.48,254.85 L 206.18,254.85" stroke="#a78364" stroke-width=".55" opacity=".42"/>
+<path d="M 207.20,254.35 Q 207.04,367.89 207.20,483.25" fill="none" stroke="#a78364" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 206.37,254.41 L 206.37,483.31" stroke="#a78364" stroke-width=".55" opacity=".42"/>
+<path d="M 207.20,483.25 Q 251.66,483.14 297.50,483.25" fill="none" stroke="#a78364" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 207.50,482.96 L 297.80,482.96" stroke="#a78364" stroke-width=".55" opacity=".42"/>
+<text x="252.35" y="373.00" fill="#425b51" text-anchor="middle" font-size="13">Sofa</text>
+<path d="M 259.70,542.05 Q 398.32,542.02 539.00,542.05" fill="none" stroke="#a78364" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 539.00,542.05 Q 538.26,399.56 539.00,258.55" fill="none" stroke="#a78364" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 539.00,258.55 Q 398.49,258.18 259.70,258.55" fill="none" stroke="#a78364" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 259.70,258.55 Q 258.51,400.72 259.70,542.05" fill="none" stroke="#a78364" stroke-width="1.6" stroke-linecap="round"/>
+<text x="334.25" y="497.95" fill="#9b7159" text-anchor="middle" font-size="12">Wool rug</text>
+<path d="M 353.68,450.70 Q 390.12,450.39 424.02,450.70" fill="none" stroke="#658078" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 354.29,451.91 L 424.64,451.91" stroke="#658078" stroke-width=".55" opacity=".42"/>
+<path d="M 424.02,450.70 Q 422.75,395.10 424.02,341.50" fill="none" stroke="#658078" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 424.88,451.65 L 424.88,342.45" stroke="#658078" stroke-width=".55" opacity=".42"/>
+<path d="M 424.02,341.50 Q 389.24,340.55 353.68,341.50" fill="none" stroke="#658078" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 423.78,342.53 L 353.43,342.53" stroke="#658078" stroke-width=".55" opacity=".42"/>
+<path d="M 353.68,341.50 Q 354.76,396.95 353.68,450.70" fill="none" stroke="#658078" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 352.84,342.49 L 352.84,451.69" stroke="#658078" stroke-width=".55" opacity=".42"/>
+<text x="388.85" y="400.30" fill="#425b51" text-anchor="middle" font-size="13">Coffee table</text>
+<path d="M 557.72,448.64 Q 533.25,479.03 509.48,508.20" fill="none" stroke="#a78364" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 556.70,449.96 L 508.46,509.52" stroke="#a78364" stroke-width=".55" opacity=".42"/>
+<path d="M 509.48,508.20 Q 540.37,533.61 570.68,557.76" fill="none" stroke="#a78364" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 508.67,508.53 L 569.87,558.09" stroke="#a78364" stroke-width=".55" opacity=".42"/>
+<path d="M 570.68,557.76 Q 595.03,528.23 618.92,498.20" fill="none" stroke="#a78364" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 570.29,558.40 L 618.53,498.83" stroke="#a78364" stroke-width=".55" opacity=".42"/>
+<path d="M 618.92,498.20 Q 587.87,472.84 557.72,448.64" fill="none" stroke="#a78364" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 617.98,498.71 L 556.78,449.15" stroke="#a78364" stroke-width=".55" opacity=".42"/>
+<text x="564.20" y="507.40" fill="#425b51" text-anchor="middle" font-size="13">Lounge chair</text>
+<path d="M 409.32,243.32 Q 489.61,242.56 572.08,243.32" fill="none" stroke="#658078" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 408.12,243.73 L 570.87,243.73" stroke="#658078" stroke-width=".55" opacity=".42"/>
+<path d="M 572.08,243.32 Q 572.23,212.47 572.08,181.38" fill="none" stroke="#658078" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 570.78,243.16 L 570.78,181.21" stroke="#658078" stroke-width=".55" opacity=".42"/>
+<path d="M 572.08,181.38 Q 490.26,180.23 409.32,181.38" fill="none" stroke="#658078" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 570.68,182.77 L 407.93,182.77" stroke="#658078" stroke-width=".55" opacity=".42"/>
+<path d="M 409.32,181.38 Q 408.27,211.79 409.32,243.32" fill="none" stroke="#658078" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 408.68,181.65 L 408.68,243.60" stroke="#658078" stroke-width=".55" opacity=".42"/>
+<text x="490.70" y="216.55" fill="#425b51" text-anchor="middle" font-size="13">Writing desk</text>
+<path d="M 521.15,248.57 Q 493.72,248.49 468.65,248.57" fill="none" stroke="#658078" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 520.78,249.51 L 468.28,249.51" stroke="#658078" stroke-width=".55" opacity=".42"/>
+<path d="M 468.65,248.57 Q 467.27,273.84 468.65,300.02" fill="none" stroke="#658078" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 468.64,249.89 L 468.64,301.34" stroke="#658078" stroke-width=".55" opacity=".42"/>
+<path d="M 468.65,300.02 Q 494.95,299.95 521.15,300.02" fill="none" stroke="#658078" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 469.12,299.46 L 521.62,299.46" stroke="#658078" stroke-width=".55" opacity=".42"/>
+<path d="M 521.15,300.02 Q 519.84,274.30 521.15,248.57" fill="none" stroke="#658078" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 522.30,300.69 L 522.30,249.24" stroke="#658078" stroke-width=".55" opacity=".42"/>
+<text x="494.90" y="278.50" fill="#425b51" text-anchor="middle" font-size="11">Desk chair</text>
+<path d="M 673.92,187.15 Q 673.25,248.57 673.92,308.95" fill="none" stroke="#658078" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 674.90,186.47 L 674.90,308.27" stroke="#658078" stroke-width=".55" opacity=".42"/>
+<path d="M 673.92,308.95 Q 694.65,308.55 714.88,308.95" fill="none" stroke="#658078" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 673.21,308.35 L 714.16,308.35" stroke="#658078" stroke-width=".55" opacity=".42"/>
+<path d="M 714.88,308.95 Q 714.05,247.63 714.88,187.15" fill="none" stroke="#658078" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 713.58,308.66 L 713.58,186.86" stroke="#658078" stroke-width=".55" opacity=".42"/>
+<path d="M 714.88,187.15 Q 693.24,187.87 673.92,187.15" fill="none" stroke="#658078" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 715.15,185.76 L 674.20,185.76" stroke="#658078" stroke-width=".55" opacity=".42"/>
+<text x="694.40" y="252.25" fill="#425b51" text-anchor="middle" font-size="13">Bookcase</text>
+<ellipse cx="229.25" cy="222.85" rx="21.00" ry="21.00" stroke="#aa795d" stroke-width="1.7" fill="none"/>
+<text x="229.25" y="227.05" fill="#425b51" text-anchor="middle" font-size="11">Lamp</text>
+<ellipse cx="263.90" cy="518.95" rx="19.95" ry="19.95" stroke="#aa795d" stroke-width="1.7" fill="none"/>
+<text x="263.90" y="523.15" fill="#425b51" text-anchor="middle" font-size="11">Side table</text>
+<ellipse cx="615.65" cy="218.65" rx="22.57" ry="22.57" stroke="#aa795d" stroke-width="1.7" fill="none"/>
+<text x="615.65" y="222.85" fill="#425b51" text-anchor="middle" font-size="11">Plant</text>
+<path d="M 182.00,627.10 Q 455.77,626.23 728.00,627.10" fill="none" stroke="#7d796d" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 182.00,633.92 Q 181.95,626.20 182.00,618.17" fill="none" stroke="#7d796d" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 728.00,633.92 Q 727.53,625.46 728.00,618.17" fill="none" stroke="#7d796d" stroke-width="1.3" stroke-linecap="round"/>
+<text x="455.00" y="644.95" fill="#7d796d" text-anchor="middle" font-size="15">5.20 m</text>
+<path d="M 129.50,583.00 Q 129.32,371.98 129.50,163.00" fill="none" stroke="#7d796d" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 123.20,583.00 Q 131.57,581.91 137.90,583.00" fill="none" stroke="#7d796d" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 123.20,163.00 Q 131.46,162.21 137.90,163.00" fill="none" stroke="#7d796d" stroke-width="1.3" stroke-linecap="round"/>
+<text x="113.75" y="376.15" fill="#7d796d" text-anchor="end" font-size="15">4.00 m</text>
+<text x="728.00" y="670.15" fill="#8a6850" text-anchor="end" font-size="12">Ceiling height  2.84 m</text>
+</g></svg>
