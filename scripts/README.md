@@ -133,3 +133,16 @@ blender -b "scenes/gnomes-decorate-the-forest/gnomes-decorate-the-forest-generat
 ```
 
 Set `GNOME_FOREST_OUTPUT` to choose a different Blender file path.
+
+## The Christmas Market After Closing
+
+- [`build_scene.py`](christmas-market-after-closing/build_scene.py) creates the shuttered stalls, bowed strings of lights, sculpted boot prints, and the camera move toward the red mitten.
+- [`render_scene.py`](christmas-market-after-closing/render_scene.py) renders a still PNG or an MP4. Add `--device CUDA` to render with a compatible GPU, or `--frame <number>` to choose another still.
+- [`verify_scene.py`](christmas-market-after-closing/verify_scene.py) checks the boot trail, the camera’s final framing, and optionally the exported MP4.
+
+```powershell
+blender -b --factory-startup --python-exit-code 1 --python scripts/christmas-market-after-closing/build_scene.py
+blender -b "scenes/christmas-market-after-closing/christmas-market-after-closing-generated.blend" --python-exit-code 1 --python scripts/christmas-market-after-closing/render_scene.py -- "scenes/christmas-market-after-closing/christmas-market-after-closing-generated.mp4"
+```
+
+Set `CHRISTMAS_MARKET_OUTPUT` to choose a different Blender file path.

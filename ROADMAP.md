@@ -14,13 +14,13 @@
 | [The Last Bus Stop](scenes/the-last-bus-stop/) | A snowy bus stop at blue hour, with a lone traveler, a trail of footprints, and an animated bus approaching with its headlights on. | Complete |
 | [A Winter Morning Through the Kitchen Window](scenes/winter-kitchen-window/) | A warm kitchen sill and snowy garden, with a camera focus shift from coffee to the neighbor outside. | Complete |
 | [The Gnomes Decorate the Forest](scenes/gnomes-decorate-the-forest/) | Three gnomes bring a sled and a string of lights to a snowy spruce. The tree lights up once the star is in place. | Complete |
+| [The Christmas Market After Closing](scenes/christmas-market-after-closing/) | A camera follows footprints between closed market stalls and finds a red mitten in the snow. | Complete |
 
 ## New scene ideas
 
 | Scene | Detailed description | Status |
 | --- | --- | --- |
 | Orange and Cloves | Place an orange partly studded with cloves on a worn kitchen table, with a few loose cloves and a small piece of peel beside it. Soft side light from a window brings out the pores in the orange peel, the wood grain, and the shadows cast by the cloves. Frame it as a close-up still with the table edge and background out of focus. | Idea |
-| The Christmas Market After Closing | Build a small street with shuttered stalls, strings of lights, and snow on the roofs. Let the camera follow the last footprints between the stalls to a red mitten in the snow. Warm light from the stalls can give the mitten a small pool of light in the dark street. | Idea |
 | A Frozen Pond at Blue Hour | Set a pair of ice skates on the bank and let curved skate marks draw the eye out across the ice. Use a low camera angle so the marks catch the last light, with dark trees on the far shore. A little motion in the reeds and a few snowflakes drifting over the ice are enough for a short, quiet animation. | Idea |
 | Polar Night at the Quay | Moor a fishing boat at a snow-covered quay under a deep blue sky. Use a single work light aboard to illuminate the rail, the wet quay, and the drifting snow. In an animation, the boat can rock gently while small waves break up the lamp's reflection. | Idea |
 | New Year's Eve from an Attic Window | Position the camera between dark roof beams, facing a small window that looks out over snow-covered rooftops. Fireworks outside cast brief flashes of color on the glass and wood. Start in near darkness so the first flash gradually reveals where the camera is. | Idea |
@@ -45,5 +45,6 @@
 | The Last Bus Stop | Place a bus shelter and a warm streetlamp beside a snow-covered road at blue hour. One person waits in the light, and a single set of footprints leads to the shelter. That is enough for a finished still. In a short animation, two headlights emerge from the darkness and illuminate the snowflakes as the bus approaches. |
 | A Winter Morning Through the Kitchen Window | Look out from a cozy kitchen with a steaming cup of coffee on the windowsill and frost along the glass. Outside, a neighbor shovels snow beneath a streetlamp as the sky begins to brighten. Start with the cup in focus, then pull focus to the neighbor to show the distance between indoors and out. |
 | The Gnomes Decorate the Forest | Three little gnomes pull a string of lights through the snow on a sled. One holds the ladder, one gets tangled in the cord, and one works on the star at the top of the tree. Start with dark spruce trees and a small work light. When the star is in place, the whole tree lights up and illuminates the snow around the gnomes. |
+| The Christmas Market After Closing | Build a small street with shuttered stalls, strings of lights, and snow on the roofs. Let the camera follow the last footprints between the stalls to a red mitten in the snow. Warm light from the stalls can give the mitten a small pool of light in the dark street. |
 
 </details>
