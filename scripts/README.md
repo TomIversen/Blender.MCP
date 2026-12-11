@@ -41,3 +41,15 @@ blender -b "scenes/logo-sign/blender-mcp-sign-generated.blend" --python-exit-cod
 ```
 
 Set `LOGO_SIGN_OUTPUT` to choose a different Blender file path.
+
+## Parametric City
+
+[`build_scene.py`](parametric-city/build_scene.py) creates the city modules and the three Geometry Nodes controls. [`verify_scene.py`](parametric-city/verify_scene.py) tests block counts, building height, park coverage, and camera framing.
+
+```powershell
+$env:PARAMETRIC_CITY_RENDER = '1'
+blender -b --factory-startup --python-exit-code 1 --python scripts/parametric-city/build_scene.py
+blender -b "scenes/parametric-city/parametric-city-generated.blend" --python-exit-code 1 --python scripts/parametric-city/verify_scene.py
+```
+
+The build writes to [`scenes/parametric-city/`](../scenes/parametric-city/). Set `PARAMETRIC_CITY_OUTPUT` to choose a different Blender file path.

@@ -12,6 +12,8 @@ The first finished scene is **Cabin in a Snow Globe**. A warmly lit cabin sits a
 
 **3D Logo Sign** turns the repository name into an original cyan-and-amber neon sign on a brushed-metal housing. See the [Blender project](scenes/logo-sign/blender-mcp-sign.blend), [still render](scenes/logo-sign/blender-mcp-sign.png), and [power-on animation](scenes/logo-sign/blender-mcp-sign.mp4).
 
+**Parametric City** is a miniature urban model with three Geometry Nodes controls for grid size, building height, and park coverage. See the [scene guide](scenes/parametric-city/README.md), [Blender project](scenes/parametric-city/parametric-city.blend), and [still render](scenes/parametric-city/parametric-city.png).
+
 ## Repository layout
 
 - [`scenes/`](scenes/) holds Blender projects, renders, and videos, one folder per scene.
