@@ -11,13 +11,13 @@
 | [Marble Run](scenes/marble-run/) | A marble rolls down a spiral, knocks over dominoes, and rings a bell. | Complete |
 | [Room from a Sketch](scenes/room-from-sketch/) | Turn a hand-drawn floor plan into a furnished room that can be viewed from several camera angles. | Complete |
 | [Santa's Emergency Landing](scenes/santas-emergency-landing/) | Santa digs out a stranded sleigh while the reindeer sits on a gift. The sleigh breaks loose and slides downhill. | Complete |
-| [The Last Bus Stop](scenes/the-last-bus-stop/) | A snowy bus stop at blue hour, with a lone traveler, warm streetlight, and a single trail of footprints. | Complete |
+| [The Last Bus Stop](scenes/the-last-bus-stop/) | A snowy bus stop at blue hour, with a lone traveler, a trail of footprints, and an animated bus approaching with its headlights on. | Complete |
+| [A Winter Morning Through the Kitchen Window](scenes/winter-kitchen-window/) | A warm kitchen sill and snowy garden, with a camera focus shift from coffee to the neighbor outside. | Complete |
 
 ## New scene ideas
 
 | Scene | Detailed description | Status |
 | --- | --- | --- |
-| A Winter Morning Through the Kitchen Window | Look out from a cozy kitchen with a steaming cup of coffee on the windowsill and frost along the glass. Outside, a neighbor shovels snow beneath a streetlamp as the sky begins to brighten. Start with the cup in focus, then pull focus to the neighbor to show the distance between indoors and out. | Idea |
 | Orange and Cloves | Place an orange partly studded with cloves on a worn kitchen table, with a few loose cloves and a small piece of peel beside it. Soft side light from a window brings out the pores in the orange peel, the wood grain, and the shadows cast by the cloves. Frame it as a close-up still with the table edge and background out of focus. | Idea |
 | The Christmas Market After Closing | Build a small street with shuttered stalls, strings of lights, and snow on the roofs. Let the camera follow the last footprints between the stalls to a red mitten in the snow. Warm light from the stalls can give the mitten a small pool of light in the dark street. | Idea |
 | A Frozen Pond at Blue Hour | Set a pair of ice skates on the bank and let curved skate marks draw the eye out across the ice. Use a low camera angle so the marks catch the last light, with dark trees on the far shore. A little motion in the reeds and a few snowflakes drifting over the ice are enough for a short, quiet animation. | Idea |
@@ -43,5 +43,6 @@
 | Room from a Sketch | Use a hand-drawn floor plan to place the walls, doors, windows, and furniture. Set up one camera angle from the doorway to show how the room feels, and one from above so it is easy to compare with the sketch. Use daylight from the window to show how the furniture arrangement affects how bright the room feels. |
 | Santa's Emergency Landing | Set the sleigh at an angle in a snowdrift, with presents scattered along the drag marks. Santa digs around the runner while a reindeer lies on top of a present. In an animation, the sleigh can break loose just as Santa leans on the shovel and slide about a meter farther downhill. |
 | The Last Bus Stop | Place a bus shelter and a warm streetlamp beside a snow-covered road at blue hour. One person waits in the light, and a single set of footprints leads to the shelter. That is enough for a finished still. In a short animation, two headlights emerge from the darkness and illuminate the snowflakes as the bus approaches. |
+| A Winter Morning Through the Kitchen Window | Look out from a cozy kitchen with a steaming cup of coffee on the windowsill and frost along the glass. Outside, a neighbor shovels snow beneath a streetlamp as the sky begins to brighten. Start with the cup in focus, then pull focus to the neighbor to show the distance between indoors and out. |
 
 </details>

@@ -107,3 +107,16 @@ Set `SANTA_LANDING_OUTPUT` to choose a different Blender file path.
 $env:BUS_STOP_RENDER = '1'
 blender -b --factory-startup --python-exit-code 1 --python scripts/the-last-bus-stop/build_scene.py
 ```
+
+Set `BUS_STOP_ANIMATE=1` before building to add the bus with [animate_scene.py](the-last-bus-stop/animate_scene.py). Run [render_scene.py](the-last-bus-stop/render_scene.py) on the animated project and pass an MP4 path after `--`. The [verification script](the-last-bus-stop/verify_scene.py) checks the headlights, approach, stop, and optional MP4.
+
+## A Winter Morning Through the Kitchen Window
+
+[`build_scene.py`](winter-kitchen-window/build_scene.py) builds the room and snowy garden and animates the camera’s focus distance. [`render_scene.py`](winter-kitchen-window/render_scene.py) renders the cup and neighbor focus frames.
+
+```powershell
+blender -b --factory-startup --python-exit-code 1 --python scripts/winter-kitchen-window/build_scene.py
+blender -b "scenes/winter-kitchen-window/winter-kitchen-window-generated.blend" --python-exit-code 1 --python scripts/winter-kitchen-window/render_scene.py -- "scenes/winter-kitchen-window/rebuild"
+```
+
+Set `WINTER_WINDOW_OUTPUT` to choose a different Blender file path.
