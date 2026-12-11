@@ -13,6 +13,7 @@ Blender.MCP is a collection of reproducible Blender scenes, from miniature diora
 | [Marble Run](scenes/marble-run/README.md) | A striped marble descends a spiral, topples 13 dominoes, and rings a brass bell. | [Blender](scenes/marble-run/marble-run.blend) · [Still](scenes/marble-run/marble-run.png) · [Video with sound](scenes/marble-run/marble-run.mp4) |
 | [Room from a Sketch](scenes/room-from-sketch/README.md) | A furnished reading room built from a dimensioned floor plan, with three cameras in the Blender project. | [Blender](scenes/room-from-sketch/reading-room.blend) · [Floor plan](scenes/room-from-sketch/floor-plan.svg) · [Cutaway](scenes/room-from-sketch/reading-room-cutaway.png) · [Interior](scenes/room-from-sketch/reading-room-interior.png) |
 | [Santa's Emergency Landing](scenes/santas-emergency-landing/README.md) | Santa frees a sleigh from a snowbank while a reindeer sits on a present. The sleigh slides about a meter downhill. | [Blender](scenes/santas-emergency-landing/santas-emergency-landing.blend) · [Still](scenes/santas-emergency-landing/santas-emergency-landing.png) · [Video](scenes/santas-emergency-landing/santas-emergency-landing.mp4) |
+| [The Last Bus Stop](scenes/the-last-bus-stop/README.md) | A lone traveler waits by a snow-covered road under the warm light of a streetlamp. | [Blender](scenes/the-last-bus-stop/the-last-bus-stop.blend) · [Still](scenes/the-last-bus-stop/the-last-bus-stop.png) |
 
 Each scene guide includes a preview, links to the scripts, and measured build and render times.
 

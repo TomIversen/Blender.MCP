@@ -98,3 +98,12 @@ blender -b "scenes/santas-emergency-landing/santas-emergency-landing-generated.b
 ```
 
 Set `SANTA_LANDING_OUTPUT` to choose a different Blender file path.
+
+## The Last Bus Stop
+
+[`build_scene.py`](the-last-bus-stop/build_scene.py) builds the snowy roadside diorama. Set `BUS_STOP_RENDER=1` to render a PNG alongside the Blender project. Set `BUS_STOP_OUTPUT` to choose a different Blender file path.
+
+```powershell
+$env:BUS_STOP_RENDER = '1'
+blender -b --factory-startup --python-exit-code 1 --python scripts/the-last-bus-stop/build_scene.py
+```
