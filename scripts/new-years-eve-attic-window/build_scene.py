@@ -90,14 +90,15 @@ for j,(pos,color,start,r) in enumerate(bursts):
             sparks.append(((dx*.51,dy*.51,dz*.51),(.021,.021,.021)))
     s.balls("Firework sparks",sparks,hot,burst,sides=8)
     for f,scale in ((1,.001),(start-1,.001),(start+8,.76),(start+18,1),(start+28,.001)):
-        key(burst,"scale",(float(scale),)*3,f)
+        key(burst,"scale",f,(float(scale),)*3)
     lamp=s.light(f"Firework {j} • flash through window",(pos[0]*.25,.23,2.35),(0,-1,1.8),
                  0,color,.72,"POINT")
     for f,power in ((1,0),(start-1,0),(start+4,110),(start+12,50),(start+24,0)):
-        key(lamp.data,"energy",power,f)
+        key(lamp.data,"energy",f,power)
 
 s.light("Blue dusk beyond the gable",(3,4,7),(0,7,-1),630,(.37,.55,1),8)
 s.light("Dim reflected light in the attic",(0,-2.3,2.9),(0,0,1.3),28,(.38,.47,.71),3)
 s.camera((0,-3.85,1.73),(0,6,1.96),lens=43)
 s.finish(ROOT/"scenes/new-years-eve-attic-window/new-years-eve-attic-window.blend",hero=35,end=96)
+
 
