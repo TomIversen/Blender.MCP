@@ -199,3 +199,17 @@ blender -b "$built.blend" --python-exit-code 1 --python scripts/verify_scene.py 
 ```
 
 The [shared renderer](render_scene.py) supports `--frame <number>` for PNGs. It uses the CPU by default. The [verification script](verify_scene.py) checks the camera, image dimensions, and the MP4's frame count, resolution, and frame rate.
+
+## Kelp Forest at Low Tide
+
+The [build script](kelp-forest-at-low-tide/build_scene.py) generates the seabed, kelp blade meshes and shape keys, drifting caustic patterns, and the fish's swim path. It uses Blender's built-in shaders and mesh tools.
+
+```powershell
+$built = 'scenes/kelp-forest-at-low-tide/kelp-forest-at-low-tide-generated'
+blender -b --factory-startup --python-exit-code 1 --python scripts/kelp-forest-at-low-tide/build_scene.py
+blender -b "$built.blend" --python-exit-code 1 --python scripts/render_scene.py -- "$built.png" --device CUDA
+blender -b "$built.blend" --python-exit-code 1 --python scripts/render_scene.py -- "$built.mp4" --device CUDA
+blender -b "$built.blend" --python-exit-code 1 --python scripts/verify_scene.py -- "$built.png" "$built.mp4"
+```
+
+Set `BLENDER_SCENE_OUTPUT` to choose a different new `.blend` file. Omit `--device CUDA` to render on the CPU.
