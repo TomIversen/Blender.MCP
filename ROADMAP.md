@@ -37,7 +37,17 @@
 
 ## New scene ideas
 
-All current ideas have been built and approved.
+### Winter Rally on the Living Room Floor
+
+Build a toy racetrack through a homemade winter landscape beneath the Christmas tree. Two Matchbox cars line up on top of a stack of books. One is a red rally car with a white stripe, the other a dark green off-roader with a spare tire on the roof. Surround them with cotton wool snow, cardboard mountains, and miniature spruce trees. Let the Christmas tree lights blur softly in the background.
+
+**The track** starts at a gate made of popsicle sticks with a handwritten “START” sign. Two orange lanes descend a steep ramp and sweep into a wide, banked turn around a cardboard mountain. The cars cross a narrow bridge over a frozen river made of crumpled aluminum foil, then race through a tunnel cut into a shoebox. A small checkered flag marks the finish line just outside the tunnel.
+
+**The still** frames the cars from wheel height at the exit of the turn. The red car is closest to the camera, half a car length ahead. Keep the off-roader visible in the outside lane and the bridge a little farther back in the frame. Give both cars glossy paint, small chips along the edges, and dust in the wheel arches. Light the track with cool window light and catch warm reflections from the Christmas tree in the paint and foil.
+
+**The animation** can run for about eight seconds. The starting barrier swings up and the cars roll down the ramp. The off-roader closes the gap in the turn. Both cars disappear into the tunnel. Hold the camera at the finish line for a beat before the green car emerges first and hits the flag.
+
+**Building the scene with MCP** can start with the two cars, the ramp, the banked turn, and a camera at wheel height. Once the angle works, add the bridge, tunnel, snow, and lighting. Finally, have each car follow its own curve along the track. Animate the wheels turning and give the cars a little body roll in the turn.
 
 <details>
 <summary>Original concepts for the completed scenes</summary>
