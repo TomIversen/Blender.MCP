@@ -39,6 +39,10 @@ Blender.MCP is a collection of reproducible Blender scenes, from miniature diora
 
 Each scene guide includes a preview, links to the scripts, and measured build and render times.
 
+## MCP compatibility test
+
+[Blender 5.3.1 MCP Test](scenes/blender-531-mcp-test/README.md) documents a live scene build, object transform, and position readback through MCP.
+
 ## Rebuild a scene
 
 Use Blender 5.2 and run the commands from the repository root. For example, this builds a fresh copy of the snow globe in its scene folder.
