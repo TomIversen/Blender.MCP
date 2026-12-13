@@ -265,3 +265,18 @@ blender -b "$built.blend" --python-exit-code 1 --python scripts/verify_scene.py 
 ```
 
 Set `BLENDER_SCENE_OUTPUT` to choose a fresh Blender file path. Omit `--device CUDA` to render on the CPU.
+
+## Winter Rally on the Living Room Floor
+
+[`build_scene.py`](winter-rally/build_scene.py) builds both cars, the track and the winter scenery. The `path` function defines the lanes and banking. Edit `distance` to adjust race timing. The camera cuts are marked on the timeline. Frame 103 is the still.
+
+```powershell
+$built = 'scenes/winter-rally/winter-rally-generated'
+blender -b --factory-startup --python-exit-code 1 --python scripts/winter-rally/build_scene.py
+blender -b "$built.blend" --python-exit-code 1 --python scripts/winter-rally/check_race.py
+blender -b "$built.blend" --python-exit-code 1 --python scripts/render_scene.py -- "$built.png" --device CUDA
+blender -b "$built.blend" --python-exit-code 1 --python scripts/render_scene.py -- "$built.mp4" --device CUDA
+blender -b "$built.blend" --python-exit-code 1 --python scripts/verify_scene.py -- "$built.png" "$built.mp4"
+```
+
+[`check_race.py`](winter-rally/check_race.py) checks framing throughout the race and tests the start, lead change and flag movement. For a different output name, change `$built` and set `$env:BLENDER_SCENE_OUTPUT = "$built.blend"` before building. Choose unused paths. Omit `--device CUDA` for CPU rendering.
