@@ -240,3 +240,28 @@ blender -b "$built.blend" --python-exit-code 1 --python scripts/verify_scene.py 
 ```
 
 Set `BLENDER_SCENE_OUTPUT` to choose a different new `.blend` file. Omit `--device CUDA` to render on the CPU.
+
+## Coastal, workshop, and still-life scenes
+
+| Scene | Build script |
+| --- | --- |
+| A Paper Fjord in an Open Book | [`build_scene.py`](paper-fjord-in-an-open-book/build_scene.py) |
+| Rain on the Tram Table | [`build_scene.py`](rain-on-the-tram-table/build_scene.py) |
+| A Greenhouse After the Rain | [`build_scene.py`](greenhouse-after-the-rain/build_scene.py) |
+| An Old Mill Under the Floorboards | [`build_scene.py`](old-mill-under-the-floorboards/build_scene.py) |
+| A Printshop in Two Colors | [`build_scene.py`](printshop-in-two-colors/build_scene.py) |
+| A Weather Station Above the Clouds | [`build_scene.py`](weather-station-above-the-clouds/build_scene.py) |
+| A Dropped Pomegranate | [`build_scene.py`](dropped-pomegranate/build_scene.py) |
+
+Run the following commands from the repository root. Change the scene folder and filename for another project. For the greenhouse and pomegranate stills, skip the video command and omit the MP4 from verification.
+
+```powershell
+$scene = 'paper-fjord-in-an-open-book'
+$built = "scenes/$scene/$scene-generated"
+blender -b --factory-startup --python-exit-code 1 --python "scripts/$scene/build_scene.py"
+blender -b "$built.blend" --python-exit-code 1 --python scripts/render_scene.py -- "$built.png" --device CUDA
+blender -b "$built.blend" --python-exit-code 1 --python scripts/render_scene.py -- "$built.mp4" --device CUDA
+blender -b "$built.blend" --python-exit-code 1 --python scripts/verify_scene.py -- "$built.png" "$built.mp4"
+```
+
+Set `BLENDER_SCENE_OUTPUT` to choose a fresh Blender file path. Omit `--device CUDA` to render on the CPU.
