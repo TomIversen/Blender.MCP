@@ -26,12 +26,12 @@
 | [The Gnome's Christmas Workshop Beneath the Snow](scenes/gnomes-christmas-workshop-beneath-snow/) | A cutaway shows a gnome painting a toy wagon at a workbench beneath a snow-covered spruce. A wooden train circles the floor as smoke drifts from a brass chimney above. | Complete |
 | [Kelp Forest at Low Tide](scenes/kelp-forest-at-low-tide/) | A silver fish passes through swaying kelp as rippled sunlight drifts over the seabed. | Complete |
 | [Lighthouse in Sea Fog](scenes/lighthouse-in-sea-fog/) | A rotating lighthouse beam crosses the fog and briefly lights up a bell buoy rocking offshore. | Complete |
+| [The Watchmaker's Bench](scenes/the-watchmakers-bench/) | A macro still shows the gears, balance spring, and ruby bearings of an open pocket watch beside the tools used to service it. | Complete |
 
 ## New scene ideas
 
 | Scene | Detailed description | Status |
 | --- | --- | --- |
-| The Watchmaker's Bench | Create a macro still of an open pocket watch on a worn work mat, with tweezers, tiny screws, and a detached bridge beside it. A single desk lamp picks out the brushing on the brass and the red of the jewel bearings. | Idea |
 | A Paper Fjord in an Open Book | Build a miniature fjord out of folded paper, with stepped mountains, cutout pines, and a tiny ferry. Animate the book opening so the cliffs unfold and the ferry rises into place on a paper tab. | Idea |
 | Rain on the Tram Table | Frame a tram ticket and a wet umbrella on a table beside the window. Keep the camera inside while droplets slide down the glass and the reflection of a passing tram moves across the table. | Idea |
 | A Greenhouse After the Rain | Make a close-up still of a seedling bending under the weight of one drop. Show a blurred greenhouse behind it and let the drop refract the shape of a nearby window frame. | Idea |
@@ -67,5 +67,6 @@
 | The Gnome's Christmas Workshop Beneath the Snow | A little workshop sits beneath the roots of a large spruce. Above ground, only a brass chimney, footprints, and a round door with a Christmas wreath are visible. Show the scene as a cutaway through the ground so the gnome can be seen painting a wooden train at the workbench while finished presents pile up along the wall. In a short animation, the train can make its first test run around the workshop as smoke rises from the chimney in the snow. |
 | Kelp Forest at Low Tide | Place the camera just above the seabed, looking up through kelp toward the surface. In a short loop, the fronds sway at different speeds as bands of sunlight drift over the sand. A small fish swims through once to show the scale. |
 | Lighthouse in Sea Fog | Frame a lighthouse from the base of a rocky headland. Wet rocks catch the light from a small service door, and a bell buoy rocks offshore. In a short loop, the rotating beam crosses the fog and briefly reveals the buoy. |
+| The Watchmaker's Bench | Create a macro still of an open pocket watch on a worn work mat, with tweezers, tiny screws, and a detached bridge beside it. A single desk lamp picks out the brushing on the brass and the red of the jewel bearings. |
 
 </details>
