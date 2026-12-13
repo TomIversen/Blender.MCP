@@ -8,8 +8,10 @@ import bpy
 from mathutils import Vector
 
 sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scene_tools import Stage, key
+from rain_material import configure_rainwater
 
 ROOT = Path(__file__).resolve().parents[2]
 TAU = math.tau
@@ -24,7 +26,8 @@ chrome=mat("Brushed window chrome",(.35,.37,.35),.26,.75)
 fabric=mat("Wet burgundy umbrella fabric",(.19,.028,.041),.31,texture=45)
 ticket=mat("Faded ticket card",(.79,.56,.275),.82,texture=35)
 ink=mat("Navy ticket printing",(.065,.08,.095),.78)
-water=mat("Rain drop highlights",(.39,.66,.78),.095,.34,emission=.22)
+water=mat("Rainwater • clear refraction",(1,1,1))
+configure_rainwater(water)
 s.group("Tram window, wall and table")
 s.box("Walnut table",(.02,-1.20,.79),(5.35,2.05,.15),walnut,.058)
 s.box("Table chrome edge",(.00,-2.20,.796),(5.33,.034,.052),chrome,.018)
