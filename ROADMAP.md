@@ -32,13 +32,13 @@
 
 | Scene | Detailed description | Status |
 | --- | --- | --- |
-| A Paper Fjord in an Open Book | Build a miniature fjord out of folded paper, with stepped mountains, cutout pines, and a tiny ferry. Animate the book opening so the cliffs unfold and the ferry rises into place on a paper tab. | Idea |
-| Rain on the Tram Table | Frame a tram ticket and a wet umbrella on a table beside the window. Keep the camera inside while droplets slide down the glass and the reflection of a passing tram moves across the table. | Idea |
-| A Greenhouse After the Rain | Make a close-up still of a seedling bending under the weight of one drop. Show a blurred greenhouse behind it and let the drop refract the shape of a nearby window frame. | Idea |
-| An Old Mill Under the Floorboards | Show a timber grain mill in cutaway, with a stream driving the waterwheel on one side and wooden gears turning the millstones on the other. In a short animation, a trickle of flour falls into an open sack as the millstones turn. | Idea |
-| A Printshop in Two Colors | Set a hand-cranked printing press beside trays of type and a drying rack. Start on a blank sheet, then reveal a two-color poster as it lifts from the inked plate. Let the second color sit slightly out of register so the layers are visible. | Idea |
-| A Weather Station Above the Clouds | Place a small weather station on a rocky summit with a sea of clouds below. Keep the camera beside the instruments as the anemometer spins and the first sunlight reaches the ridge. The clouds drift low enough to reveal a second peak. | Idea |
-| A Dropped Pomegranate | Build a still life around a split pomegranate on a pale stone floor. Frame it from floor level, with a trail of translucent seeds leading from the fruit to a single seed in sharp focus. Use hard side light to pick out the juice and the rough edge of the rind. | Idea |
+| A Paper Fjord in an Open Book | Build a miniature fjord out of folded paper, with stepped mountains, cutout pines, and a tiny ferry. Animate the book opening so the cliffs unfold and the ferry rises into place on a paper tab. | Ready for review |
+| Rain on the Tram Table | Frame a tram ticket and a wet umbrella on a table beside the window. Keep the camera inside while droplets slide down the glass and the reflection of a passing tram moves across the table. | Ready for review |
+| A Greenhouse After the Rain | Make a close-up still of a seedling bending under the weight of one drop. Show a blurred greenhouse behind it and let the drop refract the shape of a nearby window frame. | Ready for review |
+| An Old Mill Under the Floorboards | Show a timber grain mill in cutaway, with a stream driving the waterwheel on one side and wooden gears turning the millstones on the other. In a short animation, a trickle of flour falls into an open sack as the millstones turn. | Ready for review |
+| A Printshop in Two Colors | Set a hand-cranked printing press beside trays of type and a drying rack. Start on a blank sheet, then reveal a two-color poster as it lifts from the inked plate. Let the second color sit slightly out of register so the layers are visible. | Ready for review |
+| A Weather Station Above the Clouds | Place a small weather station on a rocky summit with a sea of clouds below. Keep the camera beside the instruments as the anemometer spins and the first sunlight reaches the ridge. The clouds drift low enough to reveal a second peak. | Ready for review |
+| A Dropped Pomegranate | Build a still life around a split pomegranate on a pale stone floor. Frame it from floor level, with a trail of translucent seeds leading from the fruit to a single seed in sharp focus. Use hard side light to pick out the juice and the rough edge of the rind. | Ready for review |
 
 <details>
 <summary>Original concepts for the completed scenes</summary>
