@@ -214,6 +214,19 @@ blender -b "$built.blend" --python-exit-code 1 --python scripts/verify_scene.py 
 
 Set `BLENDER_SCENE_OUTPUT` to choose a different new `.blend` file. Omit `--device CUDA` to render on the CPU.
 
+## The Watchmaker's Bench
+
+The [build script](the-watchmakers-bench/build_scene.py) creates the machined case and its hinged lid, the toothed wheels and ruby bearings, and the loose tools on the bench. It uses Blender meshes and procedural materials.
+
+```powershell
+$built = 'scenes/the-watchmakers-bench/the-watchmakers-bench-generated'
+blender -b --factory-startup --python-exit-code 1 --python scripts/the-watchmakers-bench/build_scene.py
+blender -b "$built.blend" --python-exit-code 1 --python scripts/render_scene.py -- "$built.png" --device CUDA
+blender -b "$built.blend" --python-exit-code 1 --python scripts/verify_scene.py -- "$built.png"
+```
+
+Set `BLENDER_SCENE_OUTPUT` to choose a different new `.blend` file. Omit `--device CUDA` to render on the CPU.
+
 ## Lighthouse in Sea Fog
 
 The [build script](lighthouse-in-sea-fog/build_scene.py) generates the basalt headland, lighthouse, bell buoy, and fog. It animates the spotlight's rotation, the sea swells, and the buoy's own motion over five seconds.
