@@ -4,11 +4,15 @@ import json
 import math
 import os
 import random
+import sys
 from pathlib import Path
 
 import bmesh
 import bpy
 from mathutils import Matrix, Vector
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from scene_tools import configure_cycles
 
 
 HERE = Path(__file__).resolve().parent
@@ -502,9 +506,8 @@ def build_scene(plan):
     scene.camera=camera("Cutaway camera",(-7.84,-9.30,7.55),(0,.08,1.08),ortho=8.07)
     camera("Interior camera",(-2.38,-1.72,1.62),(.67,.84,1.25),lens=25)
     camera("Desk camera",(1.26,-1.03,1.55),(.43,1.60,1.21),lens=35)
-    scene.render.engine="CYCLES"
+    configure_cycles(scene)
     scene.cycles.samples=56
-    scene.cycles.use_denoising=True
     scene.cycles.max_bounces=7
     scene.render.resolution_x=1200
     scene.render.resolution_y=1040

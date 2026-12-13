@@ -3,11 +3,15 @@
 import math
 import os
 import random
+import sys
 from pathlib import Path
 
 import bmesh
 import bpy
 from mathutils import Matrix, Vector
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from scene_tools import configure_cycles
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -287,9 +291,8 @@ def build_scene():
     scene.timeline_markers.new("Neighbor in focus",frame=48)
     scene.frame_end=72
     scene.render.fps=24
-    scene.render.engine="CYCLES"
+    configure_cycles(scene)
     scene.cycles.samples=48
-    scene.cycles.use_denoising=True
     scene.render.resolution_x,scene.render.resolution_y=1200,900
     scene.render.resolution_percentage=100
     scene.render.image_settings.file_format="PNG"

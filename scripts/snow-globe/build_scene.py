@@ -15,8 +15,12 @@ import math
 import os
 import random
 import runpy
+import sys
 from pathlib import Path
 from mathutils import Matrix, Vector
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from scene_tools import configure_cycles
 
 rng = random.Random(168)
 repo = Path(__file__).resolve().parents[2]
@@ -492,9 +496,8 @@ bg.inputs["Color"].default_value=(.19,.28,.46,1)
 bg.inputs["Strength"].default_value=.22
 scene.world=world
 scene.unit_settings.system="METRIC"
-scene.render.engine="CYCLES"
+configure_cycles(scene)
 scene.cycles.samples=48
-scene.cycles.use_denoising=True
 scene.cycles.transparent_max_bounces=6
 scene.cycles.max_bounces=6
 scene.render.resolution_x=1000

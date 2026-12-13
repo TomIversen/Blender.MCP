@@ -2,10 +2,14 @@
 
 import math
 import os
+import sys
 from pathlib import Path
 
 import bpy
 from mathutils import Vector
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from scene_tools import configure_cycles
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -272,9 +276,8 @@ def build_scene():
     compositor.links.new(layers.outputs["Image"],glare.inputs["Image"])
     compositor.links.new(glare.outputs["Image"],output.inputs["Image"])
 
-    scene.render.engine="CYCLES"
+    configure_cycles(scene)
     scene.cycles.samples=40
-    scene.cycles.use_denoising=True
     scene.cycles.max_bounces=6
     scene.render.resolution_x=1200
     scene.render.resolution_y=800

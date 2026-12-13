@@ -3,6 +3,7 @@
 import math
 import os
 import runpy
+import sys
 from bisect import bisect_right
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -10,6 +11,9 @@ from tempfile import TemporaryDirectory
 import bmesh
 import bpy
 from mathutils import Matrix, Quaternion, Vector
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from scene_tools import configure_cycles
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -390,9 +394,8 @@ def build_scene(audio_file):
     camera.location=(5.1,-10.6,7.6)
     camera.rotation_euler=(Vector((.07,0,1.20))-camera.location).to_track_quat("-Z","Y").to_euler()
     scene.camera=camera
-    scene.render.engine="CYCLES"
+    configure_cycles(scene)
     scene.cycles.samples=42
-    scene.cycles.use_denoising=True
     scene.cycles.max_bounces=6
     scene.render.resolution_x=1200
     scene.render.resolution_y=900

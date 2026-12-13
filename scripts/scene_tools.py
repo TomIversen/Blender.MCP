@@ -8,6 +8,20 @@ import bpy
 from mathutils import Matrix, Vector
 
 
+def configure_cycles(scene):
+    """Set the saved GPU render and viewport denoising options."""
+    scene.render.engine = "CYCLES"
+    cycles = scene.cycles
+    cycles.device = "GPU"
+    cycles.use_denoising = True
+    cycles.denoiser = "OPENIMAGEDENOISE"
+    cycles.denoising_use_gpu = True
+    cycles.use_preview_denoising = True
+    cycles.preview_denoising_use_gpu = True
+    cycles.preview_denoiser = "OPTIX"
+    cycles.preview_denoising_start_sample = 1
+
+
 def key(item, property_name, frame, value):
     setattr(item, property_name, value)
     item.keyframe_insert(data_path=property_name, frame=frame)
@@ -221,9 +235,8 @@ class Stage:
             raise ValueError(f"Choose a new .blend output path: {output}")
         output.parent.mkdir(parents=True,exist_ok=True)
         scene=self.scene
-        scene.render.engine="CYCLES"
+        configure_cycles(scene)
         scene.cycles.samples=samples
-        scene.cycles.use_denoising=True
         scene.render.resolution_x,scene.render.resolution_y=size
         scene.render.resolution_percentage=100
         scene.render.fps,scene.render.fps_base=24,1

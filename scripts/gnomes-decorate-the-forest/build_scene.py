@@ -2,11 +2,15 @@
 import math
 import os
 import random
+import sys
 from pathlib import Path
 
 import bmesh
 import bpy
 from mathutils import Matrix, Vector
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from scene_tools import configure_cycles
 
 ROOT=Path(__file__).resolve().parents[2]
 DEFAULT=ROOT/"scenes/gnomes-decorate-the-forest/gnomes-decorate-the-forest-generated.blend"
@@ -404,9 +408,8 @@ def build_scene():
     camera.location=(3.83,-10.9,5.40)
     camera.rotation_euler=(Vector((0,.14,1.78))-camera.location).to_track_quat("-Z","Y").to_euler()
     scene.camera=camera
-    scene.render.engine="CYCLES"
+    configure_cycles(scene)
     scene.cycles.samples=48
-    scene.cycles.use_denoising=True
     scene.render.resolution_x,scene.render.resolution_y=1200,1000
     scene.render.resolution_percentage=100
     scene.render.image_settings.file_format="PNG"

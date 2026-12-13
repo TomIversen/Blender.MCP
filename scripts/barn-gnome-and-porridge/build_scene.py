@@ -2,11 +2,15 @@
 import math
 import os
 import random
+import sys
 from pathlib import Path
 
 import bmesh
 import bpy
 from mathutils import Matrix, Vector
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from scene_tools import configure_cycles
 
 ROOT=Path(__file__).resolve().parents[2]
 DEFAULT=ROOT/"scenes/barn-gnome-and-porridge/barn-gnome-and-porridge-generated.blend"
@@ -459,9 +463,8 @@ def build_scene():
         key(camera_data.dof,"focus_distance",frame,focus)
     for title,f in (("Paw prints in the snow",1),("The gnome looks away",60),("One step at a time",77),("The cat reaches the top step",118)):
         scene.timeline_markers.new(title,frame=f)
-    scene.render.engine="CYCLES"
+    configure_cycles(scene)
     scene.cycles.samples=50
-    scene.cycles.use_denoising=True
     scene.render.resolution_x,scene.render.resolution_y=1200,900
     scene.render.resolution_percentage=100
     scene.render.image_settings.file_format="PNG"

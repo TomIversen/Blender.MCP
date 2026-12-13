@@ -3,11 +3,15 @@
 import math
 import os
 import random
+import sys
 from pathlib import Path
 
 import bmesh
 import bpy
 from mathutils import Matrix, Vector
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from scene_tools import configure_cycles
 
 
 REPO = Path(__file__).resolve().parents[2]
@@ -376,9 +380,8 @@ def build_scene():
     camera.rotation_euler=(Vector((.05,-.04,.48))-camera.location).to_track_quat("-Z","Y").to_euler()
     scene.camera=camera
     scene.unit_settings.system="METRIC"
-    scene.render.engine="CYCLES"
+    configure_cycles(scene)
     scene.cycles.samples=48
-    scene.cycles.use_denoising=True
     scene.cycles.max_bounces=7
     scene.render.resolution_x=1200
     scene.render.resolution_y=1120

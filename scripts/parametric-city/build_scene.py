@@ -3,11 +3,15 @@
 import math
 import os
 import random
+import sys
 from pathlib import Path
 
 import bmesh
 import bpy
 from mathutils import Matrix, Vector
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from scene_tools import configure_cycles
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -457,9 +461,8 @@ def build_scene():
     blocks.targets[0].data_path=input_value.path_from_id("value")
     driver.expression="1.37 + 2.40 * blocks"
 
-    scene.render.engine="CYCLES"
+    configure_cycles(scene)
     scene.cycles.samples=48
-    scene.cycles.use_denoising=True
     scene.cycles.max_bounces=6
     scene.render.resolution_x=1200
     scene.render.resolution_y=1050
