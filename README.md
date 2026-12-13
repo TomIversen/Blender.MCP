@@ -32,6 +32,18 @@ Blender.MCP is a collection of reproducible Blender scenes, from miniature diora
 
 Each scene guide includes a preview, links to the scripts, and measured build and render times.
 
+## Scenes awaiting approval
+
+| Scene | What it contains | Files |
+| --- | --- | --- |
+| [A Paper Fjord in an Open Book](scenes/paper-fjord-in-an-open-book/README.md) | A pop-up atlas opens to reveal a paper fjord, folded cliffs, cutout spruces, and a tiny ferry that rises on a tab. | [Blender](scenes/paper-fjord-in-an-open-book/paper-fjord-in-an-open-book.blend) · [Still](scenes/paper-fjord-in-an-open-book/paper-fjord-in-an-open-book.png) · [Video](scenes/paper-fjord-in-an-open-book/paper-fjord-in-an-open-book.mp4) |
+| [Rain on the Tram Table](scenes/rain-on-the-tram-table/README.md) | A tram ticket and wet umbrella sit under the window. Rain slides down the glass as a passing streetcar sends warm reflections across the varnished tabletop. | [Blender](scenes/rain-on-the-tram-table/rain-on-the-tram-table.blend) · [Still](scenes/rain-on-the-tram-table/rain-on-the-tram-table.png) · [Video](scenes/rain-on-the-tram-table/rain-on-the-tram-table.mp4) |
+| [A Greenhouse After the Rain](scenes/greenhouse-after-the-rain/README.md) | A water drop hangs from the tip of a bent seedling leaf and refracts nearby greenhouse glazing. A shallow focus keeps the drop and leaf edge distinct from the misty greenhouse behind. | [Blender](scenes/greenhouse-after-the-rain/greenhouse-after-the-rain.blend) · [Still](scenes/greenhouse-after-the-rain/greenhouse-after-the-rain.png) |
+| [An Old Mill Under the Floorboards](scenes/old-mill-under-the-floorboards/README.md) | A timber mill in cutaway exposes a waterwheel, wooden gears, millstones, and a chute that drops flour into an open sack. | [Blender](scenes/old-mill-under-the-floorboards/old-mill-under-the-floorboards.blend) · [Still](scenes/old-mill-under-the-floorboards/old-mill-under-the-floorboards.png) · [Video](scenes/old-mill-under-the-floorboards/old-mill-under-the-floorboards.mp4) |
+| [A Printshop in Two Colors](scenes/printshop-in-two-colors/README.md) | A blank sheet on a hand-cranked proof press lifts to reveal a navy and vermilion railway poster. One ink layer sits slightly out of register. | [Blender](scenes/printshop-in-two-colors/printshop-in-two-colors.blend) · [Still](scenes/printshop-in-two-colors/printshop-in-two-colors.png) · [Video](scenes/printshop-in-two-colors/printshop-in-two-colors.mp4) |
+| [A Weather Station Above the Clouds](scenes/weather-station-above-the-clouds/README.md) | Cup anemometers turn beside a small summit shelter. The first warm light reaches the ridge as a drifting cloud bank uncovers a neighboring peak. | [Blender](scenes/weather-station-above-the-clouds/weather-station-above-the-clouds.blend) · [Still](scenes/weather-station-above-the-clouds/weather-station-above-the-clouds.png) · [Video](scenes/weather-station-above-the-clouds/weather-station-above-the-clouds.mp4) |
+| [A Dropped Pomegranate](scenes/dropped-pomegranate/README.md) | A split pomegranate and its pith sit on pale limestone. A trail of translucent arils and a little juice lead from the fruit to a single foreground seed. | [Blender](scenes/dropped-pomegranate/dropped-pomegranate.blend) · [Still](scenes/dropped-pomegranate/dropped-pomegranate.png) |
+
 ## Rebuild a scene
 
 Use Blender 5.2 and run the commands from the repository root. For example, this builds a fresh copy of the snow globe in its scene folder.
