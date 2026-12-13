@@ -27,18 +27,17 @@
 | [Kelp Forest at Low Tide](scenes/kelp-forest-at-low-tide/) | A silver fish passes through swaying kelp as rippled sunlight drifts over the seabed. | Complete |
 | [Lighthouse in Sea Fog](scenes/lighthouse-in-sea-fog/) | A rotating lighthouse beam crosses the fog and briefly lights up a bell buoy rocking offshore. | Complete |
 | [The Watchmaker's Bench](scenes/the-watchmakers-bench/) | A macro still shows the gears, balance spring, and ruby bearings of an open pocket watch beside the tools used to service it. | Complete |
+| [A Paper Fjord in an Open Book](scenes/paper-fjord-in-an-open-book/) | A pop-up atlas opens to reveal a paper fjord, folded cliffs, cutout spruces, and a tiny ferry that rises on a tab. | Complete |
+| [Rain on the Tram Table](scenes/rain-on-the-tram-table/) | A tram ticket and wet umbrella sit under the window. Rain slides down the glass as a passing streetcar sends warm reflections across the varnished tabletop. | Complete |
+| [A Greenhouse After the Rain](scenes/greenhouse-after-the-rain/) | A water drop hangs from the tip of a bent seedling leaf and refracts nearby greenhouse glazing. A shallow focus keeps the drop and leaf edge distinct from the misty greenhouse behind. | Complete |
+| [An Old Mill Under the Floorboards](scenes/old-mill-under-the-floorboards/) | A timber mill in cutaway exposes a waterwheel, wooden gears, millstones, and a chute that drops flour into an open sack. | Complete |
+| [A Printshop in Two Colors](scenes/printshop-in-two-colors/) | A blank sheet on a hand-cranked proof press lifts to reveal a navy and vermilion railway poster. One ink layer sits slightly out of register. | Complete |
+| [A Weather Station Above the Clouds](scenes/weather-station-above-the-clouds/) | Cup anemometers turn beside a small summit shelter. The first warm light reaches the ridge as a drifting cloud bank uncovers a neighboring peak. | Complete |
+| [A Dropped Pomegranate](scenes/dropped-pomegranate/) | A split pomegranate and its pith sit on pale limestone. A trail of translucent arils and a little juice lead from the fruit to a single foreground seed. | Complete |
 
 ## New scene ideas
 
-| Scene | Detailed description | Status |
-| --- | --- | --- |
-| A Paper Fjord in an Open Book | Build a miniature fjord out of folded paper, with stepped mountains, cutout pines, and a tiny ferry. Animate the book opening so the cliffs unfold and the ferry rises into place on a paper tab. | Ready for review |
-| Rain on the Tram Table | Frame a tram ticket and a wet umbrella on a table beside the window. Keep the camera inside while droplets slide down the glass and the reflection of a passing tram moves across the table. | Ready for review |
-| A Greenhouse After the Rain | Make a close-up still of a seedling bending under the weight of one drop. Show a blurred greenhouse behind it and let the drop refract the shape of a nearby window frame. | Ready for review |
-| An Old Mill Under the Floorboards | Show a timber grain mill in cutaway, with a stream driving the waterwheel on one side and wooden gears turning the millstones on the other. In a short animation, a trickle of flour falls into an open sack as the millstones turn. | Ready for review |
-| A Printshop in Two Colors | Set a hand-cranked printing press beside trays of type and a drying rack. Start on a blank sheet, then reveal a two-color poster as it lifts from the inked plate. Let the second color sit slightly out of register so the layers are visible. | Ready for review |
-| A Weather Station Above the Clouds | Place a small weather station on a rocky summit with a sea of clouds below. Keep the camera beside the instruments as the anemometer spins and the first sunlight reaches the ridge. The clouds drift low enough to reveal a second peak. | Ready for review |
-| A Dropped Pomegranate | Build a still life around a split pomegranate on a pale stone floor. Frame it from floor level, with a trail of translucent seeds leading from the fruit to a single seed in sharp focus. Use hard side light to pick out the juice and the rough edge of the rind. | Ready for review |
+All current ideas have been built and approved.
 
 <details>
 <summary>Original concepts for the completed scenes</summary>
@@ -68,5 +67,12 @@
 | Kelp Forest at Low Tide | Place the camera just above the seabed, looking up through kelp toward the surface. In a short loop, the fronds sway at different speeds as bands of sunlight drift over the sand. A small fish swims through once to show the scale. |
 | Lighthouse in Sea Fog | Frame a lighthouse from the base of a rocky headland. Wet rocks catch the light from a small service door, and a bell buoy rocks offshore. In a short loop, the rotating beam crosses the fog and briefly reveals the buoy. |
 | The Watchmaker's Bench | Create a macro still of an open pocket watch on a worn work mat, with tweezers, tiny screws, and a detached bridge beside it. A single desk lamp picks out the brushing on the brass and the red of the jewel bearings. |
+| A Paper Fjord in an Open Book | Build a miniature fjord out of folded paper, with stepped mountains, cutout pines, and a tiny ferry. Animate the book opening so the cliffs unfold and the ferry rises into place on a paper tab. |
+| Rain on the Tram Table | Frame a tram ticket and a wet umbrella on a table beside the window. Keep the camera inside while droplets slide down the glass and the reflection of a passing tram moves across the table. |
+| A Greenhouse After the Rain | Make a close-up still of a seedling bending under the weight of one drop. Show a blurred greenhouse behind it and let the drop refract the shape of a nearby window frame. |
+| An Old Mill Under the Floorboards | Show a timber grain mill in cutaway, with a stream driving the waterwheel on one side and wooden gears turning the millstones on the other. In a short animation, a trickle of flour falls into an open sack as the millstones turn. |
+| A Printshop in Two Colors | Set a hand-cranked printing press beside trays of type and a drying rack. Start on a blank sheet, then reveal a two-color poster as it lifts from the inked plate. Let the second color sit slightly out of register so the layers are visible. |
+| A Weather Station Above the Clouds | Place a small weather station on a rocky summit with a sea of clouds below. Keep the camera beside the instruments as the anemometer spins and the first sunlight reaches the ridge. The clouds drift low enough to reveal a second peak. |
+| A Dropped Pomegranate | Build a still life around a split pomegranate on a pale stone floor. Frame it from floor level, with a trail of translucent seeds leading from the fruit to a single seed in sharp focus. Use hard side light to pick out the juice and the rough edge of the rind. |
 
 </details>
