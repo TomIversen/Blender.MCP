@@ -1,3 +1,4 @@
+from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont
 from math import cos,sin,tau
 S=2
@@ -132,4 +133,4 @@ box(4.34,12.92,1.32,.35,'#faf9f5')
 txt(5,13.09,'10.00 m',19,ink,True)
 txt(-.23,13.57,'Inside dimensions   10.00 × 7.00 m     /     Room areas exclude partitions.',17,muted,False,'lm')
 txt(10.23,13.57,'CONCEPT PLAN',16,muted,True,'rm')
-im.save('compact-home-70m2.png')
+im.save(Path(__file__).resolve().parents[2] / 'scenes' / 'compact-home' / 'compact-home-70m2.png')

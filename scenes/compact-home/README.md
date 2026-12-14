@@ -1,6 +1,6 @@
 # Compact Home 70
 
-[Room tour](tour.html) · [Blender project](compact-home.blend) · [Dimensioned plan](../../compact-home-70m2.png) · [Build commands](../../scripts/README.md#compact-home-70)
+[Room tour](tour.html) · [Blender project](compact-home.blend) · [Dimensioned plan](compact-home-70m2.png) · [Build commands](../../scripts/README.md#compact-home-70)
 
 This two-bedroom concept places a 10 × 7 m home in a Thai village garden. Palms, flowering vines and woven pendant lamps frame an 8 × 3.2 m terrace. Seven timber treads lead up to the deck, which forms the final landing 1.20 m above grade. The interior area includes partitions and excludes the terrace. The pier layout, floor height and roof are illustrative. Local flood levels and structural performance have not been assessed.
 
