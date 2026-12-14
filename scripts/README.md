@@ -10,6 +10,7 @@ Use Blender 5.3.1 for the [animated paper village](../scenes/living-christmas-ca
 $base = 'scenes/living-christmas-card/living-christmas-card-generated'
 blender -b --factory-startup --python-exit-code 1 -P scripts/living-christmas-card/build_scene.py
 blender -b "$base.blend" --python-exit-code 1 -P scripts/living-christmas-card/verify_folds.py
+blender -b "$base.blend" --python-exit-code 1 -P scripts/living-christmas-card/verify_skaters.py
 foreach ($mode in 'still','film','loop','portrait') {
     blender -b "$base.blend" --python-exit-code 1 -P scripts/living-christmas-card/render.py -- $base $mode
 }
@@ -17,6 +18,8 @@ blender -b "$base.blend" --python-exit-code 1 -P scripts/living-christmas-card/v
 ```
 
 The [builder](living-christmas-card/build_scene.py) runs the [village animation](living-christmas-card/village.py). The [renderer](living-christmas-card/render.py) writes the 4K still at frame 697 and eleven additional stills at their saved camera frames. The [verifier](living-christmas-card/verify.py) checks both still sizes and all three movies. The gallery expects published filenames without the generated suffix.
+
+The background build runs the [compositor setup](living-christmas-card/compositor.py) after the village animation. It appends Film Grain from Blender 5.3.1's bundled assets. The saved project contains the node group locally. The verifier checks the settings and connections for Fog Glow, Bloom and animated Super 8 mm grain. The live MCP preview skips this setup.
 
 With the MCP add-on connected, run `python scripts/living-christmas-card/show_live.py` from a Python environment with mcp-for-blender installed. This creates a separate scene in the current session and leaves it unsaved. Use `--upgrade` only on the original paper model before adding the village.
 
