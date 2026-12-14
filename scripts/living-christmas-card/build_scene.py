@@ -69,7 +69,8 @@ t.group("02 Book and greeting")
 t.box("Green cover",(0,0,-.049),(4,3,.041),pine,.019)
 t.box("Gold edge",(0,0,-.027),(3.94,2.94,.012),gold,.006)
 t.box("Snow field",(0,0,-.014),(3.9,2.90,.026),snow,.012)
-lid=hinge("Spine",0,1.49,.155,145,224)
+# Clear the rear ridge before it reaches vertical at frame 215.
+lid=hinge("Spine",0,1.49,.155,145,214)
 t.box("Night",(0,0,1.49),(4,.042,2.98),ink,.017,lid)
 t.box("Forest binding",(0,.034,1.49),(4,.028,2.98),pine,.012,lid)
 for side in [-1,1]:

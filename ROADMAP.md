@@ -35,20 +35,12 @@
 | [A Weather Station Above the Clouds](scenes/weather-station-above-the-clouds/) | Cup anemometers turn beside a small summit shelter. The first warm light reaches the ridge as a drifting cloud bank uncovers a neighboring peak. | Complete |
 | [A Dropped Pomegranate](scenes/dropped-pomegranate/) | A split pomegranate and its pith sit on pale limestone. A trail of translucent arils and a little juice lead from the fruit to a single foreground seed. | Complete |
 | [Living Christmas Card](scenes/living-christmas-card/) | A pop-up village comes to life beneath the northern lights. [Original brief](scenes/living-christmas-card/BRIEF.md) | Complete |
+| [Winter Rally on the Living Room Floor](scenes/winter-rally/) | Two toy cars race through a snowy landscape beneath the Christmas tree and emerge from a tunnel at the finish line. | Complete |
+| [Compact Home 70](scenes/compact-home/) | A raised two-bedroom home in a Thai village with a covered terrace and an interactive room tour. | Complete |
 
 ## New scene ideas
 
-### Winter Rally on the Living Room Floor
-
-Build a toy racetrack through a homemade winter landscape beneath the Christmas tree. Two Matchbox cars line up on top of a stack of books. One is a red rally car with a white stripe, the other a dark green off-roader with a spare tire on the roof. Surround them with cotton wool snow, cardboard mountains, and miniature spruce trees. Let the Christmas tree lights blur softly in the background.
-
-**The track** starts at a gate made of popsicle sticks with a handwritten “START” sign. Two orange lanes descend a steep ramp and sweep into a wide, banked turn around a cardboard mountain. The cars cross a narrow bridge over a frozen river made of crumpled aluminum foil, then race through a tunnel cut into a shoebox. A small checkered flag marks the finish line just outside the tunnel.
-
-**The still** frames the cars from wheel height at the exit of the turn. The red car is closest to the camera, half a car length ahead. Keep the off-roader visible in the outside lane and the bridge a little farther back in the frame. Give both cars glossy paint, small chips along the edges, and dust in the wheel arches. Light the track with cool window light and catch warm reflections from the Christmas tree in the paint and foil.
-
-**The animation** can run for about eight seconds. The starting barrier swings up and the cars roll down the ramp. The off-roader closes the gap in the turn. Both cars disappear into the tunnel. Hold the camera at the finish line for a beat before the green car emerges first and hits the flag.
-
-**Building the scene with MCP** can start with the two cars, the ramp, the banked turn, and a camera at wheel height. Once the angle works, add the bridge, tunnel, snow, and lighting. Finally, have each car follow its own curve along the track. Animate the wheels turning and give the cars a little body roll in the turn.
+No open scene ideas at present.
 
 <details>
 <summary>Original concepts for the completed scenes</summary>
@@ -86,6 +78,18 @@ Build a toy racetrack through a homemade winter landscape beneath the Christmas 
 | A Weather Station Above the Clouds | Place a small weather station on a rocky summit with a sea of clouds below. Keep the camera beside the instruments as the anemometer spins and the first sunlight reaches the ridge. The clouds drift low enough to reveal a second peak. |
 | A Dropped Pomegranate | Build a still life around a split pomegranate on a pale stone floor. Frame it from floor level, with a trail of translucent seeds leading from the fruit to a single seed in sharp focus. Use hard side light to pick out the juice and the rough edge of the rind. |
 
+
+### Winter Rally on the Living Room Floor
+
+Build a toy racetrack through a homemade winter landscape beneath the Christmas tree. Two Matchbox cars line up on top of a stack of books. One is a red rally car with a white stripe, the other a dark green off-roader with a spare tire on the roof. Surround them with cotton wool snow, cardboard mountains, and miniature spruce trees. Let the Christmas tree lights blur softly in the background.
+
+**The track** starts at a gate made of popsicle sticks with a handwritten “START” sign. Two orange lanes descend a steep ramp and sweep into a wide, banked turn around a cardboard mountain. The cars cross a narrow bridge over a frozen river made of crumpled aluminum foil, then race through a tunnel cut into a shoebox. A small checkered flag marks the finish line just outside the tunnel.
+
+**The still** frames the cars from wheel height at the exit of the turn. The red car is closest to the camera, half a car length ahead. Keep the off-roader visible in the outside lane and the bridge a little farther back in the frame. Give both cars glossy paint, small chips along the edges, and dust in the wheel arches. Light the track with cool window light and catch warm reflections from the Christmas tree in the paint and foil.
+
+**The animation** can run for about eight seconds. The starting barrier swings up and the cars roll down the ramp. The off-roader closes the gap in the turn. Both cars disappear into the tunnel. Hold the camera at the finish line for a beat before the green car emerges first and hits the flag.
+
+**Building the scene with MCP** can start with the two cars, the ramp, the banked turn, and a camera at wheel height. Once the angle works, add the bridge, tunnel, snow, and lighting. Finally, have each car follow its own curve along the track. Animate the wheels turning and give the cars a little body roll in the turn.
 
 ### Living Christmas Card (*Levende julekort*)
 

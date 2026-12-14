@@ -10,6 +10,8 @@ from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
 PROMPT = "fortsett med resten av scenen"
+if "--fix-cover" in sys.argv:
+    PROMPT = "jeg så litt nærmere på levende julekort, og ser at mellom 8-9 sekunder ut i filmen klipper fjelltoppene gjennom kortet. Det kunne vært fikset på"
 
 
 def model():
@@ -91,6 +93,22 @@ async def main():
                     raise RuntimeError(message)
                 return message
             await call("get_scene_info", fields=["settings"], limit=2)
+            if "--fix-cover" in sys.argv:
+                reply=await call("execute_blender_code",code="""import bpy
+scene=bpy.context.scene
+assert scene.name=="Living Christmas Card"
+lid=scene.objects["Spine"]
+action=lid.animation_data.action
+curves=[curve for layer in action.layers for strip in layer.strips for bag in strip.channelbags for curve in bag.fcurves if curve.data_path in ("rotation_euler","scale")]
+assert len(curves)==6
+assert all(abs(curve.keyframe_points[-1].co.x-224)<.001 for curve in curves)
+for curve in curves:
+    curve.keyframe_points[-1].co.x=214
+    curve.update()
+scene.frame_set(scene.frame_current)
+print("FOLD_READY",scene.frame_current)""")
+                assert "FOLD_READY" in reply
+                return
             reply=await call("execute_blender_code",code=model())
             assert "CARD_READY" in reply
             await call("get_scene_info",fields=["settings"],limit=2)
