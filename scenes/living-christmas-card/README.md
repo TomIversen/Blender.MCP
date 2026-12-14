@@ -10,7 +10,7 @@ The cover lifts from a candlelit table and three ridges rise behind eight painte
 
 The [compositor](../../scripts/living-christmas-card/compositor.py) applies Fog Glow (Low, Size 0.8), then Bloom (Medium, Strength 0.167). The final Film Grain node uses Super 8 mm with Factor 0.4 and Animated enabled. Each frame gets a new grain pattern, including in the snow loop.
 
-Open the project at frame 697 or play frames 1–720 at 24 fps. Edit the text objects **Inscription**, **Greeting** and **Personal message** to personalize the card. Camera 01 follows the action. Cameras 02–12 hold still compositions. Postcard master frames the four-second loop.
+The project opens at frame 193 with both lines at full size. The heading grows over frames 151-182 and the personal message over frames 166-193. Its separate Parchment.001 material has Emission Strength 1.000. The text stays on the card as the camera moves through the village. Preview the hero composition at frame 697 or play frames 1–720 at 24 fps. Edit the text objects **Inscription**, **Greeting** and **Personal message** to personalize the card. Camera 01 follows the action. Cameras 02–12 hold still compositions. Postcard master frames the four-second loop.
 
 The [skating check](../../scripts/living-christmas-card/verify_skaters.py) samples both paths every half frame. At full scale, a disc enclosing each skater clears the boards, rails and posts by at least 4.5 mm horizontally.
 
@@ -22,15 +22,15 @@ This is a stylized paper interpretation of the [brief](BRIEF.md). The folds use 
 
 ## Production
 
-Blender 5.3.1 rendered the scene using EEVEE on a Quadro RTX 4000. All videos use 24 fps. Build time includes startup. Render times measure the individual Blender render calls. Design, scripting and live MCP time were untracked.
+Blender 5.3.1 rendered the scene using EEVEE on a Quadro RTX 4000. All videos use 24 fps. Build time measures a separate script rebuild including startup. The renders use the artist-edited project. Render times measure the individual Blender render calls. Design, scripting and live MCP time were untracked.
 
 | Step | Output | Time |
 | --- | --- | ---: |
-| Build and save | Editable project | 2.62 s |
-| Hero still | 3840 × 2160 | 8.03 s |
-| Eleven camera stills | 1920 × 1080 each | 12.82 s |
-| Main film | 1920 × 1080, 720 frames | 248.52 s |
-| Snow loop | 1280 × 720, 96 frames | 25.26 s |
-| Portrait | 720 × 1280, 720 frames | 131.34 s |
+| Build and save | Editable project | 2.66 s |
+| Hero still | 3840 × 2160 | 6.72 s |
+| Eleven camera stills | 1920 × 1080 each | 10.02 s |
+| Main film | 1920 × 1080, 720 frames | 212.97 s |
+| Snow loop | 1280 × 720, 96 frames | 24.81 s |
+| Portrait | 720 × 1280, 720 frames | 130.56 s |
 
 [Build](../../scripts/living-christmas-card/build_scene.py) · [Village](../../scripts/living-christmas-card/village.py) · [MCP](../../scripts/living-christmas-card/show_live.py) · [Render](../../scripts/living-christmas-card/render.py) · [Verify](../../scripts/living-christmas-card/verify.py) · [Commands](../../scripts/README.md#living-christmas-card)
