@@ -16,29 +16,29 @@ Collections 14–18 hold the opaque terrace roof, three indoor AC units, curtain
 
 ## Measured times
 
-Building and saving took 7.9 s. The sofa view uses a 19 mm lens 1.15 m above the deck. Nine views were rendered again for the lower windows, including the straight-on stove view. Blender 5.3.1 rendered all 22 images with Cycles on the CPU. Times include startup. Design, scripting and live MCP time were untracked.
+Building and saving took 7.9 s. The sofa view uses a 19 mm lens 1.15 m above the deck. All views were rendered from the same saved project after lowering the two windows by the cooktop. Blender 5.3.1 rendered all 22 images with Cycles on the CPU. Times include startup. Design, scripting and live MCP time were untracked.
 
 | View | Pixels | Render |
 | --- | --- | --- |
-| [Raised house and garden](compact-home-exterior.png) | 1800 × 1200 | 19.2 s |
-| [Furnished section](compact-home.png) | 1800 × 1440 | 19.5 s |
-| [Overhead plan](compact-home-plan.png) | 1800 × 1440 | 20.9 s |
-| [The garden entrance](compact-home-deck.png) | 1800 × 1200 | 22.9 s |
-| [Sink and cooking area](compact-home-kitchen.png) | 1800 × 1200 | 27.0 s |
-| [Dining table and ceiling fan](compact-home-dining.png) | 1800 × 1200 | 28.5 s |
-| [Window seat and sofa](compact-home-lounge.png) | 1800 × 1200 | 29.1 s |
-| [Overhead layout](compact-home-bath.png) | 1200 × 1200 | 13.2 s |
-| [Seven steps to the terrace](compact-home-steps.png) | 960 × 640 | 6.1 s |
-| [Climbing screen and seating](compact-home-porch.png) | 960 × 640 | 6.2 s |
-| [View from the terrace sofa](compact-home-sofa.png) | 1800 × 1200 | 21.0 s |
-| [Landscape prints above the television](compact-home-media.png) | 960 × 640 | 7.0 s |
-| [The view towards the lounge](compact-home-table.png) | 960 × 640 | 7.3 s |
-| [Extractor and paired kitchen windows](compact-home-stove.png) | 960 × 640 | 7.6 s |
-| [Double bed and landscape prints](compact-home-main.png) | 960 × 640 | 7.1 s |
-| [Closets and doorway](compact-home-wardrobe.png) | 960 × 640 | 7.2 s |
-| [Single bed and garden window](compact-home-single.png) | 960 × 640 | 7.1 s |
-| [Closet and doorway](compact-home-guest.png) | 960 × 640 | 7.3 s |
-| [Gallery wall](compact-home-hall.png) | 960 × 640 | 7.4 s |
-| [View towards the kitchen](compact-home-passage.png) | 960 × 640 | 7.3 s |
-| [Shower and laundry](compact-home-laundry.png) | 960 × 640 | 7.6 s |
-| [Mirror and washbasin](compact-home-vanity.png) | 960 × 640 | 7.7 s |
+| [Raised house and garden](compact-home-exterior.png) | 1800 × 1200 | 19.0 s |
+| [Furnished section](compact-home.png) | 1800 × 1440 | 18.5 s |
+| [Overhead plan](compact-home-plan.png) | 1800 × 1440 | 19.3 s |
+| [The garden entrance](compact-home-deck.png) | 1800 × 1200 | 22.5 s |
+| [Sink and cooking area](compact-home-kitchen.png) | 1800 × 1200 | 27.1 s |
+| [Dining table and ceiling fan](compact-home-dining.png) | 1800 × 1200 | 28.1 s |
+| [Window seat and sofa](compact-home-lounge.png) | 1800 × 1200 | 30.2 s |
+| [Overhead layout](compact-home-bath.png) | 1200 × 1200 | 14.5 s |
+| [Seven steps to the terrace](compact-home-steps.png) | 960 × 640 | 5.6 s |
+| [Climbing screen and seating](compact-home-porch.png) | 960 × 640 | 6.4 s |
+| [View from the terrace sofa](compact-home-sofa.png) | 1800 × 1200 | 23.5 s |
+| [Landscape prints above the television](compact-home-media.png) | 960 × 640 | 7.4 s |
+| [The view towards the lounge](compact-home-table.png) | 960 × 640 | 7.4 s |
+| [Extractor and paired kitchen windows](compact-home-stove.png) | 960 × 640 | 7.2 s |
+| [Double bed and landscape prints](compact-home-main.png) | 960 × 640 | 7.6 s |
+| [Closets and doorway](compact-home-wardrobe.png) | 960 × 640 | 7.7 s |
+| [Single bed and garden window](compact-home-single.png) | 960 × 640 | 7.8 s |
+| [Closet and doorway](compact-home-guest.png) | 960 × 640 | 8.0 s |
+| [Gallery wall](compact-home-hall.png) | 960 × 640 | 7.7 s |
+| [View towards the kitchen](compact-home-passage.png) | 960 × 640 | 7.6 s |
+| [Shower and laundry](compact-home-laundry.png) | 960 × 640 | 8.5 s |
+| [Mirror and washbasin](compact-home-vanity.png) | 960 × 640 | 8.4 s |
