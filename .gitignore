@@ -8,6 +8,8 @@
 /scenes/**/*-generated.mp4
 /scenes/**/winter-scene-render-*/
 /scenes/**/.render-*.mp4
+/scenes/**/images/**
+
 
 # Python bytecode
 __pycache__/
