@@ -25,7 +25,7 @@ Arrange the scene in layers from the front edge toward the raised back panel.
 
 | Layer | Composition |
 | --- | --- |
-| Front border | Leave a clear strip for the gold greeting and signature. |
+| Front border | Leave a clear strip for the gold heading and personal message. |
 | Foreground | Frozen pond, two skaters, a bench, a little wooden bridge and a snowman. |
 | Village square | A decorated spruce surrounded by stalls, cottages and painted figures. |
 | Railway | A tunnel on the left, a stone bridge over the stream and a station on the right. Let the locomotive pass behind the tree. |
@@ -83,6 +83,10 @@ Use these color temperatures as starting points. Balance the warm windows agains
 | Winter sky | 8,500 K |
 | Moonlight | 9,000 K |
 
+### Compositing
+
+Apply Fog Glow first (Low quality, Size 0.8), followed by Bloom (Medium quality, Strength 0.167). Finish with Film Grain using the Super 8 mm preset, Factor 0.4 and Animated enabled so the grain changes on every frame.
+
 ## Storyboard
 
 Plan for 30 seconds at 24 fps, or 720 frames. Keep the opening and closing camera moves slow enough for the lettering to remain legible.
@@ -91,19 +95,23 @@ Plan for 30 seconds at 24 fps, or 720 frames. Keep the opening and closing camer
 | --- | --- |
 | 0–3 s | Glide across the table past the candle and rising cocoa steam. |
 | 3–6 s | Shift focus to the gold lettering on the closed cover. |
-| 6–10 s | Open the card. Mountains, trees and buildings unfold in sequence. |
+| 6–10 s | Open the card. Both lines of the greeting reach full size by 8 seconds. Mountains, trees and buildings unfold in sequence. |
 | 10–13 s | Lights come on one window at a time, starting in the red cabin. |
 | 13–16 s | Snow begins falling inside the card. Smoke rises from the chimneys. |
 | 16–20 s | The locomotive emerges from the tunnel and crosses the stone bridge. |
 | 20–23 s | Move toward the square. Light the spruce from the lowest branches to the star. |
 | 23–26 s | The aurora ripples as the sleigh crosses the moon. |
 | 26–28 s | Pull back to reveal the complete card and its reflection in the bauble. |
-| 28–30 s | Reveal the gold greeting and hold it steady as snow continues to fall. |
+| 28–30 s | Hold both lines of the greeting steady as snow continues to fall. |
 
-Keep the message, name and year editable in Blender. Use the Norwegian greeting below for the full still. For the two-second closing shot, prioritize the first line and let the longer message appear during the pullback if needed.
+### Personal greeting
+
+Give viewers time to read the greeting as the card opens. Scale the gold heading (`Greeting`) up from frame 151 to 182 and the second line (`Personal message`) from frame 166 to 193. At frame 193, eight seconds into the film, both lines are at full size. Keep them on the card throughout the village tour so the camera returns to the complete message during the final pullback.
+
+Keep both lines editable in Blender. Use a separate warm parchment material (`Parchment.001`) with Emission Strength 1.000 on the second line so it stays legible against the green border. Leave the gold heading and shop signs unchanged.
 
 > **God jul og godt nytt år**<br>
-> Må julen bringe glede, varme og mange små magiske øyeblikk.<br>
+> Må julen bringe glede, varme og mange små magiske øyeblikk.
 
 ## Permanent cameras
 
