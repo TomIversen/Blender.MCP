@@ -2,6 +2,14 @@
 
 Blender.MCP is a collection of reproducible Blender scenes, from miniature dioramas to procedural models and short animations. Model Context Protocol (MCP) connects an assistant to a running Blender session for interactive scene creation and inspection. The Python scripts also run directly in Blender.
 
+## In progress
+
+[Living Christmas Card](scenes/living-christmas-card/README.md) · [Editable scene](scenes/living-christmas-card/living-christmas-card.blend) · [Still](scenes/living-christmas-card/living-christmas-card.png) · [Motion study](scenes/living-christmas-card/living-christmas-card.mp4)
+
+## In progress
+
+[Living Christmas Card](scenes/living-christmas-card/README.md) · [Editable scene](scenes/living-christmas-card/living-christmas-card.blend) · [Still](scenes/living-christmas-card/living-christmas-card.png) · [Motion study](scenes/living-christmas-card/living-christmas-card.mp4)
+
 ## Finished scenes
 
 | Scene | What it contains | Files |

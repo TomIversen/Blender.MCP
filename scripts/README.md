@@ -2,6 +2,20 @@
 
 Each scene uses matching folders under [`scripts/`](.) and [`scenes/`](../scenes/). Run the commands below from the repository root with Blender 5.2.
 
+## Living Christmas Card
+
+Use Blender 5.3.1 for the [first paper model](../scenes/living-christmas-card/README.md). Choose unused paths for the build and both renders. The preview checks its own reduced frame count, frame rate and pixel dimensions.
+
+```powershell
+$base = 'scenes/living-christmas-card/living-christmas-card-generated'
+blender -b --factory-startup --python-exit-code 1 -P scripts/living-christmas-card/build_scene.py
+blender -b "$base.blend" --python-exit-code 1 -P scripts/render_scene.py -- "$base.png"
+blender -b "$base.blend" --python-exit-code 1 -P scripts/verify_scene.py -- "$base.png"
+blender -b "$base.blend" --python-exit-code 1 -P scripts/living-christmas-card/preview.py -- "$base.mp4"
+```
+
+With the MCP add-on connected, run `python scripts/living-christmas-card/show_live.py` from a Python environment with mcp-for-blender installed. This creates a separate scene in the current session and leaves it unsaved.
+
 ## Cabin in a Snow Globe
 
 - [`build_scene.py`](snow-globe/build_scene.py) builds and saves an editable Blender project.
