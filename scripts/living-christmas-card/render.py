@@ -1,0 +1,53 @@
+"""Render one edition from a fresh load of the finished card."""
+import bpy,sys,math,time
+from pathlib import Path
+args=sys.argv[sys.argv.index("--")+1:]
+base=Path(args[0]).resolve()
+mode=args[1]
+s=bpy.context.scene
+r=s.render
+r.use_persistent_data=True
+r.fps=24
+s.eevee.taa_render_samples=6
+def render(path,film=False):
+    assert not path.exists(),path
+    r.filepath=str(path)
+    start=time.perf_counter()
+    bpy.ops.render.render(animation=film,write_still=not film)
+    assert path.is_file()
+    print("MEASURED",path.name,round(time.perf_counter()-start,2),flush=True)
+if mode in ("film","portrait","loop"):
+    r.image_settings.media_type="VIDEO"
+    r.ffmpeg.format="MPEG4"
+    r.ffmpeg.codec="H264"
+    r.ffmpeg.constant_rate_factor="HIGH"
+    if mode=="portrait":
+        r.resolution_x,r.resolution_y=720,1280
+        s.objects["Room"].scale.z=4
+        s.camera.data.lens=28
+        s.eevee.taa_render_samples=4
+    if mode=="loop":
+        s.frame_set(697)
+        s.camera=s.objects["Postcard master"]
+        for ob in s.objects:
+            if ob.animation_data and not ob.name.startswith(("Snowfall","Skater","Steam","Flame","Ember")):
+                ob.animation_data_clear()
+        s.frame_start,s.frame_end=575,670
+        r.resolution_x,r.resolution_y=1280,720
+    render(base.with_name(base.name+("" if mode=="film" else "-"+mode)+".mp4"),True)
+else:
+    r.image_settings.media_type="IMAGE"
+    r.image_settings.file_format="PNG"
+    for i in range(1,13):
+        if mode=="hero" and i!=1:
+            continue
+        cam=next(o for o in s.objects if o.type=="CAMERA" and o.name.startswith(f"{i:02} "))
+        s.camera=cam
+        s.frame_set(697 if i==1 else cam["still"])
+        r.resolution_x,r.resolution_y=(3840,2160) if i==1 else (1920,1080)
+        s.eevee.taa_render_samples=16
+        if mode=="proof":
+            r.resolution_x,r.resolution_y=480,270
+            s.eevee.taa_render_samples=3
+        render(base.with_name(base.name+("" if i==1 else f"-{i:02}")+".png"))
+

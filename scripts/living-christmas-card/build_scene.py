@@ -184,4 +184,14 @@ key(cam,"rotation_euler",1,(Vector((0,0,.34))-cam.location).to_track_quat("-Z","
 key(cam,"location",230,(1.36,-7.64,4.28))
 key(cam,"rotation_euler",230,(Vector((0,.12,1.13))-cam.location).to_track_quat("-Z","Y").to_euler())
 # End model
-t.finish(Path(__file__).resolve().parents[2]/"scenes/living-christmas-card/living-christmas-card-generated.blend",hero=466,end=720,size=(1600,1000),samples=16)
+exec(compile(Path(__file__).with_name("village.py").read_text(encoding="utf8"),"village.py","exec"))
+import os
+output=Path(os.environ.get("BLENDER_SCENE_OUTPUT",Path(__file__).resolve().parents[2]/"scenes/living-christmas-card/living-christmas-card-generated.blend")).resolve()
+assert not output.exists()
+bpy.context.window.scene=scene
+for area in bpy.context.screen.areas:
+    if area.type=="VIEW_3D":
+        area.spaces.active.region_3d.view_perspective="CAMERA"
+        area.spaces.active.overlay.show_overlays=False
+        area.spaces.active.shading.color_type="MATERIAL"
+bpy.ops.wm.save_as_mainfile(filepath=str(output),compress=True)

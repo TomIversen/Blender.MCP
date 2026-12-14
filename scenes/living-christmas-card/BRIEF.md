@@ -1,6 +1,6 @@
 # Living Christmas Card
 
-*Levende julekort* · [Scene roadmap](../../ROADMAP.md#new-scene-ideas) · Proposed scene
+*Levende julekort* · [Scene roadmap](../../ROADMAP.md#completed-scenes) · [Completed scene](README.md)
 
 On Christmas Eve, a dark green card lies beside a cup of cocoa. As the cover lifts, folded paper mountains rise behind a Norwegian village. The first sign of life is a light in a single cottage window. Then chimney smoke curls into the air, a train emerges from a tunnel and a child begins to skate.
 

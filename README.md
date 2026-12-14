@@ -2,18 +2,11 @@
 
 Blender.MCP is a collection of reproducible Blender scenes, from miniature dioramas to procedural models and short animations. Model Context Protocol (MCP) connects an assistant to a running Blender session for interactive scene creation and inspection. The Python scripts also run directly in Blender.
 
-## In progress
-
-[Living Christmas Card](scenes/living-christmas-card/README.md) · [Editable scene](scenes/living-christmas-card/living-christmas-card.blend) · [Still](scenes/living-christmas-card/living-christmas-card.png) · [Motion study](scenes/living-christmas-card/living-christmas-card.mp4)
-
-## In progress
-
-[Living Christmas Card](scenes/living-christmas-card/README.md) · [Editable scene](scenes/living-christmas-card/living-christmas-card.blend) · [Still](scenes/living-christmas-card/living-christmas-card.png) · [Motion study](scenes/living-christmas-card/living-christmas-card.mp4)
-
 ## Finished scenes
 
 | Scene | What it contains | Files |
 | --- | --- | --- |
+| [Living Christmas Card](scenes/living-christmas-card/README.md) | A paper mountain village unfolds with skaters, a Christmas train and a sleigh crossing the moon. | [Editable scene](scenes/living-christmas-card/living-christmas-card.blend) · [4K still](scenes/living-christmas-card/living-christmas-card.png) · [Film](scenes/living-christmas-card/living-christmas-card.mp4) · [Gallery](scenes/living-christmas-card/gallery.html) |
 | [Cabin in a Snow Globe](scenes/snow-globe/README.md) | A lit cabin among snowy spruce trees, with falling snow and an eight-second camera orbit. | [Blender](scenes/snow-globe/snow-globe-cabin.blend) · [Still](scenes/snow-globe/snow-globe-cabin.png) · [Video](scenes/snow-globe/snow-globe-cabin.mp4) |
 | [Matchbox Café](scenes/matchbox-cafe/README.md) | A miniature café in an open matchbox, with a tiled counter, bistro tables, and a matchstick streetlamp. | [Blender](scenes/matchbox-cafe/matchbox-cafe.blend) · [Still](scenes/matchbox-cafe/matchbox-cafe.png) |
 | [3D Logo Sign](scenes/logo-sign/README.md) | A brushed-metal BLENDER.MCP sign whose cyan and amber neon circuits light up in sequence. | [Blender](scenes/logo-sign/blender-mcp-sign.blend) · [Still](scenes/logo-sign/blender-mcp-sign.png) · [Video](scenes/logo-sign/blender-mcp-sign.mp4) |

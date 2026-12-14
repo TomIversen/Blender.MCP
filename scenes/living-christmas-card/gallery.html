@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Living Christmas Card | The paper village</title>
+<style>
+*{box-sizing:border-box}body{background:#092523;color:#fff0cd;margin:0;font:16px system-ui}
+main{max-width:1180px;margin:auto;padding:3vh 4vw}header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:1em;flex-wrap:wrap}
+h1{font:normal clamp(28px,4vw,50px) Georgia;margin:0}a{color:#edc788;text-underline-offset:.3em}
+figure{margin:24px 0 12px;padding:6px;border:1px solid #c29a59}video,img{display:block;width:100%;object-fit:contain;max-height:66vh}
+button{cursor:pointer;font:inherit;color:inherit;border:1px solid #987849;background:none;padding:.52em 1em;border-radius:25px}
+button:hover,button[aria-current=true]{color:#092523;background:#f4d295}
+section{display:flex;gap:10px;overflow:auto;padding:18px 0}section button{flex:none;padding:3px;border-radius:4px}
+section img{width:112px;height:63px}p{margin:0;color:#f4d295}#title{font:24px Georgia}small{letter-spacing:.15em}
+</style>
+<main>
+<header><h1>Levende julekort</h1><nav><a href="living-christmas-card.mp4">Film</a><a href="living-christmas-card-loop.mp4">Loop</a><a href="living-christmas-card-portrait.mp4">Portrait</a></nav></header>
+<figure><a id="full"><img id="hero" alt=""></a></figure>
+<footer><small id="number"></small><p id="title" aria-live="polite"></p><nav><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></nav></footer>
+<section aria-label="Camera views"></section>
+<footer><a href="living-christmas-card.blend">Editable Blender project</a><a href="BRIEF.md">Scene brief</a></footer>
+</main>
+<script>
+const titles=['The Christmas card','Gold on green','The village','Market square','Christmas express','Skaters on the pond','The bakery','The church tower','Deer by the bridge','Crossing the moon','Hot chocolate','A Christmas greeting'];
+const bar=document.querySelector('section'),by=id=>document.getElementById(id);
+let index=0;
+const pad=i=>String(i+1).padStart(2,'0');
+function show(i){
+ index=(i+12)%12;
+ const active=bar.children[index];
+ by('hero').src=by('full').href=active.firstChild.src;
+ by('hero').alt=by('title').textContent=titles[index];
+ by('number').textContent=pad(index)+' / 12';
+ for(const b of bar.children)b.setAttribute('aria-current',String(b===active));
+ bar.scrollLeft=active.offsetLeft-bar.offsetLeft-bar.clientWidth/2+60;
+}
+titles.forEach((name,i)=>{
+ const b=document.createElement('button'),img=new Image();
+ img.src='living-christmas-card'+(i?'-'+pad(i):'')+'.png';
+ img.alt=name;b.append(img);b.onclick=()=>show(i);bar.append(b);
+});
+by('prev').onclick=()=>show(index-1);
+by('next').onclick=()=>show(index+1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(index+1);if(e.key==='ArrowLeft')show(index-1)});
+show(0);
+</script>
+</html>

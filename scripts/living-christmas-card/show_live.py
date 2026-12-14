@@ -9,7 +9,7 @@ import sys
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
-PROMPT = "start deretter på å lage scnenen"
+PROMPT = "fortsett med resten av scenen"
 
 
 def model():
@@ -44,12 +44,28 @@ current=[None]"""]
                 if fn.args.args[0].arg=="self":
                     fn.args.args.pop(0)
                 parts.append(ast.unparse(fn))
-    parts.append(card[card.index("# Start model"):card.index("# End model")])
+    if "--upgrade" in sys.argv:
+        parts[0]=parts[0].split('assert "Living')[0]+"""scene=bpy.context.scene
+assert scene.name=="Living Christmas Card"
+assert "09 Christmas Eve" not in bpy.data.collections
+current=[None]
+lid=scene.objects["Spine"]
+cam=scene.objects["01 Christmas Card"]
+train=scene.objects["Christmas express"]
+rail=scene.objects["Railway tab"]
+"""
+        for line in card.splitlines():
+            if "=t.mat(" in line and not line.startswith(" "):
+                parts.append(line.split("=")[0]+'=bpy.data.materials['+line.split("t.mat(")[1].split(",")[0]+']')
+        parts.append(card[card.index("def shape"):card.index("def hinge")])
+    else:
+        parts.append(card[card.index("# Start model"):card.index("# End model")])
+    parts.append((base/"village.py").read_text(encoding="utf8"))
     parts.append("""scene.frame_end=720
 scene.render.fps=24
-scene.render.resolution_x=1600
-scene.render.resolution_y=1000
-scene.frame_set(466)
+scene.render.resolution_x=1920
+scene.render.resolution_y=1080
+scene.frame_set(697)
 bpy.context.window.scene=scene
 for area in bpy.context.window.screen.areas:
     if area.type=="VIEW_3D":

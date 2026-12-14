@@ -34,6 +34,7 @@
 | [A Printshop in Two Colors](scenes/printshop-in-two-colors/) | A blank sheet on a hand-cranked proof press lifts to reveal a navy and vermilion railway poster. One ink layer sits slightly out of register. | Complete |
 | [A Weather Station Above the Clouds](scenes/weather-station-above-the-clouds/) | Cup anemometers turn beside a small summit shelter. The first warm light reaches the ridge as a drifting cloud bank uncovers a neighboring peak. | Complete |
 | [A Dropped Pomegranate](scenes/dropped-pomegranate/) | A split pomegranate and its pith sit on pale limestone. A trail of translucent arils and a little juice lead from the fruit to a single foreground seed. | Complete |
+| [Living Christmas Card](scenes/living-christmas-card/) | A pop-up village comes to life beneath the northern lights. [Original brief](scenes/living-christmas-card/BRIEF.md) | Complete |
 
 ## New scene ideas
 
@@ -48,12 +49,6 @@ Build a toy racetrack through a homemade winter landscape beneath the Christmas 
 **The animation** can run for about eight seconds. The starting barrier swings up and the cars roll down the ramp. The off-roader closes the gap in the turn. Both cars disappear into the tunnel. Hold the camera at the finish line for a beat before the green car emerges first and hits the flag.
 
 **Building the scene with MCP** can start with the two cars, the ramp, the banked turn, and a camera at wheel height. Once the angle works, add the bridge, tunnel, snow, and lighting. Finally, have each car follow its own curve along the track. Animate the wheels turning and give the cars a little body roll in the turn.
-
-### Living Christmas Card (*Levende julekort*)
-
-A handmade card opens on an oak table by the fire. A Norwegian mountain village unfolds from the paper. Windows light up one by one, a steam train crosses a stone bridge, and the northern lights appear above the rooftops. Pull back to reveal a personal Christmas greeting in gold.
-
-See the [full scene brief](scenes/living-christmas-card/BRIEF.md) for the miniature layout, 30-second storyboard, 12 cameras, Blender MCP build plan and proposed deliverables.
 
 <details>
 <summary>Original concepts for the completed scenes</summary>
@@ -90,5 +85,12 @@ See the [full scene brief](scenes/living-christmas-card/BRIEF.md) for the miniat
 | A Printshop in Two Colors | Set a hand-cranked printing press beside trays of type and a drying rack. Start on a blank sheet, then reveal a two-color poster as it lifts from the inked plate. Let the second color sit slightly out of register so the layers are visible. |
 | A Weather Station Above the Clouds | Place a small weather station on a rocky summit with a sea of clouds below. Keep the camera beside the instruments as the anemometer spins and the first sunlight reaches the ridge. The clouds drift low enough to reveal a second peak. |
 | A Dropped Pomegranate | Build a still life around a split pomegranate on a pale stone floor. Frame it from floor level, with a trail of translucent seeds leading from the fruit to a single seed in sharp focus. Use hard side light to pick out the juice and the rough edge of the rind. |
+
+
+### Living Christmas Card (*Levende julekort*)
+
+A handmade card opens on an oak table by the fire. A Norwegian mountain village unfolds from the paper. Windows light up one by one, a steam train crosses a stone bridge, and the northern lights appear above the rooftops. Pull back to reveal a personal Christmas greeting in gold.
+
+See the [full scene brief](scenes/living-christmas-card/BRIEF.md) for the miniature layout, 30-second storyboard, 12 cameras, Blender MCP build plan and proposed deliverables.
 
 </details>

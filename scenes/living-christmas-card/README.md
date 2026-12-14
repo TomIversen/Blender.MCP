@@ -1,19 +1,32 @@
 # Living Christmas Card
 
-[Scene brief](BRIEF.md) · [Blender model](living-christmas-card.blend) · [Still](living-christmas-card.png) · [Motion study](living-christmas-card.mp4)
+[Film](living-christmas-card.mp4) · [4K still](living-christmas-card.png) · [Gallery](gallery.html) · [Portrait](living-christmas-card-portrait.mp4) · [Snow loop](living-christmas-card-loop.mp4) · [Blender project](living-christmas-card.blend)
 
-<img src="living-christmas-card.png" alt="A pop-up winter village with a lit spruce, a train and a frozen pond on a candlelit table" width="320">
+<img src="living-christmas-card.png" alt="The open card with a snowy Norwegian village, steam train, skaters and a gold Christmas greeting" width="320">
 
-The first model tests the folding cover, three mountain layers, eight buildings and a moving train. Scrub frames 145–249 to see the village unfold and 384–480 for the train. Edit the Norwegian text on Inscription and Greeting.
+The cover lifts from a candlelit table and three ridges rise behind eight painted buildings. Windows light up across the village. Skaters circle the pond as a train passes the market. A sleigh crosses the moon before the camera returns to the greeting.
 
-The 720-frame timeline reserves space for the full story. The ten-second preview plays the first twenty seconds at double speed. The still uses frame 466. The nearest preview sample is frame 117. The folds use simplified hinges and scale animation. Some paper layers overlap during opening. The final railway, figures, snowfall, aurora, additional cameras and closing sequence remain in development.
+## Editing
 
-| Blender 5.3.1 · CPU Cycles | Elapsed including startup |
-| --- | --- |
-| Build and save | 0.97 s |
-| Still, 1600 × 1000 | 11.96 s |
-| Preview, 640 × 400, 120 frames at 12 fps | 111.51 s |
+Open the project at frame 697 or play frames 1–720 at 24 fps. Edit the text objects **Inscription**, **Greeting** and **Personal message** to personalize the card. Camera 01 follows the action. Cameras 02–12 hold still compositions. Postcard master frames the four-second loop.
 
-Design, scripting and live editing time were untracked.
+This is a stylized paper interpretation of the [brief](BRIEF.md). The folds use keyed hinges and compressed depth. They can overlap while opening. Smoke is represented by paper beads. The train follows a short straight bridge without a tunnel, and several figures and shop interiors are simplified. The soundtrack is silent.
 
-[Builder](../../scripts/living-christmas-card/build_scene.py) · [MCP script](../../scripts/living-christmas-card/show_live.py) · [Preview](../../scripts/living-christmas-card/preview.py) · [Commands](../../scripts/README.md#living-christmas-card)
+## Gallery
+
+[Card](living-christmas-card.png) · [Gold lettering](living-christmas-card-02.png) · [Village](living-christmas-card-03.png) · [Tree](living-christmas-card-04.png) · [Train](living-christmas-card-05.png) · [Pond](living-christmas-card-06.png) · [Bakery](living-christmas-card-07.png) · [Church](living-christmas-card-08.png) · [Forest](living-christmas-card-09.png) · [Moon](living-christmas-card-10.png) · [Cocoa](living-christmas-card-11.png) · [Greeting](living-christmas-card-12.png)
+
+## Production
+
+Blender 5.3.1 rendered the scene using EEVEE on a Quadro RTX 4000. All videos use 24 fps. Build time includes startup. Render times measure the individual Blender render calls. Design, scripting and live MCP time were untracked.
+
+| Step | Output | Time |
+| --- | --- | ---: |
+| Build and save | Editable project | 2.14 s |
+| Hero still | 3840 × 2160 | 6.95 s |
+| Eleven camera stills | 1920 × 1080 each | 11.81 s |
+| Main film | 1920 × 1080, 720 frames | 142.13 s |
+| Snow loop | 1280 × 720, 96 frames | 15.62 s |
+| Portrait | 720 × 1280, 720 frames | 76.24 s |
+
+[Build](../../scripts/living-christmas-card/build_scene.py) · [Village](../../scripts/living-christmas-card/village.py) · [MCP](../../scripts/living-christmas-card/show_live.py) · [Render](../../scripts/living-christmas-card/render.py) · [Verify](../../scripts/living-christmas-card/verify.py) · [Commands](../../scripts/README.md#living-christmas-card)

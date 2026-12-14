@@ -4,17 +4,20 @@ Each scene uses matching folders under [`scripts/`](.) and [`scenes/`](../scenes
 
 ## Living Christmas Card
 
-Use Blender 5.3.1 for the [first paper model](../scenes/living-christmas-card/README.md). Choose unused paths for the build and both renders. The preview checks its own reduced frame count, frame rate and pixel dimensions.
+Use Blender 5.3.1 for the [animated paper village](../scenes/living-christmas-card/README.md). Run these commands from the repository root with unused output names. Set `BLENDER_SCENE_OUTPUT` to match `$base.blend` if overriding the default. Each export starts from the saved project so the loop can freeze the moving camera independently.
 
 ```powershell
 $base = 'scenes/living-christmas-card/living-christmas-card-generated'
 blender -b --factory-startup --python-exit-code 1 -P scripts/living-christmas-card/build_scene.py
-blender -b "$base.blend" --python-exit-code 1 -P scripts/render_scene.py -- "$base.png"
-blender -b "$base.blend" --python-exit-code 1 -P scripts/verify_scene.py -- "$base.png"
-blender -b "$base.blend" --python-exit-code 1 -P scripts/living-christmas-card/preview.py -- "$base.mp4"
+foreach ($mode in 'still','film','loop','portrait') {
+    blender -b "$base.blend" --python-exit-code 1 -P scripts/living-christmas-card/render.py -- $base $mode
+}
+blender -b "$base.blend" --python-exit-code 1 -P scripts/living-christmas-card/verify.py -- $base
 ```
 
-With the MCP add-on connected, run `python scripts/living-christmas-card/show_live.py` from a Python environment with mcp-for-blender installed. This creates a separate scene in the current session and leaves it unsaved.
+The [builder](living-christmas-card/build_scene.py) runs the [village animation](living-christmas-card/village.py). The [renderer](living-christmas-card/render.py) writes the 4K still at frame 697 and eleven additional stills at their saved camera frames. The [verifier](living-christmas-card/verify.py) checks both still sizes and all three movies. The gallery expects published filenames without the generated suffix.
+
+With the MCP add-on connected, run `python scripts/living-christmas-card/show_live.py` from a Python environment with mcp-for-blender installed. This creates a separate scene in the current session and leaves it unsaved. Use `--upgrade` only on the original paper model before adding the village.
 
 ## Cabin in a Snow Globe
 
