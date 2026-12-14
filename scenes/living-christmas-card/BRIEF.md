@@ -103,8 +103,7 @@ Plan for 30 seconds at 24 fps, or 720 frames. Keep the opening and closing camer
 Keep the message, name and year editable in Blender. Use the Norwegian greeting below for the full still. For the two-second closing shot, prioritize the first line and let the longer message appear during the pullback if needed.
 
 > **God jul og godt nytt år**<br>
-> Må julen bringe glede, varme<br>
-> og små magiske øyeblikk.
+> Må julen bringe glede, varme og mange små magiske øyeblikk.<br>
 
 ## Permanent cameras
 
