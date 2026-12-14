@@ -8,8 +8,13 @@ bpy.context.view_layer.update()
 sills = [o for o in objects if o.name.startswith("Window sill") and not o.hide_render]
 curtains = house.children["16   Open curtains"]
 has_hood = "22   Kitchen extractor" in house.children
-assert len(sills) == (7 if has_hood else 8)
+has_pair = "25   Kitchen windows" in house.children
+assert len(sills) == (9 if has_pair else 7 if has_hood else 8)
 for sill in sills:
+    if has_pair and sill.name in house.children["25   Kitchen windows"].objects:
+        assert len([o for o in house.children["25   Kitchen windows"].objects
+                    if o.name.startswith("Folded shade") and abs(o.location.x-sill.location.x)<.001])==3
+        continue
     matches = [o for o in curtains.objects if o.type == "EMPTY" and not o.hide_render
                and (o.location.xy - sill.location.xy).length < .08]
     assert len(matches) == 1, sill.name

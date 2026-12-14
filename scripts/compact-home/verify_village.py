@@ -15,7 +15,21 @@ assert (parts["Range hood"].location.xy-parts["Cooktop"].location.xy).length<.00
 assert parts["Range hood"].location.z>parts["Cooktop"].location.z
 assert parts["Curtains | Kitchen front"].hide_render
 assert not parts["Curtains | Kitchen sink"].hide_render
-assert len([o for o in parts if o.name.startswith("Window sill") and not o.hide_render])==7
+pair="25   Kitchen windows" in home.children
+assert len([o for o in parts if o.name.startswith("Window sill") and not o.hide_render])==(9 if pair else 7)
+if pair:
+    panes=sorted(o.location.x for o in parts if o.name.startswith("Hood side glass"))
+    assert len(panes)==2
+    for mid,side in zip(panes,[-1,1]):
+        assert abs(mid-parts["Range hood"].location.x-side*.66)<.001
+        if bpy.app.background:
+            graph=bpy.context.evaluated_depsgraph_get()
+            for dx in (-.12,0,.12):
+                for height in (1.51,1.78,2.04):
+                    for start,direction in ((.09,-1),(-.4,1)):
+                        hit=scene.ray_cast(graph,(mid+dx,start,height),(0,direction,0),distance=.55)
+                        assert hit[0] and hit[4].name.startswith("Hood side glass"), (mid,dx,height,hit[4])
+    print("WINDOWS_OK",panes)
 assert len([o for o in parts if o.name.startswith("Trellis vertical")])==15
 tour=home.children["24   Room cameras"]
 assert len(tour.objects)==17

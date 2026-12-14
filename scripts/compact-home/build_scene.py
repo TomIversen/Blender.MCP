@@ -747,6 +747,7 @@ for i in range(3):
 
 # Village extension.
 exec(compile(Path(__file__).with_name("village.py").read_text(encoding="utf-8-sig"), "village.py", "exec"))
+exec(compile(Path(__file__).with_name("kitchen_windows.py").read_text(encoding="utf-8-sig"), "kitchen_windows.py", "exec"))
 if bpy.app.background:
     scene.camera=scene.objects["Tour | garden"]
     output=Path(os.environ.get("BLENDER_SCENE_OUTPUT",ROOT/"scenes/compact-home/compact-home-generated.blend")).resolve()

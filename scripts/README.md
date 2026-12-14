@@ -291,7 +291,8 @@ blender -b --factory-startup --python-exit-code 1 -P scripts/compact-home/build_
 blender -b "$built.blend" --python-exit-code 1 -P scripts/compact-home/verify_climate.py
 blender -b "$built.blend" --python-exit-code 1 -P scripts/compact-home/verify_finishes.py
 blender -b "$built.blend" --python-exit-code 1 -P scripts/compact-home/verify_fan.py
-foreach ($view in 'exterior','deck','cutaway','plan','bath','kitchen','lounge','dining') {
+blender -b "$built.blend" --python-exit-code 1 -P scripts/compact-home/verify_village.py
+foreach ($view in 'exterior','cutaway','plan','deck','kitchen','dining','lounge','bath','steps','porch','media','table','stove','main','wardrobe','single','guest','hall','passage','laundry','vanity') {
     $env:HOME_VIEW = $view
     $image = if ($view -eq 'cutaway') { "$built.png" } else { "$built-$view.png" }
     blender -b "$built.blend" --python-exit-code 1 -P scripts/compact-home/select_view.py -P scripts/render_scene.py -- $image
@@ -303,4 +304,8 @@ The [view selector](compact-home/select_view.py) prepares the selected camera an
 
 The [plan script](compact-home/draw_plan.py) redraws the dimensioned sketch from the repository root with Pillow and Windows Arial fonts. The [one-time entry edit](compact-home/move_entry.py) records the MCP changes to the original layout. The [bathroom edit](compact-home/swap_bath.py) records the one-time swap of the vanity and washer in the open scene. The [shower edit](compact-home/swap_shower.py) then exchanges the shower and washer. For the previous house with the bathroom window on the rear wall, use `python scripts/compact-home/show_live.py --climate-only` once. This replaces the rear and right wall runs and their cladding, moves the window over the toilet and adds three indoor units. Use `--check-climate` to run the [placement checks](compact-home/verify_climate.py) over MCP. For the house with AC units on the original walls, use `--finish-only` once to reposition the indoor units, add the kitchen window, open curtains and railing. Run `--check-finishes` to verify the result in Blender.
 
-For the house with transparent terrace panels and no ceiling fan, run `python scripts/compact-home/show_live.py --fan-only` once. This fits solid panels and a dining fan, checks both changes and preserves the active camera. New builds include these changes. The `dining` view uses the approach camera temporarily on a fresh load.
+For the house with transparent terrace panels and no ceiling fan, run `python scripts/compact-home/show_live.py --fan-only` once. This fits solid panels and a dining fan, checks both changes and preserves the active camera. New builds include these changes. The dining view has its own camera.
+
+For the house with the dining fan and original two-step stair, run `python scripts/compact-home/show_live.py --village-only` once. The [extension](compact-home/village.py) lowers the garden relative to the floor datum, adds the raised entrance, trellis, village setting, extractor, decor and 17 cameras. It keeps the active camera and leaves the scene unsaved. The [checks](compact-home/verify_village.py) cover stair levels, deck height, kitchen changes, trellis and camera count. The [tour](../scenes/compact-home/tour.html) uses the published PNG names. The selector sets 16 samples for the eight large images and 10 for the 13 additional views.
+
+For the village house with a tiled wall behind the extractor, run `python scripts/compact-home/show_live.py --windows-only` once. The [kitchen script](compact-home/kitchen_windows.py) cuts two openings, fits frames, glass and raised shades, and moves the house number. The background village check tests both sight lines through the wall. The stove render uses a straight-on view.

@@ -27,6 +27,8 @@ Legg til mer interiør (bilder etc) for å pynte litt.
 Legg til flere kameraer, for å visualisere fra forskjellige vinkler i alle rom.
 Huset skal være i en landsby i Thailand, så jeg vil justere utvendig slik at det ville passe inn der.
 Bak sittegruppe på terasse, kan du legge til en "åpen vegg for klatreplanter"."""
+if "--windows-only" in sys.argv:
+    PROMPT = "kan du legge til  små vinduer på kjøkkenet på hver side av ventilatoren"
 PROJECT = Path(__file__).resolve().with_name("build_scene.py")
 
 
@@ -159,13 +161,16 @@ def modeling_commands(terrace_only=False, roof_only=False, climate_only=False, f
     end = model.index("# Village extension.")
     village = PROJECT.with_name("village.py").read_text(encoding="utf-8-sig")
     checks = PROJECT.with_name("verify_village.py").read_text(encoding="utf-8-sig")
+    windows = PROJECT.with_name("kitchen_windows.py").read_text(encoding="utf-8-sig")
     fan_start = model.index("# Dining ceiling fan.")
     if village_only and "--resume-kitchen" in sys.argv:
         village = (village[:village.index("t.group(")].replace('assert "19   Raised floor" not in bpy.data.collections','assert "21   Village" in home.children') +
                    'assert "Kitchen infill" not in home.all_objects\ncurrent[0]=home.children["22   Kitchen extractor"]\n' +
                    village[village.index("# Retain the retired"):])
-    if village_only:
-        commands += ['root = scene.collection.children["Compact Home 70"]', village, checks]
+    if "--windows-only" in sys.argv:
+        commands += ['root = scene.collection.children["Compact Home 70"]', windows, checks]
+    elif village_only:
+        commands += ['root = scene.collection.children["Compact Home 70"]', village, windows, checks]
     elif fan_only:
         commands += [
             """root=scene.collection.children["Compact Home 70"]
@@ -216,7 +221,7 @@ for cap in caps:
     else:
         commands += ['root = bpy.data.collections.new("Compact Home 70")',
                      'scene.collection.children.link(root)',
-                     model[model.index("rand = Random"):end], village, checks]
+                     model[model.index("rand = Random"):end], village, windows, checks]
     code = re.sub(r"\b(?:self|t)\.", "stage_", "\n".join(commands))
     code = code.replace("M(", "stage_mat(").replace("U(", "rand.uniform(")
     return code.replace("stage_collection", "current[0]").replace("stage_root", "root").replace("stage_scene", "scene")
@@ -253,7 +258,7 @@ async def main():
                 print([t.name for t in (await client.list_tools()).tools])
                 return
             assert PROJECT.is_file()
-            updating = any(arg in sys.argv for arg in ("--terrace-only","--roof-only","--climate-only","--finish-only","--fan-only","--village-only"))
+            updating = any(arg in sys.argv for arg in ("--terrace-only","--roof-only","--climate-only","--finish-only","--fan-only","--village-only","--windows-only"))
             source = modeling_commands("--terrace-only" in sys.argv, "--roof-only" in sys.argv, "--climate-only" in sys.argv, "--finish-only" in sys.argv, "--fan-only" in sys.argv, "--village-only" in sys.argv)
             reply = await call("execute_blender_code", code=f"""
 import bpy
@@ -272,7 +277,11 @@ print('HOUSE_READY', active.name, len(active.objects), active.camera.name)
 """)
             assert "HOUSE_READY" in reply
             info = await call("get_scene_info", fields=["settings"], limit=3)
-            if "--village-only" in sys.argv:
+            if "--windows-only" in sys.argv:
+                assert "WINDOWS_OK" in reply
+                panes = await call("get_scene_info", query="Hood side glass", fields=["location","size"])
+                assert panes.count("Hood side glass")==2
+            elif "--village-only" in sys.argv:
                 assert "VILLAGE_OK" in reply
                 cameras = await call("get_scene_info", query="Tour |", fields=["location"])
                 assert cameras.count("Tour |") == 17

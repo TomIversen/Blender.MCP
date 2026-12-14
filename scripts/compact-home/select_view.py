@@ -55,6 +55,11 @@ if view == "bath":
     scene.render.resolution_x = 1200
     scene.render.resolution_y = 1200
 
+if view=="stove":
+    from mathutils import Vector
+    scene.camera.location=(8.449,3.22,1.51)
+    scene.camera.rotation_euler=(Vector((8.449,.28,1.39))-scene.camera.location).to_track_quat("-Z","Y").to_euler()
+    scene.camera.data.lens=37
 if view in ("exterior","deck","kitchen","dining","lounge","bath","cutaway","plan"):
     scene.cycles.samples=16
 else:
