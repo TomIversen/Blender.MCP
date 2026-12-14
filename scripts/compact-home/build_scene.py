@@ -581,10 +581,7 @@ assert "11   Terrace" in scene.collection.children["Compact Home 70"].children
 canopy=t.group("14   Terrace canopy")
 frame=bpy.data.materials["Graphite"]
 timber=bpy.data.materials["Larch 0"]
-sheet=M("Canopy • light smoke",(.31,.464,.512),.2,.16)
-t.shader(sheet).inputs["Alpha"].default_value=.32
-t.shader(sheet).inputs["Coat Weight"].default_value=.45
-sheet.diffuse_color=(.39,.544,.567,.45)
+sheet=bpy.data.materials["Deep bronze"]
 # The existing eave covers the strip between the facade and the ledger.
 rear_y,front_y=-.535,-3.605
 rear_z,front_z=2.49,2.269
@@ -595,11 +592,11 @@ left,right=-.196,7.996
 bay=(right-left)/10
 for i in range(10):
     x=left+(i+.5)*bay
-    block("Canopy panel",x,cy,cz,bay-.012,span,.021,sheet,.003).rotation_euler.x=pitch
+    block("Canopy panel",x,cy,cz,bay,span,.027,sheet,.003).rotation_euler.x=pitch
 for i in range(11):
     x=left+i*bay
     block("Canopy rafter",x,cy,cz-.047,.049,span,.083,frame).rotation_euler.x=pitch
-    block("Glazing cap",x,cy,cz+.018,.052,span,.021,frame).rotation_euler.x=pitch
+    block("Canopy seam",x,cy,cz+.018,.052,span,.021,frame).rotation_euler.x=pitch
 block("Canopy ledger",3.9,-.589,2.381,8.247,.081,.134,frame)
 block("Canopy flashing",3.9,-.555,2.514,8.247,.111,.046,frame)
 block("Canopy beam",3.9,-3.327,2.143,8.247,.129,.121,frame)
@@ -712,7 +709,46 @@ railing("Dining front",5.069,-3.327,7.7,-3.327)
 for x,label in [(.043,"Lounge"),(7.757,"Dining")]:
     railing(label+" side",x,-3.27,x,-.398)
     block("Rail end post",x,-.359,.309,.078,.078,.686,railwood,.007)
+# Dining ceiling fan.
+assert "18   Dining fan" not in bpy.data.collections
+t.group("18   Dining fan")
+fan=t.obj("Dining fan",location=(5.81,1.52,2.64))
+metal=bpy.data.materials["Graphite"]
+trim=bpy.data.materials["Brass"]
+blade_wood=bpy.data.materials["Walnut"]
+mount=t.lathe("Sloped mount",(0,0,.642),[(.065,-.047),(.098,-.012),(.098,.025)],metal,48,parent=fan)
+mount.rotation_euler.x=atan(.46)
+t.lathe("Downrod",(0,0,0),[(.019,.075),(.019,.65)],metal,parent=fan)
+t.lathe("Fan motor",(0,0,0),[(.082,-.096),(.133,-.066),(.136,-.05),(.136,.044),(.107,.078),(.035,.096)],metal,64,parent=fan)
+t.lathe("Motor trim",(0,0,0),[(.137,-.052),(.137,-.043)],trim,64,parent=fan)
+t.lathe("Hub cap",(0,0,0),[(.035,-.105),(.062,-.098),(.062,-.089)],trim,parent=fan)
+rotor=t.obj("Blade assembly",parent=fan)
+# Sweep four corners through sections of varying pitch and chord.
+sections=[(.097,0,.065,.27),(.18,0,.078,.26),(.34,.017,.143,.21),
+          (.54,.063,.155,.15),(.664,.107,.124,.12),(.69,.119,.086,.1),(.699,.123,.045,.1)]
+for i in range(3):
+    verts=[]
+    faces=[(3,2,1,0)]
+    for x,offset,chord,slope in sections:
+        for side,h in [(-1,-.011),(1,-.011),(1,.011),(-1,.011)]:
+            y=side*chord/2
+            verts.append((x,offset+y,h+y*slope))
+        j=len(verts)-8
+        if j>=0:
+            for k in range(4):
+                a=j+k
+                b=j+(k+1)%4
+                faces.append((a,b,b+4,a+4))
+    faces.append(tuple(range(len(verts)-4,len(verts))))
+    blade=t.mesh("Fan blade",verts,faces,blade_wood,rotor)
+    t.bevel(blade,.008,4)
+    blade.rotation_euler.z=.28+i*2*pi/3
+
+
+# Village extension.
+exec(compile(Path(__file__).with_name("village.py").read_text(encoding="utf-8-sig"), "village.py", "exec"))
 if bpy.app.background:
+    scene.camera=scene.objects["Tour | garden"]
     output=Path(os.environ.get("BLENDER_SCENE_OUTPUT",ROOT/"scenes/compact-home/compact-home-generated.blend")).resolve()
     assert not output.exists() and output.suffix==".blend"
     bpy.ops.wm.save_as_mainfile(filepath=str(output),compress=True)

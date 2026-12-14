@@ -1,0 +1,24 @@
+"""Verify the seven stairs, kitchen, trellis, raised deck and room views."""
+import bpy
+scene=bpy.context.scene
+home=scene.collection.children["Compact Home 70"]
+bpy.context.view_layer.update()
+parts=home.all_objects
+steps=[ob for ob in parts if ob.name.startswith("Stair tread") and not ob.hide_render]
+assert len(steps)==7
+levels=sorted(round(ob.location.z+ob.dimensions.z/2,3) for ob in steps)
+assert levels==[-1.084,-.934,-.784,-.634,-.484,-.334,-.184]
+lawn=parts["Lawn"]
+deck=parts["Deck plank"]
+assert abs(deck.location.z+deck.dimensions.z/2-lawn.location.z-lawn.dimensions.z/2-1.2)<.001
+assert (parts["Range hood"].location.xy-parts["Cooktop"].location.xy).length<.001
+assert parts["Range hood"].location.z>parts["Cooktop"].location.z
+assert parts["Curtains | Kitchen front"].hide_render
+assert not parts["Curtains | Kitchen sink"].hide_render
+assert len([o for o in parts if o.name.startswith("Window sill") and not o.hide_render])==7
+assert len([o for o in parts if o.name.startswith("Trellis vertical")])==15
+tour=home.children["24   Room cameras"]
+assert len(tour.objects)==17
+for camera in tour.objects:
+    assert camera.type=="CAMERA" and camera.name.startswith("Tour | ")
+print("VILLAGE_OK",levels,len(tour.objects))

@@ -1,11 +1,15 @@
 # Compact Home 70
 
-A low larch and graphite railing leaves the full garden stair open. The front door opens from the living room onto an 8 × 3.2 m timber terrace. A translucent lean-to roof spans the deck on four larch posts. A lounge and dining benches flank a clear route to the garden steps. Vertical larch and a charcoal standing seam roof frame the large windows. This is a design concept.
+A low larch and graphite railing leaves the full garden stair open. The front door opens from the living room onto an 8 × 3.2 m timber terrace. An opaque standing seam roof spans the deck on four larch posts and matches the main roof. A lounge and dining benches flank a clear route to the garden steps. Vertical larch and a charcoal standing seam roof frame the large windows. This is a design concept.
 
 <img src="compact-home-exterior.png" alt="A small timber house with a pitched metal roof and covered garden terrace" width="320">
 <img src="compact-home-deck.png" alt="The open green door between the lounge and terrace table" width="320">
 
-[Blender project](compact-home.blend) · [Garden view](compact-home-exterior.png) · [Terrace](compact-home-deck.png) · [Cutaway](compact-home.png) · [Overhead plan](compact-home-plan.png) · [Bathroom](compact-home-bath.png) · [Living room](compact-home-lounge.png) · [Kitchen](compact-home-kitchen.png)
+[Blender project](compact-home.blend) · [Garden view](compact-home-exterior.png) · [Terrace](compact-home-deck.png) · [Cutaway](compact-home.png) · [Overhead plan](compact-home-plan.png) · [Bathroom](compact-home-bath.png) · [Living room](compact-home-lounge.png) · [Kitchen](compact-home-kitchen.png) · [Dining room](compact-home-dining.png)
+
+<img src="compact-home-dining.png" alt="Three walnut fan blades above the dining table beside the garden windows" width="320">
+
+Collection 18 contains a stationary ceiling fan centered over the dining table. Its three walnut blades sit 2.64 m above the floor. The [fan and roof check](../../scripts/compact-home/verify_fan.py) verifies alignment, blade count and coverage across the ten terrace panels. The roof is a visual concept with no waterproofing or structural assessment.
 
 In plan view, the shower occupies the upper left corner of the bathroom and the washer sits to its right. The vanity sits opposite the bathroom door. The right gable window is centered above the toilet.
 
@@ -19,13 +23,14 @@ The [interior sketch](../../compact-home-70m2.png) measures 10 × 7 m inside the
 
 | Step | Measured time |
 | --- | --- |
-| Build and save | 6.7 s |
-| Garden view, 1800 × 1200 | 81.2 s |
-| Terrace, 1800 × 1200 | 47.3 s |
-| Cutaway, 1800 × 1440 | 38.3 s |
-| Plan, 1800 × 1440 | 42.3 s |
+| Build and save | 6.5 s |
+| Garden view, 1800 × 1200 | 36.6 s |
+| Dining room, 1800 × 1200 | 58.7 s |
+| Terrace, 1800 × 1200 | 45.0 s |
+| Cutaway, 1800 × 1440 | 38.7 s |
+| Plan, 1800 × 1440 | 41.8 s |
 | Bathroom, 1200 × 1200 | 45.5 s |
-| Kitchen, 1800 × 1200 | 55.3 s |
-| Living room, 1800 × 1200 | 117.5 s |
+| Kitchen, 1800 × 1200 | 58.3 s |
+| Living room, 1800 × 1200 | 65.2 s |
 
-Blender 5.3.1 rendered all views with Cycles on the CPU. Times include startup. Some renders ran concurrently. Design, scripting and live MCP time were untracked.
+Blender 5.3.1 rendered all views with Cycles on the CPU. Times include startup. The bathroom view was retained from the previous build because it excludes the roof and dining area. Design, scripting and live MCP time were untracked.

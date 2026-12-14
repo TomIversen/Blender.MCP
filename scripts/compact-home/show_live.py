@@ -18,6 +18,15 @@ if "--climate-only" in sys.argv or "--check-climate" in sys.argv:
     PROMPT = "da mangler bare å flytte vinduet på badet, til over toalett, og tegne inn air-condition på soverom og stue"
 if "--finish-only" in sys.argv or "--check-finishes" in sys.argv:
     PROMPT = "AC bør vel plasseres over vinduene på soverom og det minste vinduet på sstuen. Legg til et vindu til på kjøkkenet. Ute: legg til lave gjerde rundt terrassen, og behold åpning fra hagen fri.\nLegg til åpne gardiner på alle vinduer"
+if "--fan-only" in sys.argv:
+    PROMPT = "tegn inn takvifte over spisestue og tett tak over terrasse."
+if "--village-only" in sys.argv:
+    PROMPT = """kan du heve huset litt, slik at det blir 7 trappetrinn (i tilfelle mye regn/flom).
+Legg til avtrekksvifte på kjøkken, over komfyr, og ta bort vindu om det blir nødvendig.
+Legg til mer interiør (bilder etc) for å pynte litt.
+Legg til flere kameraer, for å visualisere fra forskjellige vinkler i alle rom.
+Huset skal være i en landsby i Thailand, så jeg vil justere utvendig slik at det ville passe inn der.
+Bak sittegruppe på terasse, kan du legge til en "åpen vegg for klatreplanter"."""
 PROJECT = Path(__file__).resolve().with_name("build_scene.py")
 
 
@@ -124,7 +133,7 @@ print("OPEN_CURTAINS",len(curtains.objects),len(fence.objects))""",
     ]
 
 
-def modeling_commands(terrace_only=False, roof_only=False, climate_only=False, finish_only=False):
+def modeling_commands(terrace_only=False, roof_only=False, climate_only=False, finish_only=False, fan_only=False, village_only=False):
     """Use just the primitive functions needed for this model, with no class registration."""
     tools = (PROJECT.parents[1] / "scene_tools.py").read_text(encoding="utf-8")
     model = PROJECT.read_text(encoding="utf-8")
@@ -147,9 +156,42 @@ def modeling_commands(terrace_only=False, roof_only=False, climate_only=False, f
                 if fn.args.args[0].arg == "self":
                     fn.args.args.pop(0)
                 commands.append(ast.unparse(fn))
-    end = model.index("if bpy.app.background:\n    output")
-    if finish_only:
-        commands += finish_commands(model, end)
+    end = model.index("# Village extension.")
+    village = PROJECT.with_name("village.py").read_text(encoding="utf-8-sig")
+    checks = PROJECT.with_name("verify_village.py").read_text(encoding="utf-8-sig")
+    fan_start = model.index("# Dining ceiling fan.")
+    if village_only and "--resume-kitchen" in sys.argv:
+        village = (village[:village.index("t.group(")].replace('assert "19   Raised floor" not in bpy.data.collections','assert "21   Village" in home.children') +
+                   'assert "Kitchen infill" not in home.all_objects\ncurrent[0]=home.children["22   Kitchen extractor"]\n' +
+                   village[village.index("# Retain the retired"):])
+    if village_only:
+        commands += ['root = scene.collection.children["Compact Home 70"]', village, checks]
+    elif fan_only:
+        commands += [
+            """root=scene.collection.children["Compact Home 70"]
+canopy=root.children["14   Terrace canopy"]
+panels=[o for o in canopy.objects if o.name.startswith("Canopy panel")]
+caps=[o for o in canopy.objects if o.name.startswith("Glazing cap")]
+assert len(panels)==10 and len(caps)==11
+assert "18   Dining fan" not in bpy.data.collections
+for panel in panels:
+    assert abs(panel.dimensions.x-.8072)<.0001
+    assert panel.data.materials[0].name=="Canopy • light smoke"
+for panel in panels:
+    panel.data.materials[0]=bpy.data.materials["Deep bronze"]
+    for vertex in panel.data.vertices:
+        vertex.co.x*=.8192/.8072
+        vertex.co.z*=.027/.021
+    panel.data.update()
+for cap in caps:
+    cap.name="Canopy seam"
+""",
+            model[fan_start:end],
+            "bpy.context.view_layer.update()",
+            PROJECT.with_name("verify_fan.py").read_text(encoding="utf-8-sig"),
+        ]
+    elif finish_only:
+        commands += finish_commands(model, fan_start)
     elif climate_only:
         commands += climate_commands(model, model.index("# Open curtains."))
     elif roof_only:
@@ -174,7 +216,7 @@ def modeling_commands(terrace_only=False, roof_only=False, climate_only=False, f
     else:
         commands += ['root = bpy.data.collections.new("Compact Home 70")',
                      'scene.collection.children.link(root)',
-                     model[model.index("rand = Random"):end]]
+                     model[model.index("rand = Random"):end], village, checks]
     code = re.sub(r"\b(?:self|t)\.", "stage_", "\n".join(commands))
     code = code.replace("M(", "stage_mat(").replace("U(", "rand.uniform(")
     return code.replace("stage_collection", "current[0]").replace("stage_root", "root").replace("stage_scene", "scene")
@@ -211,8 +253,8 @@ async def main():
                 print([t.name for t in (await client.list_tools()).tools])
                 return
             assert PROJECT.is_file()
-            updating = any(arg in sys.argv for arg in ("--terrace-only","--roof-only","--climate-only","--finish-only"))
-            source = modeling_commands("--terrace-only" in sys.argv, "--roof-only" in sys.argv, "--climate-only" in sys.argv, "--finish-only" in sys.argv)
+            updating = any(arg in sys.argv for arg in ("--terrace-only","--roof-only","--climate-only","--finish-only","--fan-only","--village-only"))
+            source = modeling_commands("--terrace-only" in sys.argv, "--roof-only" in sys.argv, "--climate-only" in sys.argv, "--finish-only" in sys.argv, "--fan-only" in sys.argv, "--village-only" in sys.argv)
             reply = await call("execute_blender_code", code=f"""
 import bpy
 assert bpy.app.version[:3] == (5, 3, 1)
@@ -230,7 +272,15 @@ print('HOUSE_READY', active.name, len(active.objects), active.camera.name)
 """)
             assert "HOUSE_READY" in reply
             info = await call("get_scene_info", fields=["settings"], limit=3)
-            if "--finish-only" in sys.argv:
+            if "--village-only" in sys.argv:
+                assert "VILLAGE_OK" in reply
+                cameras = await call("get_scene_info", query="Tour |", fields=["location"])
+                assert cameras.count("Tour |") == 17
+            elif "--fan-only" in sys.argv:
+                assert "FAN_ROOF_OK" in reply
+                blades = await call("get_scene_info", query="Fan blade", fields=["location"])
+                assert blades.count("Fan blade") == 3
+            elif "--finish-only" in sys.argv:
                 panels = await call("get_scene_info", query="Curtains |", fields=["location"])
                 assert panels.count("Curtains |") == 8
             elif "--climate-only" in sys.argv:

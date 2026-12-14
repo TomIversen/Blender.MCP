@@ -1,6 +1,7 @@
 from PIL import Image,ImageDraw,ImageFont
+from math import cos,sin,tau
 S=2
-im=Image.new('RGB',(1280*S,1450*S),'#faf9f5')
+im=Image.new('RGB',(1280*S,1610*S),'#faf9f5')
 d=ImageDraw.Draw(im)
 ink='#20383c'; muted='#426563'; wood='#ebd8bb'; edge='#917e64'; paper='#fffdf7'; blue='#dcecef'
 def p(x,y):return (round((140+x*100)*S),round((199+y*100)*S))
@@ -37,7 +38,7 @@ box(3.44,6.99,.92,.26,'#f5ebdb')
 box(7.89,2.26,.12,.87,blue)
 line(7.95,1.33,7.95,2.33,"#adc8bd",5)
 win(.79,-.24,1.8,.24);win(4.02,-.24,1.53,.24);win(10,1.029,.24,1)
-win(-.24,4.09,.24,1.85);win(.53,7,2.61,.24);win(4.39,7,2.45,.24);win(10,4.36,.24,1.41);win(7.88,7,1.54,.24)
+win(-.24,4.09,.24,1.85);win(.53,7,2.61,.24);win(4.39,7,2.45,.24);win(10,4.36,.24,1.41)
 for x,w in [(.59,1.6),(5.05,.95)]:
  box(x,.09,w,2.0,paper,muted,.06)
  box(x+.11,.16,w-.22,.35,'#e8ebe3',muted,.05)
@@ -65,13 +66,21 @@ label(2,4.35,'Living room','')
 for x in [4.87,5.57,6.27]:
  for y in [4.65,5.86]:box(x,y,.45,.45,'#c6dad1',muted,.1)
 box(4.77,5.03,2.08,.9,wood,edge,.12)
-txt(5.81,5.47,'Dining',17)
+txt(5.22,5.48,'Dining',17)
+txt(6.44,5.48,'Ceiling fan',13,muted,True)
+for i in range(3):
+ a=.48+i*tau/3
+ blade=[(.035,-.025),(.18,-.05),(.28,-.03),(.3,.045),(.23,.067),(.035,.021)]
+ d.polygon([p(5.81+x*cos(a)-y*sin(a),5.48+x*sin(a)+y*cos(a)) for x,y in blade],fill=muted)
+box(5.733,5.403,.154,.154,ink,paper,.077)
 for i in range(6):box(9.38,3.35+.605*i,.62,.605,wood,edge)
 for i in range(3):box(7.52+.62*i,6.38,.62,.62,wood,edge)
 box(9.45,4.64,.47,.73,paper,muted,.06)
 box(8.19,6.44,.53,.51,ink)
 for x in [8.32,8.57]:
  for y in [6.57,6.81]:box(x-.073,y-.073,.146,.146,ink,paper,.07)
+box(8.066,6.41,.77,.52,ink,paper,.035)
+txt(8.45,6.67,'Hood',14,paper,True)
 txt(8.36,5.53,'Kitchen',17,ink,True)
 txt(5.94,4.08,'Open living area   /   36.5 m²',18,ink,True)
 for a,b,s in [(0,3.25,'3.25'),(3.35,7,'3.65')]:
@@ -93,7 +102,14 @@ box(-.1,7.24,8,3.2,'#f0dfc6',edge)
 for j in range(1,24):
  y=7.24+3.2*j/24
  line(-.1,y,7.9,y,'#e1cdb1',1)
-for i in range(2):box(2.86,10.44+.36*i,2.08,.36,wood,edge)
+for i in range(7):
+ box(2.86,10.44+.32*i,2.08,.32,wood,edge)
+ txt(3.9,10.6+.32*i,str(7-i),14,muted,True)
+for x in [2.89,4.91]:line(x,10.44,x,12.68,ink,6)
+txt(5.29,11.47,'7 treads',17,ink,True,'lm')
+txt(5.29,11.74,'Deck 1.20 m above grade',16,muted,False,'lm')
+line(-.06,7.54,-.06,10.18,ac_color,7)
+txt(-.17,8.92,'Trellis',15,ac_color,True,'rm')
 for x in [.043,7.757]:line(x,7.35,x,10.327,ink,6)
 for a,b in [(.043,2.788),(5.012,7.757)]:
  line(a,10.327,b,10.327,ink,6)
@@ -105,14 +121,14 @@ for y in [8.13,9.75]:box(2.22,y-.25,.5,.5,'#adc8bd',muted,.052)
 box(5.06,8.4,2.05,.91,wood,edge,.04)
 for y in [8.04,9.67]:box(5.11,y-.2,1.95,.4,wood,edge,.022)
 box(2.87,8.48,2.06,.8,'#f8efdf',None,.09)
-label(3.9,8.74,'Terrace','8.00 × 3.20 m')
+label(3.9,8.74,'Roofed terrace','8.00 × 3.20 m')
 txt(8.93,8.65,'Low railing',16,ink,True)
 line(7.76,8.85,9.3,8.85,muted,1)
 txt(8.93,9.06,'0.69 m high',15,muted)
-line(0,11.53,10,11.53,muted,1)
-for x in [0,10]:line(x,11.46,x,11.6,muted,1)
-box(4.34,11.36,1.32,.35,'#faf9f5')
-txt(5,11.53,'10.00 m',19,ink,True)
-txt(-.23,12.01,'Inside dimensions   10.00 × 7.00 m     /     Room areas exclude partitions.',17,muted,False,'lm')
-txt(10.23,12.01,'CONCEPT PLAN',16,muted,True,'rm')
+line(0,13.09,10,13.09,muted,1)
+for x in [0,10]:line(x,13.02,x,13.16,muted,1)
+box(4.34,12.92,1.32,.35,'#faf9f5')
+txt(5,13.09,'10.00 m',19,ink,True)
+txt(-.23,13.57,'Inside dimensions   10.00 × 7.00 m     /     Room areas exclude partitions.',17,muted,False,'lm')
+txt(10.23,13.57,'CONCEPT PLAN',16,muted,True,'rm')
 im.save('compact-home-70m2.png')

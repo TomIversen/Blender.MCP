@@ -5,11 +5,12 @@ scene = bpy.context.scene
 house = scene.collection.children["Compact Home 70"]
 objects = house.all_objects
 bpy.context.view_layer.update()
-sills = [o for o in objects if o.name.startswith("Window sill")]
+sills = [o for o in objects if o.name.startswith("Window sill") and not o.hide_render]
 curtains = house.children["16   Open curtains"]
-assert len(sills) == 8
+has_hood = "22   Kitchen extractor" in house.children
+assert len(sills) == (7 if has_hood else 8)
 for sill in sills:
-    matches = [o for o in curtains.objects if o.type == "EMPTY"
+    matches = [o for o in curtains.objects if o.type == "EMPTY" and not o.hide_render
                and (o.location.xy - sill.location.xy).length < .08]
     assert len(matches) == 1, sill.name
     pair = [p for p in matches[0].children if p.name.startswith("Open panel")]
@@ -25,7 +26,7 @@ for label, x, y in [("Bedroom 1",1.69,7), ("Bedroom 2",4.785,7), ("Living room",
     assert min(heights)>2.17 and max(heights)<2.55
     print(label, "gap to ceiling", round(2.55-max(heights),3))
 
-assert any(abs(o.location.x-8.65)<.001 and abs(o.location.y+.12)<.001 for o in sills)
+assert any(abs(o.location.x-8.65)<.001 and abs(o.location.y+.12)<.001 for o in sills) != has_hood
 for obj in house.children["12   Larch cladding"].objects:
     if obj.name.startswith(("Vertical larch","Batten")) and obj.location.y<0 and 7.89<obj.location.x<9.41:
         assert obj.location.z+obj.dimensions.z/2<1.401 or obj.location.z-obj.dimensions.z/2>2.169
