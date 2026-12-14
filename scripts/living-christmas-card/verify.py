@@ -8,6 +8,27 @@ assert s.frame_end==720 and s.render.fps==24
 assert len([o for o in s.objects if o.type=="CAMERA"])==13
 
 
+def verify_greeting(scene):
+    for name, start, end in (("Greeting", 151, 182), ("Personal message", 166, 193)):
+        obj = scene.objects[name]
+        action = obj.animation_data.action
+        curves = [c for layer in action.layers for strip in layer.strips
+                  for bag in strip.channelbags for c in bag.fcurves if c.data_path == "scale"]
+        assert sorted(c.array_index for c in curves) == [0, 1, 2]
+        for curve in curves:
+            assert [k.co.x for k in curve.keyframe_points] == [start, end], name
+            assert curve.evaluate(start) < 0.001
+            assert all(abs(curve.evaluate(f) - 1) < 1e-6 for f in (end, 193, 720))
+    ink = scene.objects["Personal message"].active_material
+    assert ink != scene.objects["Sign"].active_material
+    shader = next(n for n in ink.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+    assert shader.inputs["Emission Strength"].default_value == 1.0
+
+
+verify_greeting(s)
+print("Verified greeting timing and personal message emission")
+
+
 def verify_compositor(scene):
     assert scene.render.use_compositing
     tree = scene.compositing_node_group

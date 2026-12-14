@@ -266,9 +266,10 @@ t.group("14 Greetings and views")
 greet=scene.objects["Greeting"]
 greet.data.size=.19
 greet.location.y=-1.186
-grow(greet,647,678)
-subtitle=t.text("Personal message","Må julen bringe glede, varme og små magiske øyeblikk.",(0,-1.344,.021),.074,cream,angle=(0,0,0))
-grow(subtitle,662,689)
+grow(greet,151,182)
+message_ink=t.mat("Parchment.001",(.97,.759,.463),emission=1.0)
+subtitle=t.text("Personal message","Må julen bringe glede, varme og mange små magiske øyeblikk.",(0,-1.344,.021),.074,message_ink,angle=(0,0,0))
+grow(subtitle,166,193)
 for name,f,pos,target,lens in [
     ("02 Golden letters",124,(.11,-2.39,3.58),(0,-.119,.21),46),
     ("03 Village",603,(1.19,-4.45,2.41),(0,.09,.72),42),
