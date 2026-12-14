@@ -9,7 +9,7 @@ sills = [o for o in objects if o.name.startswith("Window sill") and not o.hide_r
 curtains = house.children["16   Open curtains"]
 has_hood = "22   Kitchen extractor" in house.children
 has_pair = "25   Kitchen windows" in house.children
-assert len(sills) == (9 if has_pair else 7 if has_hood else 8)
+assert len(sills) == (10 if has_pair else 7 if has_hood else 8)
 for sill in sills:
     if has_pair and sill.name in house.children["25   Kitchen windows"].objects:
         assert len([o for o in house.children["25   Kitchen windows"].objects

@@ -16,29 +16,31 @@ assert parts["Range hood"].location.z>parts["Cooktop"].location.z
 assert parts["Curtains | Kitchen front"].hide_render
 assert not parts["Curtains | Kitchen sink"].hide_render
 pair="25   Kitchen windows" in home.children
-assert len([o for o in parts if o.name.startswith("Window sill") and not o.hide_render])==(9 if pair else 7)
+assert len([o for o in parts if o.name.startswith("Window sill") and not o.hide_render])==(10 if pair else 7)
 if pair:
     panes=sorted(o.location.x for o in parts if o.name.startswith("Hood side glass"))
-    assert len(panes)==2
-    counter=parts["Quartz.001"]
-    worktop=counter.location.z+counter.dimensions.z/2
-    sills=[o for o in home.children["25   Kitchen windows"].objects if o.name.startswith("Window sill")]
-    assert len(sills)==2
+    assert len(panes)==3
+    windows=home.children["25   Kitchen windows"]
+    sills=[o for o in windows.objects if o.name.startswith("Window sill")]
+    assert len(sills)==3
+    sink=next(o for o in parts if o.name.startswith("Window sill") and abs(o.location.x-10.12)<.001 and o.location.y<3)
     for sill in sills:
-        assert abs(sill.location.z-sill.dimensions.z/2-worktop-.05)<.001
-    print("COUNTER_GAP_OK",len(sills))
-    for mid,side in zip(panes,[-1,1]):
-        assert abs(mid-parts["Range hood"].location.x-side*.66)<.001
+        assert abs(sill.location.z-sill.dimensions.z/2-(sink.location.z-sink.dimensions.z/2))<.001
+    for obj in windows.objects:
+        if obj.name.startswith("Window header"):
+            assert abs(obj.location.z+obj.dimensions.z/2-2.17)<.001
+    for mid,offset in zip(panes,[-.66,.66,1.15]):
+        assert abs(mid-parts["Range hood"].location.x-offset)<.001
         if bpy.app.background:
             graph=bpy.context.evaluated_depsgraph_get()
             for dx in (-.12,0,.12):
-                for height in (1.06,1.328,1.58):
+                for height in (1.08,1.58,1.89,2.06):
                     for start,direction in ((.09,-1),(-.4,1)):
                         hit=scene.ray_cast(graph,(mid+dx,start,height),(0,direction,0),distance=.55)
                         assert hit[0] and hit[4].name.startswith("Hood side glass"), (mid,dx,height,hit[4])
-                for height in (1.76,1.94,2.08):
-                    hit=scene.ray_cast(graph,(mid+dx,.09,height),(0,-1,0),distance=.15)
-                    assert hit[0] and hit[4].name.startswith(("Glazed tile","Grout"))
+    assert not any(o.name.startswith(("Floating shelf","Celadon jar")) and not o.hide_render for o in parts)
+    frame=next(o for o in parts if o.name.startswith("Wood frame") and o.parent and abs(o.parent.location.x-8.325)<.001)
+    assert frame.parent.location.x+frame.dimensions.x/2<9.357-.589
     print("WINDOWS_OK",panes)
 assert len([o for o in parts if o.name.startswith("Trellis vertical")])==15
 tour=home.children["24   Room cameras"]

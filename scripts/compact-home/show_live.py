@@ -28,7 +28,8 @@ Legg til flere kameraer, for å visualisere fra forskjellige vinkler i alle rom.
 Huset skal være i en landsby i Thailand, så jeg vil justere utvendig slik at det ville passe inn der.
 Bak sittegruppe på terasse, kan du legge til en "åpen vegg for klatreplanter"."""
 if "--windows-only" in sys.argv:
-    PROMPT = "kan du flytte de små vinduene på kjøkkenet lenger ned. Nesten helt ned til benken"
+    PROMPT = """kan du endre høyden på de små vinduene på kjøkken, så det er like høye som det andre kjøkkenvinduet. Legg ogå til et ekstre vindu på venstre side.
+Ta også bort hyllene på kjøkkenveggen, de vil blokker e for åpning av skapdøren ved siden av. Sett heller inn et bilde på den veggen"""
 if "--sofa-only" in sys.argv:
     PROMPT = "kunne hatt et kamera fra sittegruppen på terrassen"
 PROJECT = Path(__file__).resolve().with_name("build_scene.py")
@@ -179,7 +180,8 @@ def modeling_commands(terrace_only=False, roof_only=False, climate_only=False, f
                      village[village.index("for label,eye_pos,aim,lens in views:"):],
                      'assert scene.camera == old_camera', checks]
     elif "--windows-only" in sys.argv:
-        commands += ['root = scene.collection.children["Compact Home 70"]', windows, checks]
+        commands += ['root = scene.collection.children["Compact Home 70"]',
+                     village[village.index("def print_panel("):village.index("for i in range(3):\n    print_panel")], windows, checks]
     elif village_only:
         commands += ['root = scene.collection.children["Compact Home 70"]', village, windows, checks]
     elif fan_only:
@@ -295,7 +297,7 @@ print('HOUSE_READY', active.name, len(active.objects), active.camera.name)
             elif "--windows-only" in sys.argv:
                 assert "WINDOWS_OK" in reply
                 panes = await call("get_scene_info", query="Hood side glass", fields=["location","size"])
-                assert panes.count("Hood side glass")==2
+                assert panes.count("Hood side glass")==3
             elif "--village-only" in sys.argv:
                 assert "VILLAGE_OK" in reply
                 cameras = await call("get_scene_info", query="Tour |", fields=["location"])

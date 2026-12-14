@@ -40,7 +40,7 @@ if view in ("plan","bath","cutaway","deck"):
     prefix={"plan":"Plan ", "bath":"Plan ", "cutaway":"Home ", "deck":"Approach "}[view]
     scene.camera=next(ob for ob in scene.objects if ob.type=="CAMERA" and ob.name.startswith(prefix))
 else:
-    scene.camera=scene.objects["Tour | "+("garden" if view=="exterior" else view)]
+    scene.camera=scene.objects["Tour | "+{"exterior":"garden","art":"kitchen"}.get(view,view)]
 if view == "bath":
     house.children["09   Kitchen"].hide_render = True
     house.children["05   Bedrooms and hall"].hide_render = True
@@ -55,11 +55,16 @@ if view == "bath":
     scene.render.resolution_x = 1200
     scene.render.resolution_y = 1200
 
+if view=="art":
+    from mathutils import Vector
+    scene.camera.location=(7.54,.55,1.46)
+    scene.camera.rotation_euler=(Vector((8.42,3.41,1.31))-scene.camera.location).to_track_quat("-Z","Y").to_euler()
+    scene.camera.data.lens=29
 if view=="stove":
     from mathutils import Vector
-    scene.camera.location=(8.449,3.22,1.51)
-    scene.camera.rotation_euler=(Vector((8.449,.28,1.39))-scene.camera.location).to_track_quat("-Z","Y").to_euler()
-    scene.camera.data.lens=37
+    scene.camera.location=(8.62,3.22,1.51)
+    scene.camera.rotation_euler=(Vector((8.62,.28,1.44))-scene.camera.location).to_track_quat("-Z","Y").to_euler()
+    scene.camera.data.lens=33
 if view in ("exterior","deck","sofa","kitchen","dining","lounge","bath","cutaway","plan"):
     scene.cycles.samples=16
 else:

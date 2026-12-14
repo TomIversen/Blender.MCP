@@ -179,11 +179,6 @@ for i in range(2):
     print_panel(6.225,4.52+i*.95,1.553,pi/2,.65,.935,i)
     print_panel(6.075,5.33+i*.76,1.48,-pi/2,.59,.816,2-i)
 print_panel(7.12,6.967,1.556,0,.862,1.08,2)
-for i in range(3):
-    t.box("Floating shelf",(8.716,3.514,1.31+i*.388),(1.17,.256,.037),teak,.008)
-    for j in range(4):
-        x=8.288+j*.243
-        t.lathe("Celadon jar",(x,3.48,1.329+i*.388),[(.055,0),(.076,.048),(.068,.126),(.04,.153),(.043,.18)], [mist,ivory,red,jade][(j+i)%4])
 for x,y,h in [(1.765,1.88,.501),(2.135,3.448,.514)]:
     for i in range(3):
         t.box("Book",(x,y,h+.019+i*.034),(.24,.158,.031),[red,paper,jade][i],.005,rot=(0,0,.11*i))
@@ -219,4 +214,3 @@ for label,eye_pos,aim,lens in views:
     viewcam.data.clip_start=.032
     viewcam.data.display_size=.14
 scene.camera=old_camera
-
