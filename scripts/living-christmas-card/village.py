@@ -157,7 +157,8 @@ for i in range(2):
     p=person(0,0,.61,[rose,blue][i],"Skater")
     for j in range(37):
         a=j*pi/4+i*pi
-        move(p,289+j*12,(-.28+.453*cos(a),-.686+.143*sin(a),.017))
+        # Leave room for the mittens beyond the end of the wooden bridge.
+        move(p,289+j*12,(-.14+.434*cos(a),-.686+.143*sin(a),.017))
         turn(p,289+j*12,.43*sin(a))
 line("Broom",[(1.55,-.77,.01),(1.409,-.77,.549)],.009,oak,square)
 for i in range(7):

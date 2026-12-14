@@ -8,7 +8,11 @@ The cover lifts from a candlelit table and three ridges rise behind eight painte
 
 ## Editing
 
+The [compositor](../../scripts/living-christmas-card/compositor.py) applies Fog Glow (Low, Size 0.8), then Bloom (Medium, Strength 0.167). The final Film Grain node uses Super 8 mm with Factor 0.4 and Animated enabled. Each frame gets a new grain pattern, including in the snow loop.
+
 Open the project at frame 697 or play frames 1–720 at 24 fps. Edit the text objects **Inscription**, **Greeting** and **Personal message** to personalize the card. Camera 01 follows the action. Cameras 02–12 hold still compositions. Postcard master frames the four-second loop.
+
+The [skating check](../../scripts/living-christmas-card/verify_skaters.py) samples both paths every half frame. At full scale, a disc enclosing each skater clears the boards, rails and posts by at least 4.5 mm horizontally.
 
 This is a stylized paper interpretation of the [brief](BRIEF.md). The folds use keyed hinges and compressed depth. The cover reaches vertical at frame 214, one frame before the rear ridge. The [fold check](../../scripts/living-christmas-card/verify_folds.py) measured 4.3 mm minimum clearance from the decorated cover. Other paper layers can overlap during opening. Smoke is represented by paper beads. The train follows a short straight bridge without a tunnel, and several figures and shop interiors are simplified. The soundtrack is silent.
 
@@ -22,11 +26,11 @@ Blender 5.3.1 rendered the scene using EEVEE on a Quadro RTX 4000. All videos us
 
 | Step | Output | Time |
 | --- | --- | ---: |
-| Build and save | Editable project | 2.21 s |
-| Hero still | 3840 × 2160 | 6.95 s |
-| Eleven camera stills | 1920 × 1080 each | 11.81 s |
-| Main film | 1920 × 1080, 720 frames | 131.34 s |
-| Snow loop | 1280 × 720, 96 frames | 15.62 s |
-| Portrait | 720 × 1280, 720 frames | 76.86 s |
+| Build and save | Editable project | 2.62 s |
+| Hero still | 3840 × 2160 | 8.03 s |
+| Eleven camera stills | 1920 × 1080 each | 12.82 s |
+| Main film | 1920 × 1080, 720 frames | 248.52 s |
+| Snow loop | 1280 × 720, 96 frames | 25.26 s |
+| Portrait | 720 × 1280, 720 frames | 131.34 s |
 
 [Build](../../scripts/living-christmas-card/build_scene.py) · [Village](../../scripts/living-christmas-card/village.py) · [MCP](../../scripts/living-christmas-card/show_live.py) · [Render](../../scripts/living-christmas-card/render.py) · [Verify](../../scripts/living-christmas-card/verify.py) · [Commands](../../scripts/README.md#living-christmas-card)

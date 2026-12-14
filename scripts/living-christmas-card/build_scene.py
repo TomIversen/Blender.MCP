@@ -143,7 +143,7 @@ fir(.057,.179,1.132,True)
 t.group("06 Pond")
 t.oval("Pond",(-.28,-.668,.002),(.804,.307,.012),ice,sides=56)
 for i in range(3):
-    t.tube("Skate marks",[(-.28+.53*cos(k*.13+i),-.669+.145*sin(k*.13+i)+.028*i,.014) for k in range(26)],.003,snow)
+    t.tube("Skate marks",[(-.14+.434*cos(k*.13+i),-.686+.143*sin(k*.13+i)+.016*(i-1),.014) for k in range(26)],.003,snow)
 figure=t.obj("Snowman tab",location=(1.283,-.754,.008))
 key(figure,"scale",184,(1,1,.044))
 key(figure,"scale",237,(1,1,1))
@@ -186,6 +186,7 @@ key(cam,"location",230,(1.36,-7.64,4.28))
 key(cam,"rotation_euler",230,(Vector((0,.12,1.13))-cam.location).to_track_quat("-Z","Y").to_euler())
 # End model
 exec(compile(Path(__file__).with_name("village.py").read_text(encoding="utf8"),"village.py","exec"))
+exec(compile(Path(__file__).with_name("compositor.py").read_text(encoding="utf-8-sig"), "compositor.py", "exec"))
 import os
 output=Path(os.environ.get("BLENDER_SCENE_OUTPUT",Path(__file__).resolve().parents[2]/"scenes/living-christmas-card/living-christmas-card-generated.blend")).resolve()
 assert not output.exists()
