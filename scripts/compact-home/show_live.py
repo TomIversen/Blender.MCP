@@ -28,7 +28,7 @@ Legg til flere kameraer, for å visualisere fra forskjellige vinkler i alle rom.
 Huset skal være i en landsby i Thailand, så jeg vil justere utvendig slik at det ville passe inn der.
 Bak sittegruppe på terasse, kan du legge til en "åpen vegg for klatreplanter"."""
 if "--windows-only" in sys.argv:
-    PROMPT = "kan du legge til  små vinduer på kjøkkenet på hver side av ventilatoren"
+    PROMPT = "kan du flytte de små vinduene på kjøkkenet lenger ned. Nesten helt ned til benken"
 if "--sofa-only" in sys.argv:
     PROMPT = "kunne hatt et kamera fra sittegruppen på terrassen"
 PROJECT = Path(__file__).resolve().with_name("build_scene.py")
