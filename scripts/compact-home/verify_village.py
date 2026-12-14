@@ -32,7 +32,13 @@ if pair:
     print("WINDOWS_OK",panes)
 assert len([o for o in parts if o.name.startswith("Trellis vertical")])==15
 tour=home.children["24   Room cameras"]
-assert len(tour.objects)==17
+if bpy.app.background or "Tour | sofa" in tour.objects:
+    assert len(tour.objects)==18
+    seat=tour.objects["Tour | sofa"]
+    assert abs(seat.location.z-1.15)<.001 and abs(seat.location.y+1.91)<.001
+else:
+    # Earlier live sessions can receive the window update before the camera.
+    assert len(tour.objects)==17
 for camera in tour.objects:
     assert camera.type=="CAMERA" and camera.name.startswith("Tour | ")
 print("VILLAGE_OK",levels,len(tour.objects))

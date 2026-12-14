@@ -8,7 +8,7 @@ This two-bedroom concept places a 10 × 7 m home in a Thai village garden. Palms
 <img src="compact-home-porch.png" alt="Flowering vines on an open timber trellis behind the terrace sofa" width="320">
 <img src="compact-home-kitchen.png" alt="Suspended extractor above the cooktop and green tiled wall" width="320">
 
-Open the tour locally and choose a room or use the arrow keys. In Blender, collection 24 contains 17 cameras named `Tour |` followed by a view name. Select a camera and press Ctrl + Numpad 0 to see its view.
+Open the tour locally and choose a room or use the arrow keys. In Blender, collection 24 contains 18 cameras named `Tour |` followed by a view name. Select a camera and press Ctrl + Numpad 0 to see its view.
 
 Collections 14–18 hold the opaque terrace roof, three indoor AC units, curtains, low railing and stationary dining fan. Collections 19–23 add the raised floor, trellis, garden setting, extractor and room details. Collection 25 adds two 36 × 68 cm windows beside the extractor with oak sills and raised linen blinds. The former wide opening is hidden. The house now has nine visible windows, including the original sink window. The extractor and AC units are visual models without service routes.
 
@@ -16,7 +16,7 @@ Collections 14–18 hold the opaque terrace roof, three indoor AC units, curtain
 
 ## Measured times
 
-Building and saving took 9.1 s. Ten views were rendered again for the kitchen update, including the straight-on stove view. Blender 5.3.1 rendered all 21 images with Cycles on the CPU. Times include startup. Design, scripting and live MCP time were untracked.
+Building and saving took 7.7 s. The new sofa view uses a 19 mm lens 1.15 m above the deck. Ten views were rendered again for the kitchen update, including the straight-on stove view. Blender 5.3.1 rendered all 22 images with Cycles on the CPU. Times include startup. Design, scripting and live MCP time were untracked.
 
 | View | Pixels | Render |
 | --- | --- | --- |
@@ -30,6 +30,7 @@ Building and saving took 9.1 s. Ten views were rendered again for the kitchen up
 | [Overhead layout](compact-home-bath.png) | 1200 × 1200 | 13.2 s |
 | [Seven steps to the terrace](compact-home-steps.png) | 960 × 640 | 6.1 s |
 | [Climbing screen and seating](compact-home-porch.png) | 960 × 640 | 6.2 s |
+| [View from the terrace sofa](compact-home-sofa.png) | 1800 × 1200 | 21.0 s |
 | [Landscape prints above the television](compact-home-media.png) | 960 × 640 | 7.0 s |
 | [The view towards the lounge](compact-home-table.png) | 960 × 640 | 6.9 s |
 | [Extractor and paired kitchen windows](compact-home-stove.png) | 960 × 640 | 19.7 s |

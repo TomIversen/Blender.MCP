@@ -29,6 +29,8 @@ Huset skal være i en landsby i Thailand, så jeg vil justere utvendig slik at d
 Bak sittegruppe på terasse, kan du legge til en "åpen vegg for klatreplanter"."""
 if "--windows-only" in sys.argv:
     PROMPT = "kan du legge til  små vinduer på kjøkkenet på hver side av ventilatoren"
+if "--sofa-only" in sys.argv:
+    PROMPT = "kunne hatt et kamera fra sittegruppen på terrassen"
 PROJECT = Path(__file__).resolve().with_name("build_scene.py")
 
 
@@ -167,7 +169,16 @@ def modeling_commands(terrace_only=False, roof_only=False, climate_only=False, f
         village = (village[:village.index("t.group(")].replace('assert "19   Raised floor" not in bpy.data.collections','assert "21   Village" in home.children') +
                    'assert "Kitchen infill" not in home.all_objects\ncurrent[0]=home.children["22   Kitchen extractor"]\n' +
                    village[village.index("# Retain the retired"):])
-    if "--windows-only" in sys.argv:
+    if "--sofa-only" in sys.argv:
+        entry = next(line for line in village.splitlines() if line.startswith(' ("sofa",'))
+        commands += ['root = scene.collection.children["Compact Home 70"]',
+                     'current[0] = root.children["24   Room cameras"]',
+                     'assert "Tour | sofa" not in bpy.data.objects',
+                     'old_camera = scene.camera',
+                     'views = [' + entry + ']',
+                     village[village.index("for label,eye_pos,aim,lens in views:"):],
+                     'assert scene.camera == old_camera', checks]
+    elif "--windows-only" in sys.argv:
         commands += ['root = scene.collection.children["Compact Home 70"]', windows, checks]
     elif village_only:
         commands += ['root = scene.collection.children["Compact Home 70"]', village, windows, checks]
@@ -258,7 +269,7 @@ async def main():
                 print([t.name for t in (await client.list_tools()).tools])
                 return
             assert PROJECT.is_file()
-            updating = any(arg in sys.argv for arg in ("--terrace-only","--roof-only","--climate-only","--finish-only","--fan-only","--village-only","--windows-only"))
+            updating = any(arg in sys.argv for arg in ("--terrace-only","--roof-only","--climate-only","--finish-only","--fan-only","--village-only","--windows-only","--sofa-only"))
             source = modeling_commands("--terrace-only" in sys.argv, "--roof-only" in sys.argv, "--climate-only" in sys.argv, "--finish-only" in sys.argv, "--fan-only" in sys.argv, "--village-only" in sys.argv)
             reply = await call("execute_blender_code", code=f"""
 import bpy
@@ -277,14 +288,18 @@ print('HOUSE_READY', active.name, len(active.objects), active.camera.name)
 """)
             assert "HOUSE_READY" in reply
             info = await call("get_scene_info", fields=["settings"], limit=3)
-            if "--windows-only" in sys.argv:
+            if "--sofa-only" in sys.argv:
+                assert "VILLAGE_OK" in reply
+                camera = await call("get_scene_info", query="Tour | sofa", fields=["location"])
+                assert camera.count("Tour | sofa") == 1
+            elif "--windows-only" in sys.argv:
                 assert "WINDOWS_OK" in reply
                 panes = await call("get_scene_info", query="Hood side glass", fields=["location","size"])
                 assert panes.count("Hood side glass")==2
             elif "--village-only" in sys.argv:
                 assert "VILLAGE_OK" in reply
                 cameras = await call("get_scene_info", query="Tour |", fields=["location"])
-                assert cameras.count("Tour |") == 17
+                assert cameras.count("Tour |") == 18
             elif "--fan-only" in sys.argv:
                 assert "FAN_ROOF_OK" in reply
                 blades = await call("get_scene_info", query="Fan blade", fields=["location"])
