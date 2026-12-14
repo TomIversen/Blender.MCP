@@ -49,6 +49,12 @@ Build a toy racetrack through a homemade winter landscape beneath the Christmas 
 
 **Building the scene with MCP** can start with the two cars, the ramp, the banked turn, and a camera at wheel height. Once the angle works, add the bridge, tunnel, snow, and lighting. Finally, have each car follow its own curve along the track. Animate the wheels turning and give the cars a little body roll in the turn.
 
+### Living Christmas Card (*Levende julekort*)
+
+A handmade card opens on an oak table by the fire. A Norwegian mountain village unfolds from the paper. Windows light up one by one, a steam train crosses a stone bridge, and the northern lights appear above the rooftops. Pull back to reveal a personal Christmas greeting in gold.
+
+See the [full scene brief](scenes/living-christmas-card/BRIEF.md) for the miniature layout, 30-second storyboard, 12 cameras, Blender MCP build plan and proposed deliverables.
+
 <details>
 <summary>Original concepts for the completed scenes</summary>
 
