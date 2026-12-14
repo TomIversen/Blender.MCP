@@ -280,3 +280,24 @@ blender -b "$built.blend" --python-exit-code 1 --python scripts/verify_scene.py 
 ```
 
 [`check_race.py`](winter-rally/check_race.py) checks framing throughout the race and tests the start, lead change and flag movement. For a different output name, change `$built` and set `$env:BLENDER_SCENE_OUTPUT = "$built.blend"` before building. Choose unused paths. Omit `--device CUDA` for CPU rendering.
+
+## Compact Home 70
+
+Use Blender 5.3.1 for the [furnished house](../scenes/compact-home/README.md). Run the [builder](compact-home/build_scene.py) in a fresh background session. Set `BLENDER_SCENE_OUTPUT` and `$built` consistently when choosing another unused output path.
+
+```powershell
+$built = 'scenes/compact-home/compact-home-generated'
+blender -b --factory-startup --python-exit-code 1 -P scripts/compact-home/build_scene.py
+blender -b "$built.blend" --python-exit-code 1 -P scripts/compact-home/verify_climate.py
+blender -b "$built.blend" --python-exit-code 1 -P scripts/compact-home/verify_finishes.py
+foreach ($view in 'exterior','deck','cutaway','plan','bath','kitchen','lounge') {
+    $env:HOME_VIEW = $view
+    $image = if ($view -eq 'cutaway') { "$built.png" } else { "$built-$view.png" }
+    blender -b "$built.blend" --python-exit-code 1 -P scripts/compact-home/select_view.py -P scripts/render_scene.py -- $image
+    blender -b "$built.blend" --python-exit-code 1 -P scripts/compact-home/select_view.py -P scripts/verify_scene.py -- $image
+}
+```
+
+The [view selector](compact-home/select_view.py) prepares the selected camera and collection visibility on each fresh load. For the live version, use Python with mcp-for-blender installed and run `python scripts/compact-home/show_live.py` with the Blender MCP add-on connected. The [live script](compact-home/show_live.py) expects a scene named Scene containing only Camera and Light. It adds the house to that scene, switches the camera and world, and disables the original light for rendering. It leaves the session unsaved. Use `--terrace-only` to add the garden, terrace and exterior to the earlier living-room entrance model once. To add only the canopy to an existing uncovered terrace, run `python scripts/compact-home/show_live.py --roof-only`.
+
+The [plan script](compact-home/draw_plan.py) redraws the dimensioned sketch from the repository root with Pillow and Windows Arial fonts. The [one-time entry edit](compact-home/move_entry.py) records the MCP changes to the original layout. The [bathroom edit](compact-home/swap_bath.py) records the one-time swap of the vanity and washer in the open scene. The [shower edit](compact-home/swap_shower.py) then exchanges the shower and washer. For the previous house with the bathroom window on the rear wall, use `python scripts/compact-home/show_live.py --climate-only` once. This replaces the rear and right wall runs and their cladding, moves the window over the toilet and adds three indoor units. Use `--check-climate` to run the [placement checks](compact-home/verify_climate.py) over MCP. For the house with AC units on the original walls, use `--finish-only` once to reposition the indoor units, add the kitchen window, open curtains and railing. Run `--check-finishes` to verify the result in Blender. New builds include these changes.
