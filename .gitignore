@@ -18,3 +18,8 @@ __pycache__/
 # File browser metadata
 Thumbs.db
 .DS_Store
+
+# Derived post-processing exports
+/renders/
+
+*-render.log
