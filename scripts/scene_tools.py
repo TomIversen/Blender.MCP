@@ -18,7 +18,11 @@ def configure_cycles(scene):
     cycles.denoising_use_gpu = True
     cycles.use_preview_denoising = True
     cycles.preview_denoising_use_gpu = True
-    cycles.preview_denoiser = "OPTIX"
+    try:
+        cycles.preview_denoiser = "OPTIX"
+    except TypeError:
+        # A headless builder may have no NVIDIA device at save time.
+        cycles.preview_denoiser = "AUTO"
     cycles.preview_denoising_start_sample = 1
 
 

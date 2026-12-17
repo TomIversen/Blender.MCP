@@ -2,6 +2,8 @@
 
 Each scene uses matching folders under [`scripts/`](.) and [`scenes/`](../scenes/). Run the commands below from the repository root with Blender 5.2.
 
+For Blender 5.2 projects, the [Docker guide](../docker/README.md) covers the PowerShell wrappers, CUDA rendering and generated files on Windows.
+
 ## Living Christmas Card
 
 Use Blender 5.3.1 for the [animated paper village](../scenes/living-christmas-card/README.md). Run these commands from the repository root with unused output names. Set `BLENDER_SCENE_OUTPUT` to match `$base.blend` if overriding the default. Each export starts from the saved project so the loop can freeze the moving camera independently.
