@@ -306,6 +306,23 @@ blender -b "$built.blend" --python-exit-code 1 --python scripts/verify_scene.py 
 
 [`check_race.py`](winter-rally/check_race.py) checks framing and all eight wheels against the distance traveled each frame. It also checks camera height, the half-car lead, the start, the lead change and flag movement. For a different output name, change `$built` and set `$env:BLENDER_SCENE_OUTPUT = "$built.blend"` before building. Choose unused paths. Omit `--device CUDA` for CPU rendering.
 
+## The Bookshelf to Harbour Rally
+
+The [scene](../scenes/bookshelf-to-harbour-rally/README.md) uses the Blender 5.2 Docker workflow. Run these commands from the repository root with fresh generated paths.
+
+```powershell
+.\build.ps1 bookshelf-to-harbour-rally
+.\render.ps1 bookshelf-to-harbour-rally -Format Still
+.\render.ps1 bookshelf-to-harbour-rally -Format Video
+.\verify.ps1 bookshelf-to-harbour-rally
+```
+
+[Build entry point](bookshelf-to-harbour-rally/build_scene.py) · [Track and gates](bookshelf-to-harbour-rally/course.py) · [Cars](bookshelf-to-harbour-rally/cars.py) · [Harbour](bookshelf-to-harbour-rally/harbour.py) · [Materials](bookshelf-to-harbour-rally/kit.py)
+
+Edit station curves and finish timing in [race.py](bookshelf-to-harbour-rally/race.py). One unit represents 35 mm. [Motion and cameras](bookshelf-to-harbour-rally/motion.py) bake the curves into editable keys. Frame 1,501 is the still. For small CUDA previews, run Blender on the saved project with `-P scripts/bookshelf-to-harbour-rally/preview.py -- <output-directory> 1501 1831`.
+
+Verification runs [check_race.py](bookshelf-to-harbour-rally/check_race.py) before the shared media checks. It checks camera markers, car positions and clearances, wheel travel, the gate, the bridge crossing, the six finish times and the bell.
+
 ## Compact Home 70
 
 Use Blender 5.3.1 for the [furnished house](../scenes/compact-home/README.md). Run the [builder](compact-home/build_scene.py) in a fresh background session. Set `BLENDER_SCENE_OUTPUT` and `$built` consistently when choosing another unused output path.
