@@ -13,6 +13,20 @@ services:
     volumes:
       - .:/workspace:ro
       - ./scenes:/workspace/scenes
+      - frames:/frames
   gpu:
     extends: blender
     gpus: all
+  post:
+    image: blender-mcp-post:1
+    build:
+      context: ./docker
+      dockerfile: post.Dockerfile
+    network_mode: none
+    volumes:
+      - ./docker:/workspace/docker:ro
+      - ./scenes:/workspace/scenes:ro
+      - ./renders:/workspace/renders
+      - frames:/frames
+volumes:
+  frames:
