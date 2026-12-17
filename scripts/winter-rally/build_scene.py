@@ -12,6 +12,12 @@ from scene_tools import Stage, key
 
 t = Stage("Winter Rally")
 sc = t.scene
+# Preserve the original 24 fps cue times and sample motion twice as often.
+def tick(cue):
+    return 1 + 2*(cue-1)
+
+
+END = 384
 rng = Random(714)
 U = rng.uniform
 B, M, T, O = t.box, t.mat, t.tube, t.oval
@@ -99,9 +105,12 @@ def build_car(suv):
             disc("Tire",wheel,(0,0,0),r,.182,rubber,k)
             disc("Wheel lip",wheel,(0,k*.093,0),r*.68,.017,chrome,k)
             disc("Wheel well",wheel,(0,k*.104,0),r*.568,.009,black,k)
-            for i in range(6):
-                a=i*pi/3
-                B("Spoke",(.32*r*cos(a),k*.11,.32*r*sin(a)),(.53*r,.018,.035),white if suv else gold,.006,wheel,(0,-a,0))
+            # Break rotational symmetry with one contrasting spoke and a tire stripe.
+            for i in range(3):
+                a=i*2*pi/3
+                color = (gold if suv else white) if i==0 else (white if suv else gold)
+                B("Spoke",(.32*r*cos(a),k*.11,.32*r*sin(a)),(.53*r,.019,.061),color,.006,wheel,(0,-a,0))
+            B("Sidewall stripe",(.802*r,k*.092,0),(.197*r,.009,.057),gold if suv else white,.004,wheel)
             disc("Hub",wheel,(0,k*.121,0),.047,.026,chrome,k)
             if suv:
                 for i in range(24):
@@ -177,30 +186,34 @@ def distance(frame,suv):
     s+=.5*min(10,max(0,u-36))
     v=min(36,max(0,u-46))
     s+=.5*v-v*v/288+.25*max(0,u-82)
-    lead=1.94*smooth((frame-21)/51)-1.44*smooth((frame-88)/36)-2.92*smooth((frame-136)/23)
+    lead=1.94*smooth((frame-21)/51)-1.44*smooth((frame-82)/34)-2.92*smooth((frame-136)/23)
     return s-lead if suv else s
 
 
 road()
 for suv in [False,True]:
     root,body,wheels,r=build_car(suv)
-    travel=0
+    travel=[0.0]*4
     prev=None
     lane=.77 if suv else -.77
-    for frame in range(1,193):
-        s=distance(frame,suv)
+    for frame in range(1,END+1):
+        s=distance(1+(frame-1)/2,suv)
         p=path(s,lane)
         tangent=path(s+.12,lane)-path(s-.12,lane)
         angle=Z-max(0,min(pi,s/R))
         bank=atan(path(s,1).z-path(s).z)
+        # On the bend each wheel travels a different radius.
         if prev is not None:
-            travel+=(p-prev).length
-        prev=p
+            step=(p-prev).length
+            for i,wheel in enumerate(wheels):
+                radius=sqrt((R+lane+wheel.location.y)**2+wheel.location.x**2)
+                travel[i]+=step+(radius-R-lane)*abs(angle-prev_angle)
+        prev,prev_angle=p,angle
         key(root,"location",frame,p)
         key(root,"rotation_euler",frame,(bank,-atan(tangent.z/tangent.xy.length),angle))
         key(body,"rotation_euler",frame,(-.19*bank,0,0))
-        for wheel in wheels:
-            key(wheel,"rotation_euler",frame,(0,travel/r,0))
+        for wheel,length in zip(wheels,travel):
+            key(wheel,"rotation_euler",frame,(0,length/r,0))
 
 t.group("Living room")
 snow=M("Cotton batting",(.82,.9,1),.89,texture=21)
@@ -267,13 +280,13 @@ for i in range(10):
 disc("Pivot",gate,(0,.08,0),.118,.08,chrome)
 # Lift in front of the sign.
 for f,a in [(9,0),(19,Z),(29,Z)]:
-    key(gate,"rotation_euler",f,(0,-a,0))
+    key(gate,"rotation_euler",tick(f),(0,-a,0))
 for y in [-10,-7,-4,-1]:
     h=path(y).z-.11
     B("Ramp support",(-5,y,h/2),(3,.21,h),card)
 
 t.group("Ice and bridge")
-t.patch("Foil river",(-2,15),(-5.3,-1.26),(170,50),lambda x,y:.112+.04*sin(9*x+sin(y*7))+.046*U(-1,1),foil)
+t.patch("Foil river",(-2,15),(-5.37,-.44),(170,50),lambda x,y:.112+.04*sin(9*x+sin(y*7))+.046*U(-1,1),foil)
 for i in range(22):
     B("Deck plank",(5,-1.04-.21*i,.61),(3.69,.2,.14),wood,.015)
 for x in [3.265,6.735]:
@@ -315,7 +328,7 @@ for i in range(7):
     for j in range(5):
         B("Check",(-.086-.172*i,.081*sin(i*.97),.596+.172*j),(.178,.02,.173),black if (i+j)%2 else white,.003,flag,(0,0,-.437*cos(i*.97)))
 for f,a in [(158,0),(162,1.67),(167,1.32),(175,1.58),(190,1.54)]:
-    key(flag,"rotation_euler",f,(0,0,a))
+    key(flag,"rotation_euler",tick(f),(0,0,a))
 
 t.group("Handmade Alps")
 def mountain(x,y,w,h,a):
@@ -336,13 +349,16 @@ for x,y in [(7.63,.28),(8.2,2.18),(7,4.13),(5.8,6.65),(1,7.6),(-3,7.8),(-7,3),(-
     t.spruce(x,y,0,h,h*.235,fir,snow,wood)
 for x,y,z,rx,ry in [(8,2,.17,1.3,3),(7,-12,.16,.9,6),(2.65,-11,.16,.68,6),(-1.8,.4,.14,1.2,1.62),
                    (-7.6,-6,.16,1,7),(-2.52,-6,.12,.8,5),(-2,8,.18,9,1.5),(4.9,-10,3.14,1.92,3.72),
-                   (8,-6.2,.12,4,.56),(8,-.53,.13,1.3,.51),(2.33,-.48,.13,.8,.49),(2,-6,.1,1,.45)]:
+                   (8,-6.2,.12,4,.56),(8,-.53,.13,1.3,.51),(2.33,-.22,.06,.8,.32),(2,-6,.1,1,.45)]:
     clumps=[]
     for j in range(57):
         a=U(0,2*pi)
         d=sqrt(U(0,1))
         clumps.append(((x+rx*d*cos(a),y+ry*d*sin(a),z+U(-.08,.18)),(U(.34,.73),U(.28,.62),U(.19,.55))))
-    t.balls("Cotton drifts",clumps,snow,sides=12)
+    drift=t.balls("Cotton drifts",clumps,snow,sides=12)
+    if x==2.33:
+        drift.scale.z=.32
+        drift.location.y=.25
 
 t.group("Lights along the mantel")
 for i in range(3):
@@ -372,6 +388,7 @@ t.world((.29,.42,.67),.44)
 t.light("Window",(5,-2,12),(1,0,0),1900,(.66,.82,1),9)
 t.light("Softbox",(-3,4,7),(4,1,1),980,(1,.72,.49),6)
 t.light("Tree bounce",(9,4,4),(4,1,1),680,(1,.44,.11),4)
+t.light("Fairy light on foil",(4,-5.2,1.8),(2,-2,.1),65,(1,.42,.09),1.4)
 t.light("Reading lamp",(1,-14,9),(-4,-10,2),1450,(1,.68,.4),6)
 t.light("Finish bounce",(7,-20,5),(5,-15,1),650,(.76,.87,1),4)
 t.light("Fireplace",(4,-23,4),(5,-20,1),370,(1,.58,.2),4)
@@ -380,24 +397,26 @@ sc.cycles.max_bounces=4
 
 t.group("Cinematography")
 cam=t.camera((0,0,0),(1,0,0),35,focus=(1,0,0))
-for f in range(1,193):
+for frame in range(1,END+1):
+    f=1+(frame-1)/2
     s=distance(f,False)
     car=path(s,-.77)
     mid=(car+path(distance(f,True),.77))/2
-    if f<=52:
+    if f<53:
         pos=Vector((-1.66,mid.y+6.6,mid.z+2.35))
         target=mid+Vector((0,.23,1.02-.62*smooth((f-18)/15)))
         lens,stop=35,.45
-    elif f<=92:
+    elif f<93:
         pos=Vector((-10+.30*(f-53),11,10.3))
         target=mid*.73+Vector((0,.38,.56))
         lens,stop=30,.95
-    elif f<=113:
-        a=max(0,exit_s-s)/R
-        pos=Vector((-.56+.41*sin(a)-.88*smooth((102-f)/9),1.57+1.86*sin(a),1.364))
-        target=mid+Vector((0,-.395,.602))
-        lens,stop=31-10*smooth((104-f)/11),.292
-    elif f<=140:
+    elif f<114:
+        entry=smooth((103-f)/10)
+        exit_turn=smooth((f-103)/11)
+        pos=Vector((-.5-1.17*entry,3.72+.68*entry-2.22*exit_turn,1.015))
+        target=mid+Vector((0,-1.21+.66*entry+.81*exit_turn,.41))
+        lens,stop=25.5-6.5*entry+4.5*exit_turn,.46
+    elif f<141:
         pos=Vector((.59,-.52,4.44))
         target=Vector((5,max(-5.34,mid.y-.65),1.22))
         lens,stop=26+.33*(f-114),.54
@@ -407,13 +426,13 @@ for f in range(1,193):
         target=Vector((5,-15.18-7.3*follow,1.596-.34*follow))
         lens,stop=39-3*follow,.56
     rot=(target-pos).to_track_quat("-Z","Y").to_euler()
-    key(cam,"location",f,pos)
-    key(cam,"rotation_euler",f,rot)
-    key(cam.data,"lens",f,lens)
-    key(cam.data.dof,"aperture_fstop",f,stop)
-    focus=(car-pos).dot((target-pos).normalized()) if f<=140 else (target-pos).length
-    key(cam.data.dof,"focus_distance",f,focus)
+    key(cam,"location",frame,pos)
+    key(cam,"rotation_euler",frame,rot)
+    key(cam.data,"lens",frame,lens)
+    key(cam.data.dof,"aperture_fstop",frame,stop)
+    focus=(car-pos).dot((target-pos).normalized()) if f<141 else (target-pos).length
+    key(cam.data.dof,"focus_distance",frame,focus)
 for f,label in [(1,"Grid"),(53,"Descent"),(93,"Inside line"),(103,"Still"),(114,"Ice"),(141,"Photo finish")]:
-    sc.timeline_markers.new(label,frame=f)
+    sc.timeline_markers.new(label,frame=tick(f))
 sc.render.use_persistent_data=True
-t.finish(ROOT/"scenes/winter-rally/winter-rally-generated.blend",hero=103,end=192,size=(1920,1080),samples=64)
+t.finish(ROOT/"scenes/winter-rally/winter-rally-generated.blend",hero=tick(103),end=END,size=(1920,1080),samples=64,fps=48)

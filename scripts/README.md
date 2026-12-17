@@ -291,7 +291,7 @@ Set `BLENDER_SCENE_OUTPUT` to choose a fresh Blender file path. Omit `--device C
 
 ## Winter Rally on the Living Room Floor
 
-[`build_scene.py`](winter-rally/build_scene.py) builds both cars, the track and the winter scenery. The `path` function defines the lanes and banking. Edit `distance` to adjust race timing. The camera cuts are marked on the timeline. Frame 103 is the still.
+[`build_scene.py`](winter-rally/build_scene.py) builds both cars, the track and the winter scenery. The `path` function defines the lanes and banking. Edit `distance` to adjust race timing. Timing cues use the original 24 fps scale. The builder samples the motion at 48 fps and converts cues to timeline frames with `tick`. The camera cuts are marked on the timeline. Frame 205 is the still.
 
 ```powershell
 $built = 'scenes/winter-rally/winter-rally-generated'
@@ -302,7 +302,7 @@ blender -b "$built.blend" --python-exit-code 1 --python scripts/render_scene.py 
 blender -b "$built.blend" --python-exit-code 1 --python scripts/verify_scene.py -- "$built.png" "$built.mp4"
 ```
 
-[`check_race.py`](winter-rally/check_race.py) checks framing throughout the race and tests the start, lead change and flag movement. For a different output name, change `$built` and set `$env:BLENDER_SCENE_OUTPUT = "$built.blend"` before building. Choose unused paths. Omit `--device CUDA` for CPU rendering.
+[`check_race.py`](winter-rally/check_race.py) checks framing and all eight wheels against the distance traveled each frame. It also checks camera height, the half-car lead, the start, the lead change and flag movement. For a different output name, change `$built` and set `$env:BLENDER_SCENE_OUTPUT = "$built.blend"` before building. Choose unused paths. Omit `--device CUDA` for CPU rendering.
 
 ## Compact Home 70
 

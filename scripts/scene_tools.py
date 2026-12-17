@@ -229,7 +229,7 @@ class Stage:
             self.lathe("Spruce • evergreen bough",(x,y,0),[(.63*radius,low-.018),(radius,low),(.86*radius,low+.19*span),(.55*radius,low+.48*span),(.019,high)],needles,19,.18)
             self.lathe("Spruce • dusted branches",(x,y,0),[(.79*radius,low+.132*span),(.93*radius,low+.253*span),(.77*radius,low+.414*span),(.45*radius,low+.71*span),(.014,high+.034)],snow,19,.18)
 
-    def finish(self,default,hero=1,end=1,size=(1200,900),samples=44):
+    def finish(self,default,hero=1,end=1,size=(1200,900),samples=44,fps=24):
         output=Path(os.environ.get("BLENDER_SCENE_OUTPUT",default)).expanduser().resolve()
         if output.suffix.lower()!=".blend" or output.exists():
             raise ValueError(f"Choose a new .blend output path: {output}")
@@ -239,7 +239,7 @@ class Stage:
         scene.cycles.samples=samples
         scene.render.resolution_x,scene.render.resolution_y=size
         scene.render.resolution_percentage=100
-        scene.render.fps,scene.render.fps_base=24,1
+        scene.render.fps,scene.render.fps_base=fps,1
         scene.render.image_settings.file_format="PNG"
         scene.view_settings.view_transform="AgX"
         scene.frame_start,scene.frame_end=1,end

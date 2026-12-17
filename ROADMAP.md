@@ -40,7 +40,9 @@
 
 ## New scene ideas
 
-No open scene ideas at present.
+### Winter Rally on the Living Room Floor (*Vinterrally på stuegulvet*)
+
+Revisit the [original scene brief](#winter-rally-on-the-living-room-floor) for an eight-second Matchbox race beneath the Christmas tree. Frame the still at wheel height as the red rally car leads out of the banked turn. In the animation, the green off-roader emerges from the shoebox tunnel first and hits the checkered flag.
 
 <details>
 <summary>Original concepts for the completed scenes</summary>
