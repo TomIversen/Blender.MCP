@@ -1,8 +1,10 @@
 FROM ubuntu:24.04 AS download
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl xz-utils
 WORKDIR /tmp
-RUN curl -fsSL --retry 4 -o blender.tar.xz https://download.blender.org/release/Blender5.2/blender-5.2.5-linux-x64.tar.xz \
- && echo '6a93f1316ea794dec3027129fbc05f48b368184be25a8f993dd0301a6020a204  blender.tar.xz' | sha256sum -c - \
+ARG BLENDER_VERSION
+ARG BLENDER_SHA256
+RUN curl -fsSL --retry 4 -o blender.tar.xz https://download.blender.org/release/Blender5.2/blender-${BLENDER_VERSION}-linux-x64.tar.xz \
+ && echo "${BLENDER_SHA256}  blender.tar.xz" | sha256sum -c - \
  && mkdir /opt/blender && tar -xJf blender.tar.xz -C /opt/blender --strip-components=1
 
 FROM ubuntu:24.04

@@ -1,6 +1,6 @@
 # Headless Blender in WSL2
 
-The PowerShell commands use Docker Engine in the `Ubuntu-24.04` WSL2 distribution. Blender 5.2.5 runs in a temporary Linux container. You can leave the desktop application closed. The interactive MCP tools still need a running Blender session.
+The PowerShell commands use Docker Engine in the `Ubuntu-24.04` WSL2 distribution. Blender 5.2 LTS runs in a temporary Linux container. You can leave the desktop application closed. The interactive MCP tools still need a running Blender session.
 
 ## Run a scene
 
@@ -44,7 +44,23 @@ wsl.exe -d Ubuntu-24.04 -- docker compose build blender
 wsl.exe -d Ubuntu-24.04 -- docker compose run --rm -T blender --version
 ```
 
-The [Dockerfile](Dockerfile) verifies the Linux x64 archive against the [Blender 5.2.5 SHA-256 list](https://download.blender.org/release/Blender5.2/blender-5.2.5.sha256). Both services use the same image. Changes to scene scripts are available on the next run. Rebuild the image when changing Blender or its Linux dependencies. Runtime containers have no network access.
+The [Dockerfile](Dockerfile) verifies the Linux x64 archive against the checksum pinned in Compose. Both services use the same image. Changes to scene scripts are available on the next run. Rebuild the image when changing Blender or its Linux dependencies. Runtime containers have no network access.
+
+## Update Blender 5.2 LTS
+
+Run these commands individually from PowerShell. Without a flag the script checks for updates.
+
+| Command | Effect |
+| --- | --- |
+| `.\update-blender.ps1 -Check` | Compare the Compose pin with the latest stable Linux x64 patch in the [5.2 directory](https://download.blender.org/release/Blender5.2/). |
+| `.\update-blender.ps1 -Update` | Build the latest 5.2.x image and activate it after testing. An up-to-date installation skips the build. |
+| `.\update-blender.ps1 -Rollback` | Test and restore the previous local image without downloading anything. |
+
+The [PowerShell script](../update-blender.ps1) runs [the updater](update.py) with Python 3 and curl in Ubuntu. Docker checks the archive against Blender's SHA-256 manifest. A temporary container opens the published Winter Rally project, checks the race, confirms the Blender version and renders a 640 × 360 still using CUDA. The repository is read-only during this test.
+
+A failed build or test leaves the active configuration unchanged. Successful activation replaces [docker-compose.yml](../docker-compose.yml) and records the previous version and checksum in `x-previous`. Keep the previous image locally for rollback. Both Compose services share one active version. Existing containers finish on their original image. Commit the updated Compose file to share the pin. Desktop Blender is managed separately.
+
+Run offline regression tests with `wsl.exe -d Ubuntu-24.04 -- python3 -B docker/test_update.py`.
 
 ## Scope
 
