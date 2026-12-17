@@ -31,8 +31,8 @@ try {
     } else {
         if (!(Test-Path -LiteralPath "$base.blend")) { throw "Run build.ps1 $Scene first." }
         $options += @($service,"$base.blend")
-        if ($Action -eq 'verify' -and $Scene -eq 'winter-rally') {
-            $options += @('--python','scripts/winter-rally/check_race.py')
+        if ($Action -eq 'verify' -and (Test-Path -LiteralPath "scripts/$Scene/check_race.py")) {
+            $options += @('--python',"scripts/$Scene/check_race.py")
         }
         $options += @('--python','docker/media.py','--',$Action,$Format.ToLowerInvariant(),$Device.ToUpperInvariant())
     }
