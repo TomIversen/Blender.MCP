@@ -110,7 +110,52 @@ If a generated project already exists, skip the build. After an interruption use
 
 ### Storage and testing
 
-The Compose volume `frames` keeps the PNGs on the WSL filesystem. Each cache is keyed by the source file's SHA-256 digest. Use packed assets and keep the same Blender version and device when resuming. Changes to external assets alone do not change that digest. The 2,160-frame Full HD rally used about 3.9 GiB. Append `-DiscardFrames` to an MP4-based export to remove its decoded PNGs after verification. This option never removes Blender-rendered frames. Removing the entire volume would lose every cached sequence.
+#### Find the PNG files
+
+| Content | Location |
+| --- | --- |
+| Projects, stills and published films | `D:\Repos\Blender.MCP\scenes\<scene>\` |
+| Post-processed movies and previews | `D:\Repos\Blender.MCP\renders\<scene>\` |
+| PNGs rendered with `-Format Frames` | `/frames/<scene>/blend/<SHA-256>/` |
+| PNGs decoded from an MP4 | `/frames/<scene>/mp4/<SHA-256>/` |
+
+Both container paths use the persistent Compose volume `frames`. In this checkout its Docker name is `blendermcp_frames`. On Ubuntu-24.04 in WSL2 the mount point is `/var/lib/docker/volumes/blendermcp_frames/_data/`. Docker may restrict direct access. Check the actual path if you change the Compose project name or Docker data directory.
+
+```powershell
+wsl.exe -d Ubuntu-24.04 -- docker volume inspect blendermcp_frames --format "{{.Mountpoint}}"
+```
+
+Each source file has a directory named after its full SHA-256 digest. Inside are `sequence.json`, a lock file and numbered images starting with `000001.png`. For example, a 384-frame Winter Rally render ends at `000384.png`. Stopping a container or updating Blender leaves the volume intact. Use packed assets and keep the same Blender version and device when resuming. Changes to external assets alone do not change the digest.
+
+#### Inspect disk use
+
+Run [frames.ps1](../frames.ps1) from the repository root with the [post image](#install-or-rebuild-the-image) installed. The commands read the cache through Docker without copying images to Windows.
+
+```powershell
+.\frames.ps1 -List
+.\frames.ps1 -Usage
+.\frames.ps1 -List -Scene winter-rally -Source Blend
+.\frames.ps1 -Usage -Source MP4
+```
+
+The list shows the first 12 hash characters, numbered PNG count versus expected count, size and lock state. Counts do not check image integrity. Usage totals PNG bytes by scene and source, including temporary frames. For directory usage including metadata, run `wsl.exe -d Ubuntu-24.04 -- docker compose run --rm -T --entrypoint du post -h --max-depth=3 /frames`.
+
+#### Clean up selected sequences
+
+Start with a preview. Removing decoded MP4 frames costs another decode on the next run. Removing Blender frames costs a new 3D render. Use `-Hash` with a unique prefix of 8 to 64 characters from the list to target one version.
+
+```powershell
+.\frames.ps1 -Clean -Scene winter-rally -Source MP4 -WhatIf
+.\frames.ps1 -Clean -Scene winter-rally -Source Blend -Hash 740769253469 -WhatIf
+.\frames.ps1 -Clean -Scene winter-rally -WhatIf
+.\frames.ps1 -Clean -All -WhatIf
+```
+
+Remove `-WhatIf` to request deletion. PowerShell asks for confirmation by default. Without `-Source`, both kinds are selected. Active sequences are skipped. If the selected files change between preview and confirmation, the script cancels the deletion. It leaves metadata and locks in place and never cleans Windows folders. Empty caches disappear from the list. Avoid deleting the Docker volume, which would remove every sequence.
+
+To discard decoded PNGs right after a successful MP4-based export, add `-DiscardFrames` to `postprocess.ps1`. This option leaves Blender-rendered frames alone.
+
+Test the [cleanup helper](frames.py) on disposable files with `wsl.exe -d Ubuntu-24.04 -- docker compose run --rm -T --entrypoint python3 post docker/test_frames.py`.
 
 The [profile definitions](postprocess.py) are shared by both paths. Test all profiles, audio and recovery with `wsl.exe -d Ubuntu-24.04 -- docker compose run --rm -T --entrypoint python3 post docker/test_postprocess.py`.
 
