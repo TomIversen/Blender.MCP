@@ -1,0 +1,13 @@
+services:
+  blender:
+    image: blender-mcp:5.2.5
+    platform: linux/amd64
+    build: ./docker
+    working_dir: /workspace
+    network_mode: none
+    volumes:
+      - .:/workspace:ro
+      - ./scenes:/workspace/scenes
+  gpu:
+    extends: blender
+    gpus: all

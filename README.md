@@ -2,6 +2,8 @@
 
 Blender.MCP is a collection of reproducible Blender scenes, from miniature dioramas to procedural models and short animations. Model Context Protocol (MCP) connects an assistant to a running Blender session for interactive scene creation and inspection. The Python scripts also run directly in Blender.
 
+[Run Blender headlessly in Docker](docker/README.md) to build, render and verify scenes from PowerShell with the desktop application closed.
+
 ## Finished scenes
 
 | Scene | What it contains | Files |
