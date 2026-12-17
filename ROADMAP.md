@@ -44,6 +44,12 @@
 
 Revisit the [original scene brief](#winter-rally-on-the-living-room-floor) for an eight-second Matchbox race beneath the Christmas tree. Frame the still at wheel height as the red rally car leads out of the banked turn. In the animation, the green off-roader emerges from the shoebox tunnel first and hits the checkered flag.
 
+### The Bookshelf to Harbour Rally (*Fra bokhylla til havna*)
+
+Six Matchbox cars race from a bookshelf to a handmade Norwegian harbour. The field splits between a high truss bridge and a coastal tunnel road. At the lighthouse bend, a little yellow hatchback slips past the red rally car and challenges the green off-roader for the bell at the finish line.
+
+See the [full scene brief](scenes/bookshelf-to-harbour-rally/BRIEF.md) for the 18 m course, six car designs, 36-second storyboard, 13 cameras and Docker render tests.
+
 <details>
 <summary>Original concepts for the completed scenes</summary>
 
