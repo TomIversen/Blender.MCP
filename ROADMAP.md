@@ -37,18 +37,15 @@
 | [Living Christmas Card](scenes/living-christmas-card/) | A pop-up village comes to life beneath the northern lights. [Original brief](scenes/living-christmas-card/BRIEF.md) | Complete |
 | [Winter Rally on the Living Room Floor](scenes/winter-rally/) | Two toy cars race through a snowy landscape beneath the Christmas tree and emerge from a tunnel at the finish line. | Complete |
 | [Compact Home 70](scenes/compact-home/) | A raised two-bedroom home in a Thai village with a covered terrace and an interactive room tour. | Complete |
+| [The Bookshelf to Harbour Rally](scenes/bookshelf-to-harbour-rally/) | Six Matchbox cars race from a bookshelf to a handmade Norwegian harbour. [Original brief](scenes/bookshelf-to-harbour-rally/BRIEF.md) | Complete |
 
 ## New scene ideas
 
-### Winter Rally on the Living Room Floor (*Vinterrally på stuegulvet*)
+### The Rainforest Suspension Bridge (*Hengebroen over regnskogsjuvet*)
 
-Revisit the [original scene brief](#winter-rally-on-the-living-room-floor) for an eight-second Matchbox race beneath the Christmas tree. Frame the still at wheel height as the red rally car leads out of the banked turn. In the animation, the green off-roader emerges from the shoebox tunnel first and hits the checkered flag.
+After a downpour, a narrow footbridge dips between two walls of rainforest. A single orange leaf skitters across the wet planks and slips over the edge. As the camera follows it out past the handrail, the mist parts to reveal white water 55 metres below.
 
-### The Bookshelf to Harbour Rally (*Fra bokhylla til havna*)
-
-Six Matchbox cars race from a bookshelf to a handmade Norwegian harbour. The field splits between a high truss bridge and a coastal tunnel road. At the lighthouse bend, a little yellow hatchback slips past the red rally car and challenges the green off-roader for the bell at the finish line.
-
-See the [full scene brief](scenes/bookshelf-to-harbour-rally/BRIEF.md) for the 18 m course, six car designs, 36-second storyboard, 13 cameras and Docker render tests.
+See the [full scene brief](scenes/rainforest-suspension-bridge/brief.md) for the bridge design, still composition and proposed 18-second continuous shot.
 
 <details>
 <summary>Original concepts for the completed scenes</summary>
@@ -98,6 +95,16 @@ Build a toy racetrack through a homemade winter landscape beneath the Christmas 
 **The animation** can run for about eight seconds. The starting barrier swings up and the cars roll down the ramp. The off-roader closes the gap in the turn. Both cars disappear into the tunnel. Hold the camera at the finish line for a beat before the green car emerges first and hits the flag.
 
 **Building the scene with MCP** can start with the two cars, the ramp, the banked turn, and a camera at wheel height. Once the angle works, add the bridge, tunnel, snow, and lighting. Finally, have each car follow its own curve along the track. Animate the wheels turning and give the cars a little body roll in the turn.
+
+### Winter Rally on the Living Room Floor (*Vinterrally på stuegulvet*)
+
+Revisit the [original scene brief](#winter-rally-on-the-living-room-floor) for an eight-second Matchbox race beneath the Christmas tree. Frame the still at wheel height as the red rally car leads out of the banked turn. In the animation, the green off-roader emerges from the shoebox tunnel first and hits the checkered flag.
+
+### The Bookshelf to Harbour Rally (*Fra bokhylla til havna*)
+
+Six Matchbox cars race from a bookshelf to a handmade Norwegian harbour. The field splits between a high truss bridge and a coastal tunnel road. At the lighthouse bend, a little yellow hatchback slips past the red rally car and challenges the green off-roader for the bell at the finish line.
+
+See the [full scene brief](scenes/bookshelf-to-harbour-rally/BRIEF.md) for the 18 m course, six car designs, 36-second storyboard, 13 cameras and Docker render tests.
 
 ### Living Christmas Card (*Levende julekort*)
 
