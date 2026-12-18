@@ -4,6 +4,22 @@ Each scene uses matching folders under [`scripts/`](.) and [`scenes/`](../scenes
 
 For Blender 5.2 projects, the [Docker guide](../docker/README.md) covers the PowerShell wrappers, CUDA rendering and generated files on Windows.
 
+## The Rainforest Suspension Bridge
+
+The [project](../scenes/rainforest-suspension-bridge/README.md) uses Blender 5.2.5 and Cycles CUDA with OptiX denoising. Use an unused base name. The [builder](rainforest-suspension-bridge/build_scene.py) and [renderer](rainforest-suspension-bridge/render.py) refuse to replace existing outputs. Both renders use the saved project at full resolution.
+
+```powershell
+$base = 'scenes/rainforest-suspension-bridge/rainforest-suspension-bridge-generated'
+$env:BLENDER_SCENE_OUTPUT = "$base.blend"
+blender -b --factory-startup --python-exit-code 1 -P scripts/rainforest-suspension-bridge/build_scene.py
+Remove-Item Env:BLENDER_SCENE_OUTPUT
+blender -b --factory-startup "$base.blend" --python-exit-code 1 -P scripts/rainforest-suspension-bridge/render.py -- "$base.png"
+blender -b --factory-startup "$base.blend" --python-exit-code 1 -P scripts/rainforest-suspension-bridge/render.py -- "$base.mp4"
+blender -b --factory-startup "$base.blend" --python-exit-code 1 -P scripts/rainforest-suspension-bridge/verify.py -- $base renders/rainforest-suspension-bridge
+```
+
+The [verifier](rainforest-suspension-bridge/verify.py) checks the saved frame, animation channels, media dimensions, duration and frame rate. It extracts sample frames to the supplied review directory and compares frame 289 to the PNG. The shared renderer and verifier assume half-resolution movies. This scene uses its own pair to keep the rope mesh legible at 1080p.
+
 ## Living Christmas Card
 
 Use Blender 5.3.1 for the [animated paper village](../scenes/living-christmas-card/README.md). Run these commands from the repository root with unused output names. Set `BLENDER_SCENE_OUTPUT` to match `$base.blend` if overriding the default. Each export starts from the saved project so the loop can freeze the moving camera independently.
