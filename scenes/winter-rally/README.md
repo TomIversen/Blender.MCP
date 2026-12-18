@@ -15,3 +15,31 @@ The project opens at frame 205. Play from frame 1 for the full eight-second race
 | Render the 960 × 540 MP4 at 48 fps, 384 frames | 317.7 s |
 
 Times include Blender 5.2.5 startup for each command. Cycles rendered on a Quadro RTX 4000 using CUDA. Design and scripting time was untracked.
+
+## Build with Docker
+
+Follow the [Docker setup guide](../../docker/README.md#install-or-rebuild-the-image) once. From the repository root, run this PowerShell command to build the scene in headless Blender 5.2.
+
+```powershell
+.\build.ps1 winter-rally
+```
+
+Blender saves `scenes/winter-rally/winter-rally-generated.blend`. Move any previous `-generated` outputs before rebuilding.
+
+## Render the source
+
+CUDA is the default. Append `-Device CPU` to render on the CPU. Skip this step if you already have `scenes/winter-rally/winter-rally-generated.mp4`.
+
+```powershell
+.\render.ps1 winter-rally -Format Video
+```
+
+## Post-processing
+
+From the repository root, use the [FFmpeg service](../../docker/README.md#png-sequences-and-post-processing) to apply the optional `Winter` profile for cool shadows and warm highlights. The source MP4 stays unchanged.
+
+```powershell
+.\postprocess.ps1 winter-rally -Source Generated -Profile Winter
+```
+
+The result is `renders/winter-rally/winter-rally-generated-winter.mp4`. To grade an existing `scenes/winter-rally/winter-rally.mp4` without building or rendering, replace `-Source Generated` with `-Source Published`.

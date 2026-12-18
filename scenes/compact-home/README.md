@@ -44,3 +44,31 @@ Building and saving took 8.1 s. The sofa view uses a 19 mm lens 1.15 m above the
 | [View towards the kitchen](compact-home-passage.png) | 960 × 640 | 22.4 s |
 | [Shower and laundry](compact-home-laundry.png) | 960 × 640 | 19.4 s |
 | [Mirror and washbasin](compact-home-vanity.png) | 960 × 640 | 10.1 s |
+
+## Build with Docker
+
+Follow the [Docker setup guide](../../docker/README.md#install-or-rebuild-the-image) once. From the repository root, run this PowerShell command to build the scene in headless Blender 5.2.
+
+```powershell
+.\build.ps1 compact-home
+```
+
+Blender saves `scenes/compact-home/compact-home-generated.blend`. Move any previous `-generated` outputs before rebuilding.
+
+## Render the source
+
+CUDA is the default. Append `-Device CPU` to render on the CPU. Skip this step if you already have `scenes/compact-home/compact-home-generated.png`.
+
+```powershell
+.\render.ps1 compact-home -Format Still
+```
+
+## Post-processing
+
+From the repository root, use [FFmpeg in Docker](../../docker/README.md#png-sequences-and-post-processing) to increase contrast and saturation slightly. The `-n` flag protects existing exports.
+
+```powershell
+wsl.exe -d Ubuntu-24.04 -- docker compose run --rm -T --entrypoint ffmpeg post -n -i scenes/compact-home/compact-home-generated.png -vf "eq=contrast=1.04:saturation=1.05" -vframes 1 -update 1 renders/compact-home-graded.png
+```
+
+The result is `renders/compact-home-graded.png`. To skip building and rendering, use `scenes/compact-home/compact-home-exterior.png` as the input after `-i`.

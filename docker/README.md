@@ -190,9 +190,9 @@ Run offline regression tests with `wsl.exe -d Ubuntu-24.04 -- python3 -B docker/
 
 ## Scope
 
-Use the scene folder name as the argument. These commands target Blender 5.2 projects using the shared renderer. Older builders keep their own filenames and may require extra steps for audio, separate animation scripts, custom checks or alternate views. See the [scene commands](../scripts/README.md) for those exports and for projects that require Blender 5.3.1.
+Run `.\build.ps1 <scene-slug>` with the scene folder name for any scene in this repository. All builders support the Blender 5.2 LTS image. The [MCP test](../scenes/blender-531-mcp-test/README.md) also has a separate live check that uses desktop Blender 5.3.1.
 
-For a custom Blender command, run Compose from the repository root. The image already supplies background mode, factory startup and a nonzero exit code for Python errors.
+The shared renderer handles standard stills and movies. See the [scene commands](../scripts/README.md) for custom exports, audio, alternate views and additional checks. For a custom Blender command, run Compose from the repository root. The image already supplies background mode, factory startup and a nonzero exit code for Python errors.
 
 ```powershell
 wsl.exe -d Ubuntu-24.04 -- docker compose run --rm -T blender scenes/winter-rally/winter-rally.blend --python scripts/winter-rally/check_race.py

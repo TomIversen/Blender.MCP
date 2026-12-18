@@ -15,3 +15,31 @@ The [build script](../../scripts/barn-gnome-and-porridge/build_scene.py) creates
 | Render the 144-frame MP4 at 600 × 450 | About 2 min 19 s |
 
 Times were measured in Blender 5.2.3. The build includes startup and save. The animation was rendered in Cycles with CUDA. Design and scripting time was not tracked.
+
+## Build with Docker
+
+Follow the [Docker setup guide](../../docker/README.md#install-or-rebuild-the-image) once. From the repository root, run this PowerShell command to build the scene in headless Blender 5.2.
+
+```powershell
+.\build.ps1 barn-gnome-and-porridge
+```
+
+Blender saves `scenes/barn-gnome-and-porridge/barn-gnome-and-porridge-generated.blend`. Move any previous `-generated` outputs before rebuilding.
+
+## Render the source
+
+CUDA is the default. Append `-Device CPU` to render on the CPU. Skip this step if you already have `scenes/barn-gnome-and-porridge/barn-gnome-and-porridge-generated.mp4`.
+
+```powershell
+.\render.ps1 barn-gnome-and-porridge -Format Video
+```
+
+## Post-processing
+
+From the repository root, use the [FFmpeg service](../../docker/README.md#png-sequences-and-post-processing) to apply the optional `Miniature` profile for soft highlights and richer colours. The source MP4 stays unchanged.
+
+```powershell
+.\postprocess.ps1 barn-gnome-and-porridge -Source Generated -Profile Miniature
+```
+
+The result is `renders/barn-gnome-and-porridge/barn-gnome-and-porridge-generated-miniature.mp4`. To grade an existing `scenes/barn-gnome-and-porridge/barn-gnome-and-porridge.mp4` without building or rendering, replace `-Source Generated` with `-Source Published`.

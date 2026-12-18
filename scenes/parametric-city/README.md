@@ -22,3 +22,31 @@ The scene was built via MCP. The [build script](../../scripts/parametric-city/bu
 | Render the still at 1200 × 1050 | About 12 s |
 
 The build measurement includes startup and save in Blender 5.2.3. Design, scripting, and iteration time was not tracked.
+
+## Build with Docker
+
+Follow the [Docker setup guide](../../docker/README.md#install-or-rebuild-the-image) once. From the repository root, run this PowerShell command to build the scene in headless Blender 5.2.
+
+```powershell
+.\build.ps1 parametric-city
+```
+
+Blender saves `scenes/parametric-city/parametric-city-generated.blend`. Move any previous `-generated` outputs before rebuilding.
+
+## Render the source
+
+CUDA is the default. Append `-Device CPU` to render on the CPU. Skip this step if you already have `scenes/parametric-city/parametric-city-generated.png`.
+
+```powershell
+.\render.ps1 parametric-city -Format Still
+```
+
+## Post-processing
+
+From the repository root, use [FFmpeg in Docker](../../docker/README.md#png-sequences-and-post-processing) to increase contrast and saturation slightly. The `-n` flag protects existing exports.
+
+```powershell
+wsl.exe -d Ubuntu-24.04 -- docker compose run --rm -T --entrypoint ffmpeg post -n -i scenes/parametric-city/parametric-city-generated.png -vf "eq=contrast=1.04:saturation=1.05" -vframes 1 -update 1 renders/parametric-city-graded.png
+```
+
+The result is `renders/parametric-city-graded.png`. To skip building and rendering, use `scenes/parametric-city/parametric-city.png` as the input after `-i`.

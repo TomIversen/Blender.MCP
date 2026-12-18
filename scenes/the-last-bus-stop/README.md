@@ -15,3 +15,31 @@ The [build script](../../scripts/the-last-bus-stop/build_scene.py) generates the
 | Render the 96-frame MP4 at 600 × 450 | About 1 min 20 s |
 
 The build includes startup and save in Blender 5.2.3. Design, scripting, and iteration time was not tracked.
+
+## Build with Docker
+
+Follow the [Docker setup guide](../../docker/README.md#install-or-rebuild-the-image) once. From the repository root, run this PowerShell command to build the scene in headless Blender 5.2.
+
+```powershell
+.\build.ps1 the-last-bus-stop
+```
+
+Blender saves `scenes/the-last-bus-stop/the-last-bus-stop-generated.blend`. Move any previous `-generated` outputs before rebuilding. The wrapper enables the bus animation automatically.
+
+## Render the source
+
+CUDA is the default. Append `-Device CPU` to render on the CPU. Skip this step if you already have `scenes/the-last-bus-stop/the-last-bus-stop-generated.mp4`.
+
+```powershell
+.\render.ps1 the-last-bus-stop -Format Video
+```
+
+## Post-processing
+
+From the repository root, use the [FFmpeg service](../../docker/README.md#png-sequences-and-post-processing) to apply the optional `Winter` profile for cool shadows and warm highlights. The source MP4 stays unchanged.
+
+```powershell
+.\postprocess.ps1 the-last-bus-stop -Source Generated -Profile Winter
+```
+
+The result is `renders/the-last-bus-stop/the-last-bus-stop-generated-winter.mp4`. To grade an existing `scenes/the-last-bus-stop/the-last-bus-stop.mp4` without building or rendering, replace `-Source Generated` with `-Source Published`.

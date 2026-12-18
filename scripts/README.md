@@ -2,7 +2,7 @@
 
 Each scene uses matching folders under [`scripts/`](.) and [`scenes/`](../scenes/). Run the commands below from the repository root with Blender 5.2.
 
-For Blender 5.2 projects, the [Docker guide](../docker/README.md) covers the PowerShell wrappers, CUDA rendering and generated files on Windows.
+Build any scene with `.\build.ps1 <scene-slug>` in PowerShell. Use the scene folder name. The [Docker guide](../docker/README.md) covers the PowerShell wrappers, CUDA rendering and generated files on Windows.
 
 ## The Rainforest Suspension Bridge
 
@@ -22,11 +22,11 @@ The [verifier](rainforest-suspension-bridge/verify.py) checks the saved frame, a
 
 ## Living Christmas Card
 
-Use Blender 5.3.1 for the [animated paper village](../scenes/living-christmas-card/README.md). Run these commands from the repository root with unused output names. Set `BLENDER_SCENE_OUTPUT` to match `$base.blend` if overriding the default. Each export starts from the saved project so the loop can freeze the moving camera independently.
+Build the [animated paper village](../scenes/living-christmas-card/README.md) in Docker with Blender 5.2 LTS. The subsequent checks and custom exports use the local Blender CLI. Each export starts from the saved project so the loop can freeze the moving camera independently.
 
 ```powershell
 $base = 'scenes/living-christmas-card/living-christmas-card-generated'
-blender -b --factory-startup --python-exit-code 1 -P scripts/living-christmas-card/build_scene.py
+.\build.ps1 living-christmas-card
 blender -b "$base.blend" --python-exit-code 1 -P scripts/living-christmas-card/verify_folds.py
 blender -b "$base.blend" --python-exit-code 1 -P scripts/living-christmas-card/verify_skaters.py
 foreach ($mode in 'still','film','loop','portrait') {
@@ -37,7 +37,7 @@ blender -b "$base.blend" --python-exit-code 1 -P scripts/living-christmas-card/v
 
 The [builder](living-christmas-card/build_scene.py) runs the [village animation](living-christmas-card/village.py). The [renderer](living-christmas-card/render.py) writes the 4K still at frame 697 and eleven additional stills at their saved camera frames. The [verifier](living-christmas-card/verify.py) checks the greeting timing, personal message emission, both still sizes and all three movies. The gallery expects published filenames without the generated suffix.
 
-The background build runs the [compositor setup](living-christmas-card/compositor.py) after the village animation. It appends Film Grain from Blender 5.3.1's bundled assets. The saved project contains the node group locally. The verifier checks the settings and connections for Fog Glow, Bloom and animated Super 8 mm grain. The live MCP preview skips this setup.
+The background build runs the [compositor setup](living-christmas-card/compositor.py) after the village animation. It appends Film Grain from Blender's bundled assets. The saved project contains the node group locally. The verifier checks the settings and connections for Fog Glow, Bloom and animated Super 8 mm grain. The live MCP preview skips this setup.
 
 With the MCP add-on connected, run `python scripts/living-christmas-card/show_live.py` from a Python environment with mcp-for-blender installed. This creates a separate scene in the current session and leaves it unsaved. Use `--upgrade` only on the original paper model before adding the village.
 
@@ -341,11 +341,11 @@ Verification runs [check_race.py](bookshelf-to-harbour-rally/check_race.py) befo
 
 ## Compact Home 70
 
-Use Blender 5.3.1 for the [furnished house](../scenes/compact-home/README.md). Run the [builder](compact-home/build_scene.py) in a fresh background session. Set `BLENDER_SCENE_OUTPUT` and `$built` consistently when choosing another unused output path.
+Run the [furnished house](../scenes/compact-home/README.md) [builder](compact-home/build_scene.py) in Docker with Blender 5.2 LTS. The subsequent checks and view exports use the local Blender CLI.
 
 ```powershell
 $built = 'scenes/compact-home/compact-home-generated'
-blender -b --factory-startup --python-exit-code 1 -P scripts/compact-home/build_scene.py
+.\build.ps1 compact-home
 blender -b "$built.blend" --python-exit-code 1 -P scripts/compact-home/verify_climate.py
 blender -b "$built.blend" --python-exit-code 1 -P scripts/compact-home/verify_finishes.py
 blender -b "$built.blend" --python-exit-code 1 -P scripts/compact-home/verify_fan.py

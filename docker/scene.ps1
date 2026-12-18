@@ -12,9 +12,6 @@ try {
     $Scene = $Scene.ToLowerInvariant()
     $builder = "scripts/$Scene/build_scene.py"
     if (!(Test-Path -LiteralPath $builder -PathType Leaf)) { throw "Unknown scene: $Scene" }
-    if ($Scene -in 'compact-home','living-christmas-card','blender-531-mcp-test') {
-        throw "$Scene needs Blender 5.3.1. See scripts/README.md."
-    }
     $stem = switch ($Scene) {
         'logo-sign' { 'blender-mcp-sign' }
         'room-from-sketch' { 'reading-room' }

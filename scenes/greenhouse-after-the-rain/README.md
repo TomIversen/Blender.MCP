@@ -14,3 +14,31 @@ The [build script](../../scripts/greenhouse-after-the-rain/build_scene.py) gener
 | Render the still at 1200 × 900 | 6.6 s |
 
 Times were measured in Blender 5.2.3. Build time includes startup and save. Cycles used CUDA for rendering. Design and scripting time was untracked.
+
+## Build with Docker
+
+Follow the [Docker setup guide](../../docker/README.md#install-or-rebuild-the-image) once. From the repository root, run this PowerShell command to build the scene in headless Blender 5.2.
+
+```powershell
+.\build.ps1 greenhouse-after-the-rain
+```
+
+Blender saves `scenes/greenhouse-after-the-rain/greenhouse-after-the-rain-generated.blend`. Move any previous `-generated` outputs before rebuilding.
+
+## Render the source
+
+CUDA is the default. Append `-Device CPU` to render on the CPU. Skip this step if you already have `scenes/greenhouse-after-the-rain/greenhouse-after-the-rain-generated.png`.
+
+```powershell
+.\render.ps1 greenhouse-after-the-rain -Format Still
+```
+
+## Post-processing
+
+From the repository root, use [FFmpeg in Docker](../../docker/README.md#png-sequences-and-post-processing) to increase contrast and saturation slightly. The `-n` flag protects existing exports.
+
+```powershell
+wsl.exe -d Ubuntu-24.04 -- docker compose run --rm -T --entrypoint ffmpeg post -n -i scenes/greenhouse-after-the-rain/greenhouse-after-the-rain-generated.png -vf "eq=contrast=1.04:saturation=1.05" -vframes 1 -update 1 renders/greenhouse-after-the-rain-graded.png
+```
+
+The result is `renders/greenhouse-after-the-rain-graded.png`. To skip building and rendering, use `scenes/greenhouse-after-the-rain/greenhouse-after-the-rain.png` as the input after `-i`.

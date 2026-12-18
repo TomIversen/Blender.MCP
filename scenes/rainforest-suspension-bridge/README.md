@@ -19,3 +19,33 @@ Blender 5.2.5 LTS, Cycles CUDA on a Quadro RTX 4000 with OptiX denoising. Both o
 | MP4 | 45 min 21.77 s |
 
 Measured times include Blender startup for each command. Design and scripting time was not tracked.
+
+## Build with Docker
+
+Follow the [Docker setup guide](../../docker/README.md#install-or-rebuild-the-image) once. From the repository root, run this PowerShell command to build the scene in headless Blender 5.2.
+
+```powershell
+.\build.ps1 rainforest-suspension-bridge
+```
+
+Blender saves `scenes/rainforest-suspension-bridge/rainforest-suspension-bridge-generated.blend`. Move any previous `-generated` outputs before rebuilding.
+
+The Docker build uses OpenImageDenoise when OptiX is unavailable. For full-resolution film exports, follow the [scene-specific render instructions](../../scripts/README.md#the-rainforest-suspension-bridge).
+
+## Render the source
+
+Use the scene renderer with CUDA for the full 1920 × 1080 film. Skip this step if you already have `scenes/rainforest-suspension-bridge/rainforest-suspension-bridge-generated.mp4`.
+
+```powershell
+wsl.exe -d Ubuntu-24.04 -- docker compose run --rm -T gpu scenes/rainforest-suspension-bridge/rainforest-suspension-bridge-generated.blend --python scripts/rainforest-suspension-bridge/render.py -- scenes/rainforest-suspension-bridge/rainforest-suspension-bridge-generated.mp4
+```
+
+## Post-processing
+
+From the repository root, use the [FFmpeg service](../../docker/README.md#png-sequences-and-post-processing) to apply the optional `Cinematic` profile for extra contrast and a light vignette. The source MP4 stays unchanged.
+
+```powershell
+.\postprocess.ps1 rainforest-suspension-bridge -Source Generated -Profile Cinematic
+```
+
+The result is `renders/rainforest-suspension-bridge/rainforest-suspension-bridge-generated-cinematic.mp4`. To grade an existing `scenes/rainforest-suspension-bridge/rainforest-suspension-bridge.mp4` without building or rendering, replace `-Source Generated` with `-Source Published`.

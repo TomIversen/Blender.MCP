@@ -18,7 +18,11 @@ S.frame_end=432
 S.cycles.samples=3
 S.cycles.max_bounces=0
 S.cycles.use_denoising=True
-S.cycles.denoiser='OPTIX'
+try:
+    S.cycles.denoiser='OPTIX'
+except TypeError:
+    # The CPU-only Docker build service exposes no OptiX device.
+    S.cycles.denoiser='OPENIMAGEDENOISE'
 R.use_persistent_data=True
 S.view_settings.view_transform='AgX'
 S.view_settings.look='AgX - Medium High Contrast'

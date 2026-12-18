@@ -34,3 +34,31 @@ Blender 5.3.1 rendered the scene using EEVEE on a Quadro RTX 4000. All videos us
 | Portrait | 720 × 1280, 720 frames | 130.56 s |
 
 [Build](../../scripts/living-christmas-card/build_scene.py) · [Village](../../scripts/living-christmas-card/village.py) · [MCP](../../scripts/living-christmas-card/show_live.py) · [Render](../../scripts/living-christmas-card/render.py) · [Verify](../../scripts/living-christmas-card/verify.py) · [Commands](../../scripts/README.md#living-christmas-card)
+
+## Build with Docker
+
+Follow the [Docker setup guide](../../docker/README.md#install-or-rebuild-the-image) once. From the repository root, run this PowerShell command to build the scene in headless Blender 5.2.
+
+```powershell
+.\build.ps1 living-christmas-card
+```
+
+Blender saves `scenes/living-christmas-card/living-christmas-card-generated.blend`. Move any previous `-generated` outputs before rebuilding.
+
+## Render the source
+
+Use the local Blender CLI with EEVEE for the main film. The [export guide](../../scripts/README.md#living-christmas-card) covers the loop and portrait versions. Skip this step if you already have `scenes/living-christmas-card/living-christmas-card-generated.mp4`.
+
+```powershell
+blender -b scenes/living-christmas-card/living-christmas-card-generated.blend --python-exit-code 1 -P scripts/living-christmas-card/render.py -- scenes/living-christmas-card/living-christmas-card-generated film
+```
+
+## Post-processing
+
+From the repository root, use the [FFmpeg service](../../docker/README.md#png-sequences-and-post-processing) to apply the optional `HomeMovie` profile for faded colour and subtle camera weave. The source MP4 stays unchanged.
+
+```powershell
+.\postprocess.ps1 living-christmas-card -Source Generated -Profile HomeMovie
+```
+
+The result is `renders/living-christmas-card/living-christmas-card-generated-homemovie.mp4`. To grade an existing `scenes/living-christmas-card/living-christmas-card.mp4` without building or rendering, replace `-Source Generated` with `-Source Published`.

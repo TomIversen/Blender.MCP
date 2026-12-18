@@ -15,3 +15,31 @@ The scene was built via MCP. The [build script](../../scripts/snow-globe/build_s
 | Render the 192-frame MP4 at 600 × 672 | About 5 min 30 s |
 
 The build range is from two runs of Blender 5.2.3 in background mode, including startup and save. The video was rendered in Cycles with CUDA. Design, scripting, and iteration time was not tracked.
+
+## Build with Docker
+
+Follow the [Docker setup guide](../../docker/README.md#install-or-rebuild-the-image) once. From the repository root, run this PowerShell command to build the scene in headless Blender 5.2.
+
+```powershell
+.\build.ps1 snow-globe
+```
+
+Blender saves `scenes/snow-globe/snow-globe-cabin-generated.blend`. Move any previous `-generated` outputs before rebuilding.
+
+## Render the source
+
+CUDA is the default. Append `-Device CPU` to render on the CPU. Skip this step if you already have `scenes/snow-globe/snow-globe-cabin-generated.mp4`.
+
+```powershell
+.\render.ps1 snow-globe -Format Video
+```
+
+## Post-processing
+
+From the repository root, use the [FFmpeg service](../../docker/README.md#png-sequences-and-post-processing) to apply the optional `Miniature` profile for soft highlights and richer colours. The source MP4 stays unchanged.
+
+```powershell
+.\postprocess.ps1 snow-globe -Source Generated -Profile Miniature
+```
+
+The result is `renders/snow-globe/snow-globe-cabin-generated-miniature.mp4`. To grade an existing `scenes/snow-globe/snow-globe-cabin.mp4` without building or rendering, replace `-Source Generated` with `-Source Published`.

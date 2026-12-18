@@ -15,3 +15,31 @@ The [build script](../../scripts/christmas-mail-in-a-snowstorm/build_scene.py) c
 | Render the 132-frame MP4 at 600 × 450 | About 1 min 52 s |
 
 Times were measured in Blender 5.2.3. The build includes startup and save. The animation was rendered in Cycles with CUDA. Design and scripting time was not tracked.
+
+## Build with Docker
+
+Follow the [Docker setup guide](../../docker/README.md#install-or-rebuild-the-image) once. From the repository root, run this PowerShell command to build the scene in headless Blender 5.2.
+
+```powershell
+.\build.ps1 christmas-mail-in-a-snowstorm
+```
+
+Blender saves `scenes/christmas-mail-in-a-snowstorm/christmas-mail-in-a-snowstorm-generated.blend`. Move any previous `-generated` outputs before rebuilding.
+
+## Render the source
+
+CUDA is the default. Append `-Device CPU` to render on the CPU. Skip this step if you already have `scenes/christmas-mail-in-a-snowstorm/christmas-mail-in-a-snowstorm-generated.mp4`.
+
+```powershell
+.\render.ps1 christmas-mail-in-a-snowstorm -Format Video
+```
+
+## Post-processing
+
+From the repository root, use the [FFmpeg service](../../docker/README.md#png-sequences-and-post-processing) to apply the optional `Winter` profile for cool shadows and warm highlights. The source MP4 stays unchanged.
+
+```powershell
+.\postprocess.ps1 christmas-mail-in-a-snowstorm -Source Generated -Profile Winter
+```
+
+The result is `renders/christmas-mail-in-a-snowstorm/christmas-mail-in-a-snowstorm-generated-winter.mp4`. To grade an existing `scenes/christmas-mail-in-a-snowstorm/christmas-mail-in-a-snowstorm.mp4` without building or rendering, replace `-Source Generated` with `-Source Published`.
