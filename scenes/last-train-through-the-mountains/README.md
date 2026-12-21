@@ -8,6 +8,18 @@ A coal-fired locomotive pulls claret coaches across a curved granite viaduct at 
 
 The train is posed for one frame for visual review. The [scene brief](brief.md) describes the next round of detail work and the proposed 45-second film.
 
+## Scene development
+
+The first three passes use the same 42 mm camera and evening light. Compare the cliff beside the waterfall, the trees at the left abutment and the stone courses above the nearest arch.
+
+| Phase | Work and review |
+| --- | --- |
+| 1 · Composition | Placed the locomotive, tender and four coaches on a curved viaduct. Lowered the near bank to clear the engine and moved the waterfall into the arch ahead of it. Approved as the base composition. |
+| 2 · Woodland and terrain | Modelled layered gneiss, moss, scree and wooded ledges. Replaced the simple crowns with 2,963 linked instances of four spruce and five birch meshes. The cliff still showed rectangular blocks beside the falls. |
+| 2.1 · Weathered cliffs | Tapered the ledges into the wall, folded the strata and added mineral flecks and dark runoff streaks. Kept the trees at their original elevations and adjusted their depth to follow the new rock. Approved for the next phase. |
+
+After the crossing, the planned stages cover the locomotive and coaches, water and atmosphere, a 4K still for approval, mechanical animation, then the seven shots in the [film plan](brief.md#proposed-45-second-film).
+
 ## Build with Docker
 
 Use the [WSL2 and Docker setup](../../docker/README.md#headless-blender-in-wsl2) with Blender 5.2.6 LTS. From the repository root run
@@ -27,7 +39,13 @@ To render the generated project and verify its matching `-generated.png` in the 
 .\verify.ps1 last-train-through-the-mountains -Format Still
 ```
 
-The 3840 × 2160 still uses Cycles on a Quadro RTX 4000 with CUDA and a 40-sample limit. The final build took 4.42 seconds and the render took 478.55 seconds, including Docker startup. Design and scripting time was not tracked.
+The 3840 × 2160 still uses Cycles on a Quadro RTX 4000 with CUDA and a 40-sample limit. The current gorge has tapered outcrops, folded rock layers, mineral flecks and dark runoff streaks. Timings include Docker startup. Design and scripting time was not tracked.
+
+| Pass | Build | Render |
+| --- | ---: | ---: |
+| Original | 4.42 s | 478.55 s |
+| Woodland and terrain | 7.21 s | 457.34 s |
+| Weathered cliffs | 7.90 s | 403.45 s |
 
 ## Post-processing
 

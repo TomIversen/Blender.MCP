@@ -132,52 +132,263 @@ def bend():
     g.v=[arc(*v) for v in g.v]
 
 group('02 | Granite viaduct')
-stone=[mat('Gneiss %d'%i,(a,a*.89,a*.73),1.35) for i,a in enumerate([.13,.18,.205,.24,.28,.32])]
-dark=mat('Mortar',(.059,.052,.041),4)
-iron=mat('Iron',(.045,.041,.039),6,.72)
-steel=mat('Steel',(.31,.32,.31),0,.85)
-wood=mat('Sleeper',(.085,.044,.019),7)
-g=Parts()
+detail = random.Random(3819)
+vary = detail.uniform
+
+
+def masonry(name, tint):
+    """Mineral grains, moss and water stains below the deck outlets."""
+    m = mat(name, tint, 5.6)
+    tree = m.node_tree
+    link = tree.links.new
+    bsdf = tree.nodes.get('Principled BSDF')
+    base = tree.nodes.get('Color Ramp')
+    geo = next(n for n in tree.nodes if n.type == 'NEW_GEOMETRY')
+    geo.location = (-2250, 400)
+    pos = geo.outputs['Position']
+    base.location = (-610, 680)
+
+    def node(kind, x, y):
+        n = tree.nodes.new('ShaderNode' + kind)
+        n.location = (x, y)
+        return n
+
+    def calc(op, a, b, x, y):
+        n = node('Math', x, y)
+        n.operation = op
+        for i, val in enumerate((a,b)):
+            if isinstance(val, (float, int)):
+                n.inputs[i].default_value = val
+            else:
+                link(val, n.inputs[i])
+        return n.outputs[0]
+
+    # Recover track distance along the curved wall. Outlets sit above each pier.
+    xyz = node('SeparateXYZ', -2020, 1280)
+    link(pos, xyz.inputs[0])
+    radial = calc('SUBTRACT', 136, xyz.outputs[1], -1820, 1190)
+    angle = calc('ARCTAN2', xyz.outputs[0], radial, -1620, 1340)
+    phase = calc('MULTIPLY', angle, 136*2*pi/15, -1420, 1340)
+    wave = calc('COSINE', phase, 0, -1220, 1340)
+    stain = calc('ADD', wave, 1, -1020, 1340)
+    width = calc('MULTIPLY', stain, 23, -820, 1340)
+    falloff = calc('MULTIPLY', xyz.outputs[2], -.095, -1620, 960)
+    distance = calc('ADD', width, falloff, -620, 1340)
+    rain = node('Mapping', -2000, 460)
+    link(pos, rain.inputs[0])
+    rain.inputs['Scale'].default_value = (1.25,1.25,.105)
+    erosion = node('TexNoise', -1740, 460)
+    link(rain.outputs[0], erosion.inputs[0])
+    erosion.inputs['Scale'].default_value = 1.9
+    erosion.inputs['Detail'].default_value = 6
+    streak = calc('MULTIPLY', erosion.outputs[0], 2.7, -1320, 750)
+    damp = calc('SUBTRACT', streak, distance, -390, 1080)
+    damp.node.use_clamp = True
+    runoff = node('MixRGB', -120, 840)
+    runoff.blend_type = 'MULTIPLY'
+    link(damp, runoff.inputs[0])
+    link(base.outputs[0], runoff.inputs[1])
+    runoff.inputs[2].default_value = (.31,.355,.29,1)
+
+    fleck = node('TexNoise', -1700, -280)
+    link(pos, fleck.inputs[0])
+    fleck.inputs['Scale'].default_value = 1.52
+    fleck.inputs['Detail'].default_value = 7
+    fleck.inputs['Roughness'].default_value = .71
+    patches = node('ValToRGB', -1250, -300)
+    link(fleck.outputs[0], patches.inputs[0])
+    for e, value, color in zip(patches.color_ramp.elements, (.33,.58),
+                                ((.19,.24,.12,1),(1.,1.,1.,1))):
+        e.position, e.color = value, color
+    age = node('MixRGB', 100, 680)
+    age.blend_type = 'MULTIPLY'
+    age.inputs[0].default_value = .89
+    link(runoff.outputs[0], age.inputs[1])
+    link(patches.outputs[0], age.inputs[2])
+    link(age.outputs[0], bsdf.inputs[0])
+    rough = calc('MULTIPLY', damp, .39, 110, 1150)
+    link(calc('SUBTRACT', .82, rough, 325, 1150), bsdf.inputs['Roughness'])
+    bsdf.location = (560,550)
+    tree.nodes.get('Material Output').location = (900,550)
+    return m
+
+
+stone = [masonry('Quarried granite %02d'%i, c) for i,c in enumerate((
+    (.112,.113,.105), (.153,.145,.133), (.16,.156,.141),
+    (.18,.17,.161), (.211,.206,.191), (.24,.222,.195)))]
+dark = mat('Lime mortar', (.067,.063,.054), 9)
+iron = mat('Iron', (.045,.041,.039), 6,.72)
+steel = mat('Steel', (.31,.32,.31), 0,.85)
+wood = mat('Creosoted oak', (.084,.045,.021), 9)
+grain_nodes = wood.node_tree.nodes
+stretch = grain_nodes.new('ShaderNodeMapping')
+stretch.location = (-1240,260)
+stretch.inputs['Scale'].default_value = (4.5,.29,1.5)
+source = next(n for n in grain_nodes if n.type=='NEW_GEOMETRY')
+source.location = (-1540,260)
+wood.node_tree.links.new(source.outputs['Position'],stretch.inputs[0])
+wood.node_tree.links.new(stretch.outputs[0],grain_nodes.get('Noise Texture').inputs[0])
+rust = mat('Rail oxide', (.16,.063,.022), 8,.48)
+
+
+def dressed_face(quad, depth, material):
+    """Inset a chipped octagonal face above the mortar bed, in the XZ plane."""
+    center = sum(quad, Vector((0,0))) / 4
+    rim = []
+    for i, corner in enumerate(quad):
+        for neighbor in (quad[i-1], quad[(i+1)%4]):
+            edge = neighbor - corner
+            cut = min(.23, vary(.012,.058)/max(.01,edge.length))
+            rim.append(corner + edge*cut)
+    verts = []
+    for shrink, y in ((.982,-2.316),(.967,-depth+.032),(.905,-depth)):
+        for p in rim:
+            u,v = center.lerp(p, shrink)
+            verts.append((u+vary(-.006,.006),y+vary(-.009,.009),v+vary(-.006,.006)))
+    verts.append((center.x, -depth-vary(0,.025), center.y))
+    faces = [(16+i,16+(i+1)%8,24) for i in range(8)]
+    for offset in (0,8):
+        for i in range(8):
+            j = (i+1)%8
+            faces.append((offset+i,offset+j,offset+8+j,offset+8+i))
+    g.add(verts, faces, material)
+
+
+g = Parts()
 for x in range(-60,61,15):
-    # Divide each course at the inside radius of the vault.
+    # Keep the original course layout and its random draws for scene continuity.
     for j in range(63):
-        z=-.68-j*.4
+        z = -.68-j*.4
         def gap(h):
             return 6.15 if h<=-8 else sqrt(max(0,6.15**2-(h+8)**2))
         for side in (-1,1):
-            lo,hi=gap(z-.4),gap(z)
-            t=min(lo,hi)
+            lo,hi = gap(z-.4),gap(z)
+            t = min(lo,hi)
             while t<7.499:
-                q=min(t+U(.65,1.42),7.5)
-                if 7.5-q<.34: q=7.5
-                a,b=(t,q) if side>0 else (-q,-t)
-                depth=2.36+U(-.045,.045)
+                q = min(t+U(.65,1.42),7.5)
+                if 7.5-q<.34:
+                    q = 7.5
+                a,b = (t,q) if side>0 else (-q,-t)
+                depth = 2.413+U(-.034,.034)
+                color = pick(stone)
                 prism([(x+side*max(edge,side*d),y,h) for h,edge in ((z-.4,lo),(z,hi))
-                       for d,y in ((a,-depth),(b,-depth),(b,depth),(a,depth))],pick(stone))
-                t=q
+                       for d,y in ((a,-2.33),(b,-2.33),(b,2.33),(a,2.33))], dark)
+                quad = [Vector((x+side*max(edge,side*d),h))
+                            for d,h,edge in ((a,z-.4,lo),(b,z-.4,lo),(b,z,hi),(a,z,hi))]
+                dressed_face(quad, depth, color)
+                t = q
+    # Return the facing around both reveals below the spring line.
+    for side in (-1,1):
+        for j in range(43):
+            z = -8.4 - .4*j
+            y = -2.414
+            while y < 2.41:
+                end = min(y+vary(.65,1.19),2.414)
+                if 2.414-end < .3:
+                    end = 2.414
+                box(x+side*(6.09+vary(-.012,.012)),(y+end)/2,z-.2,
+                    .202,end-y-.014,.387,detail.choice(stone))
+                y = end
     for i in range(35):
-        prism([(x+r*cos(t),y,-8+r*sin(t)) for r in (5.98,6.84)
-               for t,y in ((pi*i/35,-2.49),(pi*(i+1)/35,-2.49),
-                           (pi*(i+1)/35,2.49),(pi*i/35,2.49))],pick(stone[2:]))
+        a,b = pi*i/35, pi*(i+1)/35
+        color = pick(stone[2:])
+        outer = 6.85+vary(-.042,.042)
+        inner = 5.98+vary(-.018,.018)
+        # Radial joints follow the crown, with a projecting central keystone.
+        if i == 17:
+            outer += .14
+            inner -= .085
+        prism([(x+r*cos(t),y,-8+r*sin(t)) for r in (outer,inner)
+               for t,y in ((a,-2.465),(b,-2.465),(b,2.465),(a,2.465))], color)
+        quad = [Vector((x+r*cos(t),-8+r*sin(t)))
+                for r,t in ((inner,a),(outer,a),(outer,b),(inner,b))]
+        dressed_face(quad, 2.65 if i==17 else vary(2.51,2.56), color)
     for side in (-1,1):
-        box(x+side*6.78,0,-8.13,1.44,5.06,.32,stone[2])
+        box(x+side*6.78,0,-8.13,1.44,5.17,.32,stone[2])
+        box(x+side*6.78,0,-8.34,1.43,5.02,.1,stone[1])
 for i in range(-67,67):
-    box(i+.5,0,-.535,.998,5.16,.3,pick(stone))
+    box(i+.5,0,-.535,.993,5.21,.3,pick(stone))
+    box(i+.5,0,-.737,.992,5.04,.104,stone[1])
 bend()
-g.finish('Hand laid voussoirs and piers',.016)
-g=Parts()
-for i in range(-67,67): box(i+.5,0,-.295,1,4.7,.19,dark)
-for i in range(-105,106):
-    box(i*.63,0,-.15,.24,2.65,.12,wood)
-for i in range(-66,66):
+g.finish('Hand laid voussoirs and piers',.009)
+
+g = Parts()
+for i in range(-67,67):
+    box(i+.5,0,-.30,1,4.7,.17,dark)
     for side in (-1,1):
-        y=side*2.27
-        rod((i,y,-.23),(i,y,.67),.026,iron)
+        y = side*2.27
+        box(i,y,-.195,.174,.176,.068,iron)
+        rod((i,y,-.18),(i,y,.67),.027,iron)
         for z in (.22,.66):
-            rod((i,y,z),(i+1,y,z),.022,iron)
-        box(i+.5,side*.72,-.045,1,.076,.11,steel)
+            rod((i,y,z),(i+1,y,z),.023,iron)
+        rod((i,y,.611),(i,y,.71),.042,rust)
+for i in range(-4,5):
+    x = i*15+7.5
+    box(x,-2.59,-.612,.358,.23,.172,iron)
+    box(x,-2.716,-.603,.282,.039,.11,dark)
+    for u in (-.11,-.055,0,.055,.11):
+        rod((x+u,-2.742,-.658),(x+u,-2.742,-.548),.008,rust,6)
 bend()
-g.finish('Track and safety rails')
+g.finish('Scuppers, cornice walk and wrought iron guard', .005)
+
+g = Parts()
+for i in range(-105,106):
+    x = i*.63
+    box(x,0,-.208,.258,2.65,.166,wood)
+    for side in (-1,1):
+        y = side*.752
+        box(x,y,-.112,.202,.334,.026,iron)
+        for offset in (-.119,.119):
+            rod((x,y+offset,-.101),(x,y+offset,-.062),.024,rust,6)
+            box(x,y+offset*.754,-.079,.083,.067,.024,steel)
+bend()
+g.finish('Oak sleepers, tie plates and spikes', .004)
+g = Parts()
+for i in range(-134,134):
+    for side in (-1,1):
+        y = side*.752
+        # 1.435 m between the gauge faces. The wheel contact plane is z=0.
+        for z,width,height,metal in ((-.089,.151,.02,rust),(-.056,.018,.046,rust),
+                                     (-.021,.069,.024,rust),(-.0045,.069,.009,steel)):
+            box(i*.5+.25,y,z,.5,width,height,metal)
+bend()
+g.finish('Flat bottom rails with burnished heads')
+
+gravel = [mat('Ballast %d'%i,(c,c*.95,c*.875)) for i,c in enumerate((.049,.083,.119,.17))]
+g = Parts()
+for i in range(-67,67):
+    box(i+.5,0,-.195,1,3.41,.115,gravel[1])
+bend()
+g.finish('Ballast foundation')
+
+# Each linked ballast patch spans two sleeper intervals. A local arc and
+# tangent transform make adjacent patches follow the same 136 m radius.
+patches = []
+for variant in range(5):
+    g = Parts()
+    for i in range(22):
+        for j in range(60):
+            x = (i+.5+vary(-.33,.33))*1.26/22
+            y = (j-29.5+vary(-.34,.34))*3.42/60
+            if abs(y)<1.33 and abs(x-round(x/.63)*.63)<.138:
+                continue
+            z = -.135 + vary(-.008,.006) - max(0,abs(y)-1.54)*.23
+            r = vary(.036,.065)
+            theta = vary(0,pi)
+            verts = [(x+r*cos(theta+k*pi*.4), y+r*sin(theta+k*pi*.4),
+                      z+vary(-.016,.015)) for k in range(5)]
+            verts.extend(((x+vary(-.025,.025),y,z+r*vary(.33,.85)),(x,y,z-r)))
+            g.add(verts, [(k,(k+1)%5,5) for k in range(5)] +
+                  [((k+1)%5,k,6) for k in range(5)], detail.choice(gravel))
+    bend()
+    patches.append(g.finish('Crushed granite %02d'%variant))
+for i in range(-53,53):
+    if i in range(5):
+        patch = patches[i]
+    else:
+        patch = obj('Crushed granite', detail.choice(patches).data)
+    patch.location = arc(i*1.26,0,0)
+    patch.rotation_euler.z = i*1.26/136
 
 group('03 | Mountain express')
 black=mat('Blued boiler',(.019,.024,.027),3,.52)
@@ -335,7 +546,7 @@ def bedrock():
     mapping = node('Mapping', -2040, 300)
     link(pos, mapping.inputs[0])
     mapping.inputs['Rotation'].default_value[1] = .26
-    mapping.inputs['Scale'].default_value = (.55, .61, 2.9)
+    mapping.inputs['Scale'].default_value = (.72, .71, 3.6)
 
     def grain(point, scale, x, y):
         n = node('TexNoise', x, y)
@@ -353,30 +564,49 @@ def bedrock():
     seams = node('TexVoronoi', -1750, 40)
     seams.feature = 'DISTANCE_TO_EDGE'
     seams.inputs['Scale'].default_value = .39
-    link(pos, seams.inputs[0])
+    # Warp joints around mineral bands instead of drawing straight cell edges.
+    warp = node('TexNoise', -2320, 860)
+    link(pos, warp.inputs[0])
+    warp.inputs['Scale'].default_value = .67
+    warp.inputs['Detail'].default_value = 6
+    warp.inputs['Roughness'].default_value = .66
+    distorted = mix(pos, warp.outputs['Color'], .95, -2020, 740, 'ADD')
+    link(distorted, seams.inputs[0])
     cracks = ramp(seams.outputs[0], [
-        (.001, (.06,)*3), (.012, (.48,)*3), (.054, (1,)*3)
+        (.001, (.12,)*3), (.009, (.55,)*3), (.029, (1,)*3)
     ], -1420, 185)
     strata = mix(veins, cracks, .92, -1020, 500, 'MULTIPLY')
     patches = grain(pos, .38, -1770, -430)
     up = node('SeparateXYZ', -1740, -880)
     link(geo.outputs['Normal'], up.inputs[0])
     cover = mix(patches, up.outputs[2], .29, -1380, -495)
-    mask = ramp(cover, [(.474, (0,)*3), (.59, (1,)*3)], -1050, -280)
-    moss = ramp(patches, [(.38, (.017,.03,.007)), (.68, (.18,.17,.037))], -1040, 80)
+    mask = ramp(cover, [(.426, (0,)*3), (.55, (1,)*3)], -1050, -280)
+    moss = ramp(patches, [(.38, (.017,.03,.007)), (.68, (.133,.15,.041))], -1040, 80)
     color = mix(strata, moss, mask, -590, 370)
-    link(color, shader.inputs[0])
-    fine = grain(pos, 8, -980, -800)
+    # Streaks from seepage darken the rock and lower surface roughness.
+    runoff = node('Mapping', -2050, -1160)
+    link(pos, runoff.inputs[0])
+    runoff.inputs['Scale'].default_value = (.61, .5, .079)
+    streak = grain(runoff.outputs[0], .57, -1750, -1170)
+    film = ramp(streak, [(.39, (.24,.29,.31)), (.5, (.74,.78,.8)),
+                         (.58, (1.,1.,1.))], -1410, -1160)
+    damp = mix(color, film, .88, -360, 500, 'MULTIPLY')
+    fine = grain(pos, 5.6, -980, -800)
+    flecks = ramp(fine, [(.37, (.28,.26,.24)), (.51, (.85,.86,.89)),
+                          (.62, (1.72,1.63,1.5))], -800, 920)
+    mineral = mix(damp, flecks, .79, -290, 850, 'MULTIPLY')
+    link(mineral, shader.inputs[0])
     height = mix(bands, cracks, .45, -660, -300, 'MULTIPLY')
     bump = node('Bump', -410, -280)
     bump.inputs['Distance'].default_value = .29
     link(height, bump.inputs['Height'])
     grit = node('Bump', -200, -340)
-    grit.inputs['Distance'].default_value = .026
+    grit.inputs['Distance'].default_value = .054
     link(bump.outputs[0], grit.inputs['Normal'])
     link(fine, grit.inputs['Height'])
     link(grit.outputs[0], shader.inputs['Normal'])
-    link(patches, shader.inputs['Roughness'])
+    rough = mix(patches, film, .55, -650, -1110, 'MULTIPLY')
+    link(rough, shader.inputs['Roughness'])
     return m
 
 
@@ -481,6 +711,12 @@ def plant(x,y,z,h):
     o.scale = (h,h,h*.78 if deciduous else h)
 
 
+def weathered_surface(name):
+    ob = g.finish(name)
+    ob.data.polygons.foreach_set('use_smooth', [True]*len(ob.data.polygons))
+    return ob
+
+
 def ground(x,y):
     bank = min(1.18*abs(x+.63*min(y,0))-42,-.45)
     cut = y-x*x/275
@@ -490,7 +726,7 @@ def ground(x,y):
 
 g = Parts()
 surface(291, 632, lambda i,j: (i*.25-110,j*.25-31,ground(i*.25-110,j*.25-31)), rock)
-g.finish('Valley slopes')
+weathered_surface('Valley slopes')
 for i in range(2350):
     x,y = U(-95,38),U(-30,40)
     if abs(y-x*x/275)<4.6 or (y<0 and abs(x)<28): continue
@@ -504,8 +740,11 @@ def cliff(x,z):
     lip = min(1, abs(x+2)/6)
     joint = x+.19*z+fb(x*.14,z*.09)*.63
     shelves = abs(fb(joint*.23,z*.084))*2.5 + abs(fb(x*.28,(z-.24*x)*.43))*.69
+    # Fold the exposed beds, with small fractured edges following the dip.
+    bed = z - .29*x + fb(x*.11,z*.12)*.69
+    folds = abs(fb(joint*.076,bed*.58))*.56 + fb(x*.71,z*.74)*.19
     return (52 + fb(x*.048,z*.025)*5 + fb(x*.24,z*.056)*1.4
-            + max(0,z-12)*.36 + lip*(shelves-1.2))
+            + max(0,z-12)*.36 + lip*(shelves*.72+folds-1.08))
 
 
 def summit(x):
@@ -521,7 +760,7 @@ def face(i,j):
 group('04c | Gorge and outcrops')
 g = Parts()
 surface(376, 914, face, rock)
-g.finish('Fractured headwall')
+weathered_surface('Fractured headwall')
 for i in range(385):
     x = U(-116,24)
     if abs(x+2)>4:
@@ -535,7 +774,37 @@ for j in range(3):
         y=94+88*j+b*1.6
         return x,y,-12+sin(b*pi/100)*(49+j*23+32*fb(x*.018,y*.015)+abs(x+100)*.14)
     surface(101,430,ridge,mat('High peaks',(.17,.19,.235),.09))
-    g.finish('Distant ridge')
+    weathered_surface('Distant ridge')
+
+def outcrop(cx, cy, h, r, corners):
+    """Erode a ledge around its planting point and taper its foot into the wall."""
+    base = sum(p[2] for p in corners[:4]) / 4
+    levels = ((0,.24,1.62), (.18,.62,1.03), (.43,.9,.65),
+              (.69,1,.18), (.9,1.,.02), (.985,.89,0), (1,.62,.08))
+    count = 13
+    verts, faces = [], []
+    lean = .41 * sin(cx*7+h)
+    lateral = [p[0]-cx for p in corners[:4]]
+    for row, (t, width, setback) in enumerate(levels):
+        for j in range(count):
+            a = 2*pi*j/count
+            dx = r*width*cos(a) + .17*lateral[(j+row//3)%4]
+            dy = sin(a)*width
+            z = base + (h-base)*t + dx*.24
+            x = cx + dx + lean*(1-t)
+            depth = corners[j%4][1] - cy
+            y = cy + setback + dy*(.98 if dy<0 else 3.7) + .065*depth
+            chip = fb(x*1.21+cy, z*1.8)
+            shear = fb(x*.61,z*.64)
+            verts.append((x+.23*shear, y+.41*chip+.37*shear, z+.21*chip))
+            if row:
+                k = (row-1)*count
+                nxt = (j+1)%count
+                faces.append((k+j,k+nxt,k+count+nxt,k+count+j))
+    faces.append(tuple(reversed(range(count))))
+    faces.append(tuple(range(len(verts)-count,len(verts))))
+    g.add(verts, faces, rock)
+
 
 # Plant clusters on actual rock shelves, leaving open areas of steep wall.
 g = Parts()
@@ -543,21 +812,21 @@ for i in range(123):
     x, z = U(-86,26), U(-30,12)
     if abs(x+2)<6 or (x<3 and fb(x*.046,z*.061)<-.17):
         continue
-    y = cliff(x,z)
     width = U(1.5,4.8)
     for j in range(8):
         cx = x+U(-width,width)
         h = z+U(-.53,.3)+.21*(cx-x)
         cy = cliff(cx,h)-U(.57,1.65)
         r = U(.55,1.69)
-        prism([(cx+dx*r+U(-.22,.22), cy+dy+U(-.3,.3), height+dx*.21*r+U(-.2,.2))
+        corners = [(cx+dx*r+U(-.22,.22), cy+dy+U(-.3,.3), height+dx*.21*r+U(-.2,.2))
                for height in (h-U(2,6),h)
-               for dx,dy in ((-1,-.67),(1,-.67),(1,3.7),(-1,3.7))], rock)
+               for dx,dy in ((-1,-.67),(1,-.67),(1,3.7),(-1,3.7))]
+        outcrop(cx, cy, h, r, corners)
         if j%2 == 0:
             plant(cx,cy,h,U(2.6,8.4))
         for _ in range(2):
             plant(cx+U(-.5,.5),cy,h,U(.59,1.68))
-g.finish('Weathered ledges', .048)
+weathered_surface('Weathered ledges')
 # Talus and low vegetation along the near bank.
 group('04d | Scree and scrub')
 random.seed(149)
@@ -574,7 +843,7 @@ for i in range(810):
         plant(x,y,z,U(.84,3.4))
     if i%11==0 and x<-27:
         plant(x,y,z,U(4,9))
-g.finish('Talus', .038)
+weathered_surface('Talus')
 for i in range(94):
     x = U(4,19)
     z = summit(x)
