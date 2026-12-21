@@ -7,6 +7,7 @@
 /scenes/**/*-generated.png
 /scenes/**/winter-scene-render-*/
 /scenes/**/images/**
+/scenes/**/BL_proxy/**
 
 # MP4 videos
 *.mp4
