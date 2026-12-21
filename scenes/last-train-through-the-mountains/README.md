@@ -19,10 +19,11 @@ All passes use the same 42 mm camera and evening light. Compare the cliff beside
 | 2.1 · Weathered cliffs | Tapered the ledges into the wall, folded the strata and added mineral flecks and dark runoff streaks. Kept the trees at their original elevations and adjusted their depth to follow the new rock. Approved for the next phase. |
 | 3 · Viaduct | Cut irregular granite faces over recessed mortar, continued the courses around the piers and set projecting keystones at the arch crowns. Added drain outlets, runoff stains and lichen. Check the shaded sides of the piers and the arch framing the waterfall. |
 | 3 · Track | Added rusted rail webs, polished running surfaces, oak sleepers, tie plates, spikes and a wrought iron guard. A close view exposed sparse ballast, so five linked gravel patches now repeat at two-sleeper intervals. Measured 1,435 mm between the rail heads in the saved project. |
+| 4 · Engine and tender | Gave the fictional engine number 47. Added open spokes and counterweights, separate rods, copper feed pipes, valve wheels, a glazed cab with crew and a riveted tender loaded with broken coal. Used a dry finish on the smokebox and a reflective coating on the boiler. |
+| 4 · Passenger coaches | Replaced flat luminous panels with recessed glazing, seats, curtains and passengers. The first camera test showed mostly dark partitions. Moved the lit surfaces closer to the glass and varied the compartment lighting. Added curved roofs, vents and sprung bogie details. |
 
 ### Planned work
 
-4. Detail the locomotive and coaches, including pipe joints, cab glazing and compartment interiors.
 5. Refine the waterfall, spray, exhaust and mist.
 6. Review the 4K still before animation.
 7. Rig the wheelsets, rods and bogies. Check wheel contact and coupler clearance through the curve.
@@ -36,7 +37,9 @@ Use the [WSL2 and Docker setup](../../docker/README.md#headless-blender-in-wsl2)
 .\build.ps1 last-train-through-the-mountains
 ```
 
-The builder creates `scenes/last-train-through-the-mountains/last-train-through-the-mountains-generated.blend`. Move previous generated outputs aside before rebuilding. All geometry and materials are procedural. The locomotive, tender and coaches are separate meshes in the Mountain express collection. The steam and spray use static noise volumes.
+The builder creates `scenes/last-train-through-the-mountains/last-train-through-the-mountains-generated.blend`. Move previous generated outputs aside before rebuilding. All geometry and materials are procedural. The steam and spray use static noise volumes.
+
+In Blender, expand `03 | Mountain express` and select a vehicle's parent empty to move the entire assembly. The six vehicles have 27 separate wheelsets. All reach rail height in the still. The largest lateral offset between a tread centre and the curved rail centre is 59 mm. The builder poses the wheelsets and rods for the still. Recheck their alignment and clearance throughout the curve when rigging.
 
 ## Render the source
 
@@ -55,6 +58,7 @@ The 3840 × 2160 still uses Cycles on a Quadro RTX 4000 with CUDA and a 40-sampl
 | Woodland and terrain | 7.21 s | 457.34 s |
 | Weathered cliffs | 7.90 s | 403.45 s |
 | Viaduct and track | 9.82 s | 511.59 s |
+| Engine, tender and coaches | 10.16 s | 416.79 s |
 
 ## Post-processing
 

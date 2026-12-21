@@ -391,114 +391,382 @@ for i in range(-53,53):
     patch.rotation_euler.z = i*1.26/136
 
 group('03 | Mountain express')
-black=mat('Blued boiler',(.019,.024,.027),3,.52)
-coal=mat('Anthracite',(.012,.011,.011),9)
-red=mat('Oxide red',(.32,.021,.009),6,.38)
-wine=mat('Claret enamel',(.23,.018,.012),0,.32)
-brass=mat('Brass',(.68,.34,.076),0,.68)
-light=mat('Paraffin lamp',(1,.55,.16),0,0,13)
-glass=mat('Saloon windows',(1,.36,.065),0,0,1.6)
-def vehicle(name,x):
-    o=g.finish(name,.009)
-    o.location=arc(x,0,0)
-    o.rotation_euler.z=x/136
+# Independent stream for fittings. Preserve the original coal and passenger
+# draws so rebuilding the train leaves the surrounding woodland unchanged.
+rng = random.Random(4756)
+black = mat('Boiler enamel', (.019,.028,.034), 2.1,.52)
+soot = mat('Dry smokebox soot', (.015,.014,.014), 9)
+coal = mat('Broken anthracite', (.013,.014,.016), 13,.31)
+red = mat('Oxblood paint', (.22,.019,.009), 6,.4)
+wine = mat('Claret enamel', (.183,.015,.012), 0,.29)
+brass = mat('Tarnished brass', (.53,.252,.059), 4,.67)
+copper = mat('Heat-darkened copper', (.32,.101,.033), 8,.66)
+oil = mat('Oiled steel', (.11,.122,.134), 7,.82)
+chrome = mat('Polished rod edges', (.43,.46,.47), 0,.71)
+light = mat('Paraffin lamps', (1,.61,.24), 0,0,12)
+linen = mat('Pleated shades', (.31,.115,.041), 12,0,.63)
+velvet = mat('Green moquette', (.018,.043,.036), 8)
+lamps = [mat('Amber compartment', (1,.395,.119), 0,0,k)
+         for k in (.016,.30,.87,1.54,2.46)]
+skin = mat('Lamplit profile', (.19,.079,.038), 0,0,.23)
+coats = [mat('Wool coat', c) for c in ((.036,.023,.015),(.06,.02,.014),(.012,.02,.031))]
+black.node_tree.nodes.get('Principled BSDF').inputs['Coat Weight'].default_value = .42
+oil.node_tree.nodes.get('Principled BSDF').inputs['Roughness'].default_value = .22
+
+
+def glazing():
+    pane = mat('Reflective carriage glazing', (.21,.33,.44), 0,.75)
+    tree = pane.node_tree
+    paint = tree.nodes.get('Principled BSDF')
+    paint.inputs['Roughness'].default_value = .105
+    transparent = tree.nodes.new('ShaderNodeBsdfTransparent')
+    transparent.location = (0,270)
+    transparent.inputs[0].default_value = (.94,.962,.985,1)
+    mix = tree.nodes.new('ShaderNodeMixShader')
+    mix.location = (340,160)
+    mix.inputs[0].default_value = .115
+    tree.links.new(transparent.outputs[0],mix.inputs[1])
+    tree.links.new(paint.outputs[0],mix.inputs[2])
+    out = tree.nodes.get('Material Output')
+    out.location = (580,160)
+    tree.links.new(mix.outputs[0],out.inputs[0])
+    return pane
+
+
+glass = glazing()
+
+
+def vehicle(name, distance, inset=0):
+    global root
+    root = obj(name,None)
+    root.empty_display_type = 'PLAIN_AXES'
+    root.empty_display_size = .5
+    root.location = arc(distance,inset,0)
+    root.rotation_euler.z = distance/136
+
+
+def component(name, bevel=.006, pivot=(0,0,0)):
+    global g
+    if pivot != (0,0,0):
+        g.v = [Vector(v)-Vector(pivot) for v in g.v]
+    o = g.finish(name,bevel)
+    o.parent = root
+    o.location = pivot
+    g = Parts()
+    return o
+
+
+def lettering(label, position, size, side):
+    data = bpy.data.curves.new('Raised brass lettering','FONT')
+    data.body = label
+    data.size = size
+    data.align_x = data.align_y = 'CENTER'
+    data.extrude = .004
+    data.materials.append(brass)
+    o = obj(label,data)
+    o.parent = root
+    o.rotation_euler = (pi/2,0,pi if side>0 else 0)
+    o.location = position
+
+
+def tube(points, r, metal):
+    for a,b in zip(points,points[1:]):
+        rod(a,b,r,metal,12)
+    for p in points[1:-1]:
+        rod((p[0],p[1],p[2]-r), (p[0],p[1],p[2]+r), r*1.15,metal,12)
+
+
+def hoop(x,y,z,r,inner,width,metal,n=48):
+    for i in range(n):
+        a,b = 2*pi*i/n, 2*pi*(i+1)/n
+        prism([(x+radius*cos(t),v,z+radius*sin(t)) for radius in (r,inner)
+               for t,v in ((a,y-width),(b,y-width),(b,y+width),(a,y+width))],metal)
+
 
 def axle(x,r,drive=False):
-    rod((x,-.98,r),(x,.98,r),.11,iron)
+    rod((x,-.98,r),(x,.98,r),.107,iron)
     for side in (-1,1):
-        y=.75*side
-        def disc(rad,width,m,offset=0):
-            a=y+side*offset
-            rod((x,a-width,r),(x,a+width,r),rad,m,48)
-        disc(r,.084,steel)
-        disc(r-.047,.091,red if drive else iron)
-        disc(r-.105,.096,coal)
+        y = .752*side
+        hoop(x,y,r,r,r-.054,.077,steel)
+        hoop(x,y,r,r-.054,r-.112,.084,red if drive else iron)
+        for j in range(16 if drive else 10):
+            t = j*2*pi/(16 if drive else 10)
+            rod((x,y,r),(x+cos(t)*(r-.08),y,r+sin(t)*(r-.08)),
+                .054,red if drive else iron,7,.033)
+        for radius,reach,metal in ((.16,.177,red if drive else iron),(.093,.204,steel)):
+            rod((x,y,r),(x,y+side*reach,r),radius,metal,24)
         if drive:
-            for j in range(16):
-                t=j*pi/8
-                rod((x,side*.85,r),(x+cos(t)*(r-.09),side*.85,r+sin(t)*(r-.09)),.036,red)
-            disc(.18,.06,red,.14)
-            disc(.084,.063,steel,.15)
+            for j in range(8):
+                a,b = .70+j*.19,.90+j*.19
+                prism([(x+radius*cos(t),v,r+radius*sin(t)) for radius in (.72,.525)
+                       for t,v in ((a,y-.086),(b,y-.086),(b,y+.086),(a,y+.086))],red)
+            rod((x+.14,y,.465),(x+.14,side*1.147,.465),.113,red,20)
+    component('Driving axle' if drive else 'Carrying axle',0,(x,0,r))
 
-g=Parts()
-for x in (-2.48,-.82,.84,2.5): axle(x,.81,True)
-for x in (3.9,5.04,-4.07): axle(x,.48)
+
+def roof(length,mid,half,z,rise):
+    for j in range(24):
+        a,b = (j-12)/12,(j-11)/12
+        prism([(x,half*t,z+rise*(1-t*t)+dz) for dz in (-.098,0)
+               for x,t in ((mid-length/2,a),(mid+length/2,a),
+                           (mid+length/2,b),(mid-length/2,b))],iron)
+
+
+def passenger(x,y,z,scale,looking,driver=False):
+    """Seated figures and cab crew, including a face in profile."""
+    coat = rng.choice(coats)
+    def point(dx,dy,dz):
+        return x+looking*dx*scale,y+dy*scale,z+dz*scale
+    rod(point(0,0,-.21),point(.04,0,.23),.199*scale,coat,12,.143*scale)
+    rod(point(.04,0,.21),point(.065,0,.38),.087*scale,skin,14,.107*scale)
+    rod(point(.069,0,.34),point(.059,0,.449),.116*scale,coal,14,.081*scale)
+    rod(point(.127,0,.296),point(.182,0,.284),.035*scale,skin,7,.012*scale)
+    if driver or rng.random()<.4:
+        rod(point(.09,0,.379),point(.09,0,.4),.146*scale,coat,16)
+        rod(point(.061,0,.4),point(.061,0,.474),.111*scale,coat,16)
+    for side in (-1,1):
+        tube([point(0,.144*side,.16),point(.09,.18*side,-.02),
+              point(.25,.15*side,.06)],.051*scale,coat)
+
+
+vehicle('Compound locomotive | 47',4,.035)
+g = Parts()
+drivers = (-2.48,-.82,.84,2.5)
+for x in drivers:
+    axle(x,.81,True)
+for x in (3.9,5.04,-4.07):
+    axle(x,.48)
+
+for side in (-1,1):
+    y = side*1.054
+    box(.15,y,.465,5.03,.083,.113,steel)
+    box(.15,y+side*.043,.465,4.96,.009,.045,oil)
+    for x in drivers:
+        for radius,offset,metal in ((.148,1.103,oil),(.104,1.124,steel),(.054,1.147,brass)):
+            rod((x+.14,side*1.014,.465),(x+.14,side*offset,.465),radius,metal,16)
+        box(x+.14,y,.62,.079,.071,.059,brass)
+    component('Coupling rod',.005,(-.68,y,.465))
+    rod((-.68,side*1.181,.465),(3.01,side*1.181,.84),.087,chrome,8,.055)
+    rod((-.68,side*1.11,.465),(-.68,side*1.261,.465),.14,oil,24)
+    rod((-.68,side*1.26,.465),(-.68,side*1.283,.465),.073,steel,8)
+    component('Main connecting rod',.005,(-.68,side*1.181,.465))
+    box(3,side*1.177,.84,.33,.185,.196,oil)
+    rod((3,side*1.18,.84),(3.54,side*1.18,.84),.062,chrome)
+    for z in (.705,.978):
+        box(2.76,side*1.18,z,1.31,.139,.047,steel)
+    rod((.9,side*1.121,.96),(3.65,side*1.121,1.24),.037,steel)
+    rod((1.32,side*1.13,1.48),(1.62,side*1.13,.88),.058,oil)
+    for x,z in ((1.51,1.02),(1.32,1.48),(3,.84)):
+        rod((x,y,z),(x,side*1.29,z),.054,brass,8)
+    component('Crosshead and valve gear')
+
 box(.34,0,1.34,10.9,1.28,.35,black)
 box(.34,0,1.696,11,2.67,.115,iron)
-box(5.89,0,1, .24,2.86,.43,red)
+box(5.89,0,1,.24,2.86,.43,red)
 for side in (-1,1):
-    y=side*1.06
+    y = side*1.06
     rod((5.8,y,1),(6.32,y,1),.107,iron)
     rod((6.3,y,1),(6.4,y,1),.23,black,28)
     rod((3.32,y,.84),(4.62,y,.84),.35,black,32)
-    rod((3.26,y,.84),(3.39,y,.84),.36,steel,32)
-    box(.08,y,.61,5.31,.12,.134,steel)
-    rod((-.82,y*1.12,.61),(3.55,y*1.12,.88),.079,steel)
-    for x in (-2.48,-.82,.84,2.5):
-        rod((x,y*.74,.61),(x,y*1.18,.61),.109,iron,16)
-    for z in (1.86,1.98,2.96):
-        rod((-3,side*.98,z),(4.85,side*.98,z),.035,brass if z>2 else iron)
+    for x in (3.36,3.62,4.34,4.61):
+        rod((x,y,.84),(x+.047,y,.84),.362,oil,32)
+    for j in range(12):
+        t = j*pi/6
+        rod((4.6,y+.29*cos(t),.84+.29*sin(t)),
+            (4.69,y+.29*cos(t),.84+.29*sin(t)),.03,steel,6)
+    tube([(3.88,y,1.12),(3.88,y,1.88),(4.12,y,2.14),(4.12,side*.64,2.27)],.118,soot)
+    for z in (1.87,1.98,2.96):
+        rod((-3,side*.98,z),(4.85,side*.98,z),.026,brass if z>2 else copper)
         for i in range(-3,5):
-            rod((i,side*.68,z),(i,side*.99,z),.026,black)
+            rod((i,side*.57,z),(i,side*.99,z),.019,black)
+            rod((i,side*.98,z),(i+.08,side*.98,z),.046,oil,8)
     for i in range(43):
         rod((-3+i*.205,side*1.32,1.7),(-3+i*.205,side*1.365,1.7),.026,steel)
-    for x in (5.55,):
-        rod((x-.27,y,1.98),(x,y,1.98),.194,black,32)
-        rod((x,y,1.98),(x+.026,y,1.98),.149,light,32)
-box(-4,0,2.65,2.25,2.85,2.32,black)
-box(-4,0,3.88,2.68,3.18,.16,iron)
-for side in (-1,1):
-    for x in (-4.53,-3.53):
-        box(x,side*1.43,3.19,.82,.04,.88,brass)
-        box(x,side*1.46,3.19,.71,.03,.76,glass)
-    box(-4,side*1.44,2.4,.88,.04,.29,red)
-    for j in range(4):
-        box(-4.82,side*1.27,.53+j*.29,.64,.37,.05,steel)
-rod((-3,0,2.6),(5.27,0,2.6),.905,black,64)
+    box(5.31,y,1.802,.39,.294,.109,iron)
+    rod((5.19,y,2.047),(5.55,y,2.047),.209,black,32)
+    rod((5.55,y,2.047),(5.61,y,2.047),.192,brass,32)
+    rod((5.61,y,2.047),(5.63,y,2.047),.149,light,32)
+    rod((5.334,y,2.23),(5.334,y,2.31),.075,iron,14)
+    for z in (.88,1.12):
+        for dy in (.19,-.19):
+            rod((5.99,y+dy,z),(6.06,y+dy,z),.033,steel,6)
+tube([(6,0,1),(6.24,0,.91),(6.24,0,.71),(6.1,0,.68)],.059,oil)
+component('Running boards, cylinders and headlamps')
+
+rod((-3,0,2.6),(3.13,0,2.6),.905,black,72)
+rod((3.13,0,2.6),(5.27,0,2.6),.912,soot,72)
 for i in range(9):
-    x=-2.72+i*.96
-    rod((x,0,2.6),(x+.061,0,2.6),.927,iron if i%3 else brass,64)
-for x,r,m in ((5.27,.94,iron),(5.32,.83,black),(5.37,.68,iron),(5.42,.15,brass)):
+    x = -2.72+i*.96
+    rod((x,0,2.6),(x+.055,0,2.6),.927,oil if i%3 else brass,72)
+for x,r,m in ((5.27,.94,iron),(5.32,.83,soot),(5.37,.68,oil),(5.42,.58,soot)):
     rod((x,0,2.6),(x+.06,0,2.6),r,m,64)
 for j in range(24):
-    t=j*pi/12
+    t = j*pi/12
     rod((5.3,.862*cos(t),2.6+.862*sin(t)),(5.39,.862*cos(t),2.6+.862*sin(t)),.031,steel)
+    if j%3 == 0:
+        rod((5.46,.55*cos(t),2.6+.55*sin(t)),(5.46,.771*cos(t),2.6+.771*sin(t)),.042,iron)
+for t in (0,pi/3,2*pi/3):
+    rod((5.54,-.39*cos(t),2.6-.39*sin(t)),(5.54,.39*cos(t),2.6+.39*sin(t)),.024,steel)
+rod((5.47,0,2.6),(5.61,0,2.6),.099,brass,12)
 for x in (-1.9,.1,2.1):
-    rod((x,0,3.35),(x,0,3.87),.355,black,32,.32)
-    rod((x,0,3.87),(x,0,4),.32,brass,32,.21)
-rod((4.34,0,3.35),(4.34,0,4.48),.245,black,36,.37)
+    rod((x,0,3.35),(x,0,3.81),.355,black,32,.32)
+    for j in range(6):
+        a,b = j*pi/12,(j+1)*pi/12
+        rod((x,0,3.81+.212*sin(a)),(x,0,3.81+.212*sin(b)),.32*cos(a),black,32,.32*cos(b))
+    rod((x,0,3.735),(x,0,3.77),.341,brass,32)
+rod((4.34,0,3.35),(4.34,0,4.48),.245,soot,36,.37)
 rod((4.34,0,4.41),(4.34,0,4.55),.414,iron,36)
-vehicle('Compound locomotive',4)
-g=Parts()
-for x in (-2,-.82,.82,2): axle(x,.49)
+for x in (-1.14,-.92):
+    rod((x,0,3.45),(x,0,3.92),.072,brass,12)
+    rod((x,0,3.89),(x,0,3.96),.106,oil,12)
+component('Lagged boiler, dry smokebox and clamps',.004)
+
+for side in (-1,1):
+    y = side*1.055
+    for j in range(2):
+        x = -1.72+j*.34
+        rod((x,y,2.07),(x,y,2.76),.139,oil,20)
+        for k in range(7):
+            z = 2.13+.087*k
+            rod((x,y,z),(x,y,z+.024),.16,brass if k in (0,6) else black,20)
+        tube([(x,y,2.72),(x,y,2.91),(x+.18,y,3.12),(x+.18,side*.56,3.29)],.036,copper)
+    for j in range(3):
+        z = 2.19+.108*j
+        end = 1.38+j*.23
+        tube([(-1.4,y,z),(end,y,z),(end+.27,y,z+.33),(end+.27,side*.61,z+.51)],.028,copper)
+        for x in (-.83,.43,1.275):
+            rod((x,y,z),(x+.065,y,z),.048,brass,8)
+    for x in (-2.57,2.77):
+        hoop(x,y,2.552,.144,.119,.025,red,20)
+        for j in range(4):
+            t = j*pi/2
+            rod((x,y,2.552),(x+.13*cos(t),y,2.552+.13*sin(t)),.013,red)
+        rod((x,side*.82,2.552),(x,side*1.089,2.552),.035,brass)
+    rod((-.96,y,1.449),(1.84,y,1.449),.15,black,24)
+    for x in (-.81,1.61):
+        rod((x,y,1.449),(x+.074,y,1.449),.16,steel,24)
+component('Feed pumps, copper supply lines and valves')
+
+box(-4,0,2.17,2.25,2.85,1.02,black)
+box(-4,0,3.71,2.25,2.85,.19,black)
+box(-5.09,0,3.1,.079,2.8,1.22,wood)
+box(-2.915,0,3.1,.079,2.83,1.22,black)
+box(-4.996,0,3.15,.024,2.55,1.02,lamps[2])
+box(-4,0,3.648,1.64,1.78,.049,lamps[3])
+box(-4,0,3.14,2.04,.04,1.068,lamps[3])
+roof(2.65,-4,1.586,3.84,.32)
+for side in (-1,1):
+    for x in (-5.04,-4.03,-3.02):
+        box(x,side*1.36,3.14,.159,.143,1.04,black)
+    for x in (-4.535,-3.525):
+        for z in (2.718,3.574):
+            box(x,side*1.405,z,.915,.086,.071,brass)
+        box(x,side*1.391,3.144,.044,.066,.804,wood)
+        box(x,side*1.32,3.144,.88,.008,.82,glass)
+    passenger(-3.754,side*1.003,2.847,1.15,1,True)
+    box(-4,side*1.44,2.28,.88,.04,.327,brass)
+    box(-4,side*1.469,2.28,.819,.024,.268,red)
+    lettering('47',(-4,side*1.491,2.28),.31,side)
+    for j in range(4):
+        box(-4.82,side*1.27,.53+j*.29,.64,.37,.05,steel)
+    for x in (-5.023,-4.526):
+        rod((x,side*1.475,1.3),(x,side*1.475,2.59),.024,brass)
+component('Cab, crew and curved canopy')
+
+vehicle('Coal tender',-4,.016)
+for x in (-2,-.82,.82,2):
+    axle(x,.49)
 box(0,0,1.96,5.16,2.81,2.03,black)
 box(0,0,1.19,5.2,2.86,.147,red)
+for side in (-1,1):
+    box(0,side*1.377,3.041,5.13,.109,.29,iron)
+    for z in (1.46,2.887,3.161):
+        box(0,side*1.432,z,5.19,.049,.043,oil)
+        for j in range(29):
+            x = -2.46+j*.176
+            rod((x,side*1.441,z),(x,side*1.473,z),.026,steel,8)
+    for x in (-2.45,-1.37,1.37,2.45):
+        box(x,side*1.41,2.181,.053,.084,1.48,iron)
+    lettering('47',(0,side*1.422,2.19),.57,side)
+for side in (-1,1):
+    for end in (-1,1):
+        rod((end*2.48,side*.91,1.086),(end*2.93,side*.91,1.086),.094,iron)
+        rod((end*2.87,side*.91,1.086),(end*2.941,side*.91,1.086),.174,oil,20)
+box(0,0,1,6.57,.24,.2,iron)
+component('Riveted bunker')
 for i in range(320):
-    x,y=U(-2.42,2.42),U(-1.21,1.21)
-    rod((x,y,2.93),(x+.09,y,3.46-.063*x*x-.23*y*y+U(-.08,.1)),.17,coal,6,.1)
-vehicle('Coal tender',-4)
+    x,y = U(-2.42,2.42),U(-1.21,1.21)
+    z = 3.51-.062*x*x-.188*y*y+U(-.08,.1)
+    for _ in range(4):
+        p = Vector((x+rng.uniform(-.1,.1),y+rng.uniform(-.1,.1),z))
+        axis = Vector((rng.uniform(-.092,.092),rng.uniform(-.092,.092),.104))
+        rod(p-axis,p+axis,rng.uniform(.074,.152),rng.choice((coal,coal,soot)),5,.058)
+component('Split coal',0)
+
 for i in range(4):
-    g=Parts()
-    for x in (-6,-4.6,4.6,6): axle(x,.48)
+    vehicle('Vestibule coach %d'%(i+1),-14.55-i*15.53,.106)
+    for x in (-6,-4.6,4.6,6):
+        axle(x,.48)
     box(0,0,.99,15.2,2.5,.3,iron)
-    box(0,0,2.36,14.68,2.89,2.55,wine)
-    box(0,0,3.69,14.98,3.06,.16,black)
-    box(0,0,3.835,14.86,2.59,.17,iron)
-    box(0,0,3.965,14.72,1.78,.115,iron)
+    box(0,0,1.649,14.68,2.89,1.102,wine)
+    box(0,0,3.469,14.68,2.89,.274,wine)
+    roof(14.96,0,1.54,3.676,.363)
+    for x in (-7.26,7.26):
+        box(x,0,2.76,.15,2.89,1.16,wine)
     box(7.53,0,2.34,.45,1.8,2.4,iron)
+    for j in range(5):
+        box(7.353+.091*j,0,2.34,.038,1.952,2.53,soot)
+    box(0,0,1,15.63,.25,.19,iron)
+    for j in range(6):
+        x = (j-2.5)*2.34
+        rod((x,0,4),(x,0,4.158),.103,iron,16)
+        rod((x,0,4.15),(x,0,4.204),.171,steel,16,.101)
     for side in (-1,1):
         for z in (1.36,2.09,3.41):
-            box(0,side*1.45,z,14.65,.045,.041,brass)
+            box(0,side*1.45,z,14.65,.045,.022,brass)
+        for x in (-5.3,5.3):
+            box(x,side*.944,.654,2.055,.174,.209,black)
+            for k in range(4):
+                box(x,side*1.044,.546+.071*k,.76-.08*k,.11,.049,steel)
+        for x in (-6.435,6.435):
+            box(x,side*1.456,1.711,1.017,.044,.777,wood)
+            box(x,side*1.484,1.711,.93,.036,.692,wine)
+            rod((x+.37,side*1.544,1.912),(x+.37,side*1.544,2.343),.027,brass)
+            box(x,side*1.392,.895,1.156,.45,.064,steel)
+        for j in range(10):
+            x = (j-4.5)*1.17
+            box(x,side*1.449,1.724,1.082,.024,.606,wine)
+            for z in (1.431,2.017):
+                box(x,side*1.462,z,1.081,.019,.018,red)
+        lettering(str(21+i),(.58,side*1.478,1.74),.285,side)
+        for j in range(13):
+            box((j-6)*1.17,side*1.448,1.746,.037,.031,.699,red)
+            box((j-6)*1.17,side*1.37,2.77,.198,.161,1.165,wine)
+    component('Carriage body, ventilators and sprung bogies')
+    for side in (-1,1):
         for j in range(12):
-            x=(j-5.5)*1.17
-            box(x,side*1.46,2.78,1.04,.05,1.1,black)
-            box(x,side*1.49,2.78,.89,.028,.968,glass)
-            box(x,side*1.52,3.05,.91,.033,.043,wood)
+            x = (j-5.5)*1.17
+            glow = lamps[rng.choice((1,2,3,3,4))] if (j+3*i)%7 else wood
+            # A lit partition behind each seat and a narrow upper pane.
+            box(x,side*.764,2.77,1.18,.047,1.189,glow)
+            box(x,side*.985,3.305,1.141,1.071,.044,glow)
+            for edge in (-1,1):
+                box(x+edge*.541,side*.942,2.772,.042,.49,1.16,glow)
+                box(x+edge*.461,side*1.398,2.773,.052,.077,1.126,wood)
+            for z in (2.248,3.057,3.29):
+                box(x,side*1.393,z,.96,.095,.056,wood)
+            box(x,side*1.373,2.77,.926,.008,1.051,glass)
+            seat = rng.choice((-1,1))
+            box(x+.331*seat,side*1.022,2.317,.083,.413,.379,velvet)
+            if rng.random()<.61:
+                for k in range(rng.randint(2,6)):
+                    box(x+seat*(.416-.051*k),side*(1.282+.032*(k%2)),
+                        2.777,.056,.049,1.022,linen)
             if U(0,1)<.63:
-                a=x+U(-.25,.25)
-                rod((a,side*1.52,2.29),(a,side*1.52,2.57),.203,black,9,.123)
-                rod((a,side*1.52,2.55),(a+.025,side*1.52,2.78),.106,black)
-    vehicle('Vestibule coach %d'%(i+1),-14.55-i*15.53)
+                a = x+U(-.25,.25)
+                passenger(a+.111*side,side*rng.uniform(.994,1.104),2.411,
+                          rng.uniform(.88,1.13),-seat)
+    component('Compartment interiors and glazing',.003)
 
 group('04 | Romsdal')
 def fb(x,y):
