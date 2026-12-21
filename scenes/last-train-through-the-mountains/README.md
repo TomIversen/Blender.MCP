@@ -10,15 +10,23 @@ The train is posed for one frame for visual review. The [scene brief](brief.md) 
 
 ## Scene development
 
-The first three passes use the same 42 mm camera and evening light. Compare the cliff beside the waterfall, the trees at the left abutment and the stone courses above the nearest arch.
+All passes use the same 42 mm camera and evening light. Compare the cliff beside the waterfall, the trees at the left abutment and the stone courses above the nearest arch.
 
 | Phase | Work and review |
 | --- | --- |
 | 1 · Composition | Placed the locomotive, tender and four coaches on a curved viaduct. Lowered the near bank to clear the engine and moved the waterfall into the arch ahead of it. Approved as the base composition. |
 | 2 · Woodland and terrain | Modelled layered gneiss, moss, scree and wooded ledges. Replaced the simple crowns with 2,963 linked instances of four spruce and five birch meshes. The cliff still showed rectangular blocks beside the falls. |
 | 2.1 · Weathered cliffs | Tapered the ledges into the wall, folded the strata and added mineral flecks and dark runoff streaks. Kept the trees at their original elevations and adjusted their depth to follow the new rock. Approved for the next phase. |
+| 3 · Viaduct | Cut irregular granite faces over recessed mortar, continued the courses around the piers and set projecting keystones at the arch crowns. Added drain outlets, runoff stains and lichen. Check the shaded sides of the piers and the arch framing the waterfall. |
+| 3 · Track | Added rusted rail webs, polished running surfaces, oak sleepers, tie plates, spikes and a wrought iron guard. A close view exposed sparse ballast, so five linked gravel patches now repeat at two-sleeper intervals. Measured 1,435 mm between the rail heads in the saved project. |
 
-After the crossing, the planned stages cover the locomotive and coaches, water and atmosphere, a 4K still for approval, mechanical animation, then the seven shots in the [film plan](brief.md#proposed-45-second-film).
+### Planned work
+
+4. Detail the locomotive and coaches, including pipe joints, cab glazing and compartment interiors.
+5. Refine the waterfall, spray, exhaust and mist.
+6. Review the 4K still before animation.
+7. Rig the wheelsets, rods and bogies. Check wheel contact and coupler clearance through the curve.
+8. Extend the route to the tunnel and station, then animate and verify the [seven shots](brief.md#proposed-45-second-film).
 
 ## Build with Docker
 
@@ -46,6 +54,7 @@ The 3840 × 2160 still uses Cycles on a Quadro RTX 4000 with CUDA and a 40-sampl
 | Original | 4.42 s | 478.55 s |
 | Woodland and terrain | 7.21 s | 457.34 s |
 | Weathered cliffs | 7.90 s | 403.45 s |
+| Viaduct and track | 9.82 s | 511.59 s |
 
 ## Post-processing
 
