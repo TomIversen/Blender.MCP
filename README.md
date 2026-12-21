@@ -4,6 +4,14 @@ Blender.MCP is a collection of reproducible Blender scenes, from miniature diora
 
 [Run Blender headlessly in Docker](docker/README.md) to build, render and verify scenes from PowerShell with the desktop application closed. See [PNG storage and cleanup](docker/README.md#storage-and-testing) to list cached frames and check disk use.
 
+## In review
+
+[The Last Train Through the Mountains](scenes/last-train-through-the-mountains/README.md) follows a steam train across an autumn gorge. [Blender project](scenes/last-train-through-the-mountains/last-train-through-the-mountains.blend) · [4K still](scenes/last-train-through-the-mountains/last-train-through-the-mountains.png)
+
+## In review
+
+[The Last Train Through the Mountains](scenes/last-train-through-the-mountains/README.md) follows a steam train across an autumn gorge. [Blender project](scenes/last-train-through-the-mountains/last-train-through-the-mountains.blend) · [4K still](scenes/last-train-through-the-mountains/last-train-through-the-mountains.png)
+
 ## Finished scenes
 
 | Scene | What it contains | Files |

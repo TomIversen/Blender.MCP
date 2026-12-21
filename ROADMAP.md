@@ -38,14 +38,17 @@
 | [Winter Rally on the Living Room Floor](scenes/winter-rally/) | Two toy cars race through a snowy landscape beneath the Christmas tree and emerge from a tunnel at the finish line. | Complete |
 | [Compact Home 70](scenes/compact-home/) | A raised two-bedroom home in a Thai village with a covered terrace and an interactive room tour. | Complete |
 | [The Bookshelf to Harbour Rally](scenes/bookshelf-to-harbour-rally/) | Six Matchbox cars race from a bookshelf to a handmade Norwegian harbour. [Original brief](scenes/bookshelf-to-harbour-rally/BRIEF.md) | Complete |
+| [The Rainforest Suspension Bridge](scenes/rainforest-suspension-bridge/) | An orange leaf slips off a rain-soaked footbridge as the mist reveals the river below. [Original brief](scenes/rainforest-suspension-bridge/brief.md) | Complete |
 
 ## New scene ideas
 
-### The Rainforest Suspension Bridge (*Hengebroen over regnskogsjuvet*)
+### The Last Train Through the Mountains (*Det siste toget gjennom fjellene*)
 
-After a downpour, a narrow footbridge dips between two walls of rainforest. A single orange leaf skitters across the wet planks and slips over the edge. As the camera follows it out past the handrail, the mist parts to reveal white water 55 metres below.
+On an autumn evening in the Norwegian mountains, a black steam locomotive pulls dark red coaches across a curved stone viaduct. Warm light from the carriage windows outlines the passengers. Frame the still with the engine halfway across the valley, white steam trailing above the coaches and a waterfall disappearing into mist behind the arches. The last sunlight catches golden leaves among the spruce trees.
 
-See the [full scene brief](scenes/rainforest-suspension-bridge/brief.md) for the bridge design, still composition and proposed 18-second continuous shot.
+In the proposed 45-second film, glide through the river mist until two headlights appear in a tunnel. Follow the train out onto the viaduct, then cut close to the turning wheels and driving rods. As the train passes a small station, rise above the tracks and watch the last coach disappear around the mountainside at sunset.
+
+See the [full scene brief](scenes/last-train-through-the-mountains/brief.md) for the still composition, train mechanics and shot timings.
 
 <details>
 <summary>Original concepts for the completed scenes</summary>
@@ -111,5 +114,11 @@ See the [full scene brief](scenes/bookshelf-to-harbour-rally/BRIEF.md) for the 1
 A handmade card opens on an oak table by the fire. A Norwegian mountain village unfolds from the paper. Windows light up one by one, a steam train crosses a stone bridge, and the northern lights appear above the rooftops. Pull back to reveal a personal Christmas greeting in gold.
 
 See the [full scene brief](scenes/living-christmas-card/BRIEF.md) for the miniature layout, 30-second storyboard, 12 cameras, Blender MCP build plan and proposed deliverables.
+
+### The Rainforest Suspension Bridge (*Hengebroen over regnskogsjuvet*)
+
+After a downpour, a narrow footbridge dips between two walls of rainforest. A single orange leaf skitters across the wet planks and slips over the edge. As the camera follows it out past the handrail, the mist parts to reveal white water 55 metres below.
+
+See the [full scene brief](scenes/rainforest-suspension-bridge/brief.md) for the bridge design, still composition and proposed 18-second continuous shot.
 
 </details>

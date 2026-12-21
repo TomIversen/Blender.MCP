@@ -4,6 +4,16 @@ Each scene uses matching folders under [`scripts/`](.) and [`scenes/`](../scenes
 
 Build any scene with `.\build.ps1 <scene-slug>` in PowerShell. Use the scene folder name. The [Docker guide](../docker/README.md) covers the PowerShell wrappers, CUDA rendering and generated files on Windows.
 
+## The Last Train Through the Mountains
+
+The [builder](last-train-through-the-mountains/build_scene.py) creates the [viaduct still](../scenes/last-train-through-the-mountains/README.md) in Blender 5.2.6 LTS. The scene uses one frame and procedural materials. Run from the repository root with the generated output names free.
+
+```powershell
+.\build.ps1 last-train-through-the-mountains
+.\render.ps1 last-train-through-the-mountains -Format Still
+.\verify.ps1 last-train-through-the-mountains -Format Still
+```
+
 ## The Rainforest Suspension Bridge
 
 The [project](../scenes/rainforest-suspension-bridge/README.md) uses Blender 5.2.5 and Cycles CUDA with OptiX denoising. Use an unused base name. The [builder](rainforest-suspension-bridge/build_scene.py) and [renderer](rainforest-suspension-bridge/render.py) refuse to replace existing outputs. Both renders use the saved project at full resolution.
