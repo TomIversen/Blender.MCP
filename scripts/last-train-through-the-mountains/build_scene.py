@@ -386,7 +386,7 @@ bend()
 g.finish('Scuppers, cornice walk and wrought iron guard', .005)
 
 g = Parts()
-for i in range(-105,106):
+for i in range(-107,106):
     x = i*.63
     box(x,0,-.208,.258,2.65,.166,wood)
     for side in (-1,1):
@@ -398,7 +398,7 @@ for i in range(-105,106):
 bend()
 g.finish('Oak sleepers, tie plates and spikes', .004)
 g = Parts()
-for i in range(-134,134):
+for i in range(-136,134):
     for side in (-1,1):
         y = side*.752
         # 1.435 m between the gauge faces. The wheel contact plane is z=0.
@@ -436,7 +436,7 @@ for variant in range(5):
                   [((k+1)%5,k,6) for k in range(5)], detail.choice(gravel))
     bend()
     patches.append(g.finish('Crushed granite %02d'%variant))
-for i in range(-53,53):
+for i in range(-54,53):
     if i in range(5):
         patch = patches[i]
     else:
@@ -490,13 +490,68 @@ def glazing():
 glass = glazing()
 
 
+# Phase 7: one distance channel for the entire circular test section.
+RADIUS = 136.0
+SPEED = 3.45
+s.frame_end = 120
+motion = obj('Railway | travel in metres', None)
+motion.empty_display_type = 'CIRCLE'
+motion.empty_display_size = .4
+vehicles = []
+for frame in (1, s.frame_end):
+    motion['distance'] = (frame-1)*SPEED/s.render.fps
+    motion.keyframe_insert(data_path='["distance"]', frame=frame)
+for curve in motion.animation_data.action.layers[0].strips[0].channelbags[0].fcurves:
+    for key in curve.keyframe_points:
+        key.interpolation = 'LINEAR'
+    curve.extrapolation = 'LINEAR'
+
+
+def driven(ob, path, index, expression):
+    driver = ob.driver_add(path,index).driver
+    var = driver.variables.new()
+    var.name = 'd'
+    var.type = 'SINGLE_PROP'
+    var.targets[0].id = motion
+    var.targets[0].data_path = '["distance"]'
+    driver.expression = expression
+    assert driver.is_simple_expression, expression
+
+
+def follow_arc(ob, distance, inset=0):
+    # Radial shift places the coach centre on the chord joining its bogies.
+    ob['station'] = distance
+    angle = f'(({distance}+d)/136)'
+    driven(ob,'location',0,f'{RADIUS-inset}*sin({angle})')
+    driven(ob,'location',1,f'136-{RADIUS-inset}*cos({angle})')
+    driven(ob,'rotation_euler',2,angle)
+
+
 def vehicle(name, distance, inset=0):
     global root
     root = obj(name,None)
     root.empty_display_type = 'PLAIN_AXES'
     root.empty_display_size = .5
-    root.location = arc(distance,inset,0)
-    root.rotation_euler.z = distance/136
+    root['inset'] = inset
+    vehicles.append(root)
+    follow_arc(root,distance,inset)
+
+
+def chord_inset(half_span):
+    return RADIUS-sqrt(RADIUS**2-half_span**2)
+
+
+def bogie(x, half_span):
+    # Relative yaw is constant on this circular track. Each pivot lies
+    # on the chord defined by the two individual wheel contact positions.
+    truck = obj('Swivelling bogie',None)
+    truck.parent = root
+    truck['half_span'] = half_span
+    truck.empty_display_size = .25
+    radial = sqrt(RADIUS**2-half_span**2-x*x)
+    truck.location = (x,RADIUS-root['inset']-radial,0)
+    truck.rotation_euler.z = atan2(x,radial)
+    return truck
 
 
 def component(name, bevel=.006, pivot=(0,0,0)):
@@ -537,9 +592,10 @@ def hoop(x,y,z,r,inner,width,metal,n=48):
                for t,v in ((a,y-width),(b,y-width),(b,y+width),(a,y+width))],metal)
 
 
-def axle(x,r,drive=False):
+def axle(x,r,drive=False,truck=None):
     rod((x,-.98,r),(x,.98,r),.107,iron)
     for side in (-1,1):
+        first_vertex = len(g.v)
         y = .752*side
         hoop(x,y,r,r,r-.054,.077,steel)
         hoop(x,y,r,r-.054,r-.112,.084,red if drive else iron)
@@ -555,7 +611,16 @@ def axle(x,r,drive=False):
                 prism([(x+radius*cos(t),v,r+radius*sin(t)) for radius in (.72,.525)
                        for t,v in ((a,y-.086),(b,y-.086),(b,y+.086),(a,y+.086))],red)
             rod((x+.14,y,.465),(x+.14,side*1.147,.465),.113,red,20)
-    component('Driving axle' if drive else 'Carrying axle',0,(x,0,r))
+            rod((x,y,r),(x+.14,y,.465),.103,red,12)
+            if side>0:
+                for i in range(first_vertex,len(g.v)):
+                    u,v,w = g.v[i]
+                    g.v[i] = (x+w-r,v,r-(u-x))
+    wheel = component('Driving axle' if drive else 'Carrying axle',0,(x,0,r))
+    if truck is not None:
+        wheel.parent = truck
+    wheel['radius'] = r
+    driven(wheel,'rotation_euler',1,f'd/{r}')
 
 
 def roof(length,mid,half,z,rise):
@@ -583,36 +648,63 @@ def passenger(x,y,z,scale,looking,driver=False):
               point(.25,.15*side,.06)],.051*scale,coat)
 
 
-vehicle('Compound locomotive | 47',4,.035)
+vehicle('Compound locomotive | 47',4,.0127)
+engine = root
 g = Parts()
 drivers = (-2.48,-.82,.84,2.5)
 for x in drivers:
     axle(x,.81,True)
-for x in (3.9,5.04,-4.07):
-    axle(x,.48)
+pilot = bogie(4.47,.57)
+for x in (-.57,.57):
+    axle(x,.48,truck=pilot)
+axle(0,.48,truck=bogie(-4.07,0))
 
+# The rear crank leads by a quarter turn. The four pins on each side
+# describe identical circles, so the coupling rods translate without tilt.
 for side in (-1,1):
     y = side*1.054
+    angle = '(d/.81)' if side<0 else '(d/.81+pi/2)'
+    xpin = f'(-.82+.14*cos({angle})-.345*sin({angle}))'
+    zpin = f'(.81-.14*sin({angle})-.345*cos({angle}))'
     box(.15,y,.465,5.03,.083,.113,steel)
     box(.15,y+side*.043,.465,4.96,.009,.045,oil)
     for x in drivers:
         for radius,offset,metal in ((.148,1.103,oil),(.104,1.124,steel),(.054,1.147,brass)):
             rod((x+.14,side*1.014,.465),(x+.14,side*offset,.465),radius,metal,16)
         box(x+.14,y,.62,.079,.071,.059,brass)
-    component('Coupling rod',.005,(-.68,y,.465))
-    rod((-.68,side*1.181,.465),(3.01,side*1.181,.84),.087,chrome,8,.055)
+    coupling = component('Coupling rod',.005,(-.68,y,.465))
+    # The wrist pin slides at constant cylinder height. Solve its position
+    # from the fixed connecting rod length rather than stretching the mesh.
+    wrist = 2.84
+    length = sqrt((wrist+.68)**2+.375**2)
+    tilt = f'asin((.84-{zpin})/{length})'
+    reach = f'{length}*cos({tilt})'
+    rod((-.68,side*1.181,.465),(wrist,side*1.181,.84),.087,chrome,8,.055)
     rod((-.68,side*1.11,.465),(-.68,side*1.261,.465),.14,oil,24)
     rod((-.68,side*1.26,.465),(-.68,side*1.283,.465),.073,steel,8)
-    component('Main connecting rod',.005,(-.68,side*1.181,.465))
-    box(3,side*1.177,.84,.33,.185,.196,oil)
-    rod((3,side*1.18,.84),(3.54,side*1.18,.84),.062,chrome)
-    for z in (.705,.978):
-        box(2.76,side*1.18,z,1.31,.139,.047,steel)
-    rod((.9,side*1.121,.96),(3.65,side*1.121,1.24),.037,steel)
-    rod((1.32,side*1.13,1.48),(1.62,side*1.13,.88),.058,oil)
-    for x,z in ((1.51,1.02),(1.32,1.48),(3,.84)):
-        rod((x,y,z),(x,side*1.29,z),.054,brass,8)
-    component('Crosshead and valve gear')
+    main = component('Main connecting rod',.005,(-.68,side*1.181,.465))
+    for link in (coupling,main):
+        link['side'] = side
+        driven(link,'location',0,xpin)
+        driven(link,'location',2,zpin)
+    driven(main,'rotation_euler',1,
+           f'{atan2(.375,wrist+.68)}-{tilt}')
+    box(wrist,side*1.177,.84,.301,.185,.17,oil)
+    rod((wrist,side*1.18,.84),(4.11,side*1.18,.84),.054,chrome)
+    rod((wrist,y,.84),(wrist,side*1.29,.84),.054,brass,8)
+    slide = component('Crosshead and piston',.005,(wrist,side*1.181,.84))
+    slide['side'] = side
+    driven(slide,'location',0,f'{xpin}+{reach}')
+    for z in (.711,.969):
+        box(2.72,side*1.18,z,1.39,.139,.037,steel)
+    box(3.89,side*1.061,1.302,1.12,.49,.346,soot)
+    rod((3.29,side*1.2,1.36),(3.47,side*1.2,1.36),.086,brass,16)
+    rod((1.42,side*1.189,1.61),(1.62,side*1.19,1.36),.051,oil)
+    rod((1.62,side*1.12,1.36),(1.62,side*1.29,1.36),.054,brass,8)
+    component('Fixed slide bars')
+    rod((1.54,side*1.2,1.36),(3.85,side*1.2,1.36),.037,steel)
+    valve = component('Valve spindle',.003,(1.54,side*1.2,1.36))
+    driven(valve,'location',0,f'1.54+.086*sin({angle})')
 
 box(.34,0,1.34,10.9,1.28,.35,black)
 box(.34,0,1.696,11,2.67,.115,iron)
@@ -696,9 +788,9 @@ for side in (-1,1):
             t = j*pi/2
             rod((x,y,2.552),(x+.13*cos(t),y,2.552+.13*sin(t)),.013,red)
         rod((x,side*.82,2.552),(x,side*1.089,2.552),.035,brass)
-    rod((-.96,y,1.449),(1.84,y,1.449),.15,black,24)
+    rod((-.96,y,1.508),(1.84,y,1.508),.104,black,24)
     for x in (-.81,1.61):
-        rod((x,y,1.449),(x+.074,y,1.449),.16,steel,24)
+        rod((x,y,1.508),(x+.074,y,1.508),.116,steel,24)
 component('Feed pumps, copper supply lines and valves')
 
 box(-4,0,2.17,2.25,2.85,1.02,black)
@@ -727,9 +819,11 @@ for side in (-1,1):
         rod((x,side*1.475,1.3),(x,side*1.475,2.59),.024,brass)
 component('Cab, crew and curved canopy')
 
-vehicle('Coal tender',-4,.016)
-for x in (-2,-.82,.82,2):
-    axle(x,.49)
+vehicle('Coal tender',-4,chord_inset(1.41))
+for center in (-1.41,1.41):
+    truck = bogie(center,.59)
+    for x in (-.59,.59):
+        axle(x,.49,truck=truck)
 box(0,0,1.96,5.16,2.81,2.03,black)
 box(0,0,1.19,5.2,2.86,.147,red)
 for side in (-1,1):
@@ -744,9 +838,8 @@ for side in (-1,1):
     lettering('47',(0,side*1.422,2.19),.57,side)
 for side in (-1,1):
     for end in (-1,1):
-        rod((end*2.48,side*.91,1.086),(end*2.93,side*.91,1.086),.094,iron)
-        rod((end*2.87,side*.91,1.086),(end*2.941,side*.91,1.086),.174,oil,20)
-box(0,0,1,6.57,.24,.2,iron)
+        rod((end*2.48,side*.91,1.086),(end*2.695,side*.91,1.086),.094,iron)
+        rod((end*2.65,side*.91,1.086),(end*2.714,side*.91,1.086),.174,oil,20)
 component('Riveted bunker')
 for i in range(320):
     x,y = U(-2.42,2.42),U(-1.21,1.21)
@@ -758,9 +851,16 @@ for i in range(320):
 component('Split coal',0)
 
 for i in range(4):
-    vehicle('Vestibule coach %d'%(i+1),-14.55-i*15.53,.106)
-    for x in (-6,-4.6,4.6,6):
-        axle(x,.48)
+    vehicle('Vestibule coach %d'%(i+1),-14.61-i*15.66,chord_inset(5.3))
+    for center in (-5.3,5.3):
+        truck = bogie(center,.7)
+        for x in (-.7,.7):
+            axle(x,.48,truck=truck)
+        for side in (-1,1):
+            box(0,side*.944,.654,2.055,.174,.209,black)
+            for k in range(4):
+                box(0,side*1.044,.546+.071*k,.76-.08*k,.11,.049,steel)
+        component('Bogie side frames').parent = truck
     box(0,0,.99,15.2,2.5,.3,iron)
     box(0,0,1.649,14.68,2.89,1.102,wine)
     box(0,0,3.469,14.68,2.89,.274,wine)
@@ -770,7 +870,6 @@ for i in range(4):
     box(7.53,0,2.34,.45,1.8,2.4,iron)
     for j in range(5):
         box(7.353+.091*j,0,2.34,.038,1.952,2.53,soot)
-    box(0,0,1,15.63,.25,.19,iron)
     for j in range(6):
         x = (j-2.5)*2.34
         rod((x,0,4),(x,0,4.158),.103,iron,16)
@@ -778,10 +877,6 @@ for i in range(4):
     for side in (-1,1):
         for z in (1.36,2.09,3.41):
             box(0,side*1.45,z,14.65,.045,.022,brass)
-        for x in (-5.3,5.3):
-            box(x,side*.944,.654,2.055,.174,.209,black)
-            for k in range(4):
-                box(x,side*1.044,.546+.071*k,.76-.08*k,.11,.049,steel)
         for x in (-6.435,6.435):
             box(x,side*1.456,1.711,1.017,.044,.777,wood)
             box(x,side*1.484,1.711,.93,.036,.692,wine)
@@ -821,6 +916,38 @@ for i in range(4):
                 passenger(a+.111*side,side*rng.uniform(.994,1.104),2.411,
                           rng.uniform(.88,1.13),-seat)
     component('Compartment interiors and glazing',.003)
+
+# Rigid pin-to-pin drawbars on this constant-radius section. The anchors
+# belong to different vehicles and are checked independently in verify_motion.
+for index,(front,back) in enumerate(zip(vehicles,vehicles[1:])):
+    a,b = [(-5.0,2.48),(-2.48,7.45),(-7.45,7.45)][min(index,2)]
+    def anchor(car, x):
+        angle = car['station']/RADIUS
+        return Vector(arc(car['station'],car['inset'],1.0))+Vector((x*cos(angle),x*sin(angle),0))
+    p,q = anchor(front,a),anchor(back,b)
+    g = Parts()
+    length = (q-p).length
+    box(length/2,0,0,length,.138,.12,oil)
+    for x in (0,length):
+        rod((x,0,-.16),(x,0,.16),.071,steel)
+    bar = g.finish('Drawbar %d'%(index+1),.009)
+    bar['length'] = length
+    bar['front_pin'] = a
+    bar['back_pin'] = b
+    bar.parent = front
+    bar.location = (a,0,1)
+    bar.rotation_euler.z = atan2(q.y-p.y,q.x-p.x)-front['station']/RADIUS
+
+group('03b | Tracking shot')
+tracking = obj('Running gear | tracking camera',bpy.data.cameras.new('Axle study'))
+tracking.parent = engine
+tracking.location = (1.88,-7.95,1.71)
+tracking.rotation_euler = (Vector((.21,-.92,.962))-tracking.location).to_track_quat('-Z','Y').to_euler()
+tracking.data.lens = 32
+for number,camera in ((1,cam),(37,tracking)):
+    marker = s.timeline_markers.new(camera.name,frame=number)
+    marker.camera = camera
+s.camera = cam
 
 group('04 | Romsdal')
 def fb(x,y):
@@ -1406,6 +1533,14 @@ for i in range(22):
         puff('Curl in the wake',vapor,(x-r*.53,y-.47*r,z+.599*r),
              (r*.78,r*.53,r*.64),draw(-.71,.71))
 
+# Delay the drift of older exhaust behind the moving chimney.
+for plume in col.objects:
+    x,y,z = plume.location
+    lag = min(1,max(0,(8.34-x)/42))
+    driven(plume,'location',0,f'{x}+d*{1-.62*lag}')
+    driven(plume,'location',1,f'{y}+d*({x}+d*.5)/136')
+    driven(plume,'location',2,f'{z}+{.16*min(1,lag*12)}*sin(1.4*d+{lag*8})')
+s.frame_set(1)
 path=Path(__file__).resolve().parents[2]/'scenes'/Path(__file__).parent.name
 target=path/(path.name+'-generated.blend')
 assert bpy.app.version[:3]==(5,2,6) and not target.exists()

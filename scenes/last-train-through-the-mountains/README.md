@@ -6,7 +6,7 @@ A coal-fired locomotive pulls claret coaches across a curved granite viaduct at 
 
 [Blender project](last-train-through-the-mountains.blend) · [4K still](last-train-through-the-mountains.png) · [Builder](../../scripts/last-train-through-the-mountains/build_scene.py)
 
-The train is posed for one frame for visual review. The [scene brief](brief.md) describes the composition and the proposed 45-second film.
+Frame 1 uses the approved crossing composition. The [five-second motion study](last-train-through-the-mountains.mp4) tests the running gear on the existing viaduct. The [scene brief](brief.md) describes the full 45-second film planned for phase 8.
 
 ## Scene development
 
@@ -28,7 +28,7 @@ Five channels cross an uneven rock sill at different speeds. The builder samples
 
 The steam rises in 22 overlapping pulses. Older pulses spread out and thin above the coaches. A separate layer of cool mist gathers below the arches. Compare the dark rock between the falls and the headlamps, the plume above the cab and the visibility of the lower piers.
 
-The water and exhaust are static poses for this frame. The film will need continuous changes in the flow and plume over time. Inspect the three collections beginning with `05` to edit the falls, gorge air and exhaust independently.
+Phase 5 posed the water and exhaust for a still. Inspect the three collections beginning with `05` to edit the falls, gorge air and exhaust independently.
 
 ### Phase 6 · Still for approval
 
@@ -36,10 +36,17 @@ Kept the camera and all mesh placements fixed. Lowered the direct sun, cooled th
 
 The saved compositor applies a subtle Fog Glow to bright lamps and balances the colour of shadows and highlights. The AgX High Contrast look uses +0.11 stops of exposure. Review the handrail against the boiler, passenger silhouettes against the compartment lights and the separation between spray and rock. The grade is part of the source render. The 4K PNG contains no pure black pixels. All 37 pure white pixels fall within the headlamp area.
 
-### Planned work
+### Phase 7 · Running gear
 
-7. Rig the wheelsets, rods and bogies. Check wheel contact and coupler clearance through the curve.
-8. Extend the route to the tunnel and station, then animate and verify the [seven shots](brief.md#proposed-45-second-film).
+After approval of the phase 6 still, the train received a five-second test on the 136 m radius bridge. Frames 1–36 show the crossing. At frame 37 a tracking camera cuts to the driving wheels and follows them through frame 120. The exhaust follows the engine with older pulses lagging behind. The waterfall and spray remain static in this mechanical test.
+
+In Blender, select `Railway | travel in metres` in `03 | Mountain express`. Its `distance` property has two linear keys. The train advances 3.45 m/s at 24 fps. Each wheel rotates by the distance divided by its radius. The opposing cranks are a quarter turn apart. Fixed-length connecting rods move the pistons along horizontal slide bars. The vehicle bodies span chords of the circle and the bogies follow their local tangents.
+
+The first clearance check found 39 mm of overlap between conservative end envelopes. Increased spacing and shortened the tender buffers. The [mechanical verifier](../../scripts/last-train-through-the-mountains/verify_motion.py) checks all 120 frames, including both sides of the running gear, the 27 wheelsets and the five drawbars. The closest projected end gap is 20 mm. The largest tread-centre offset is 10.41 mm. This is a geometric check of the test curve, not a collision simulation.
+
+### Next · Phase 8
+
+Extend the route to the tunnel and station. Recalculate bogie orientation and coupling clearance where the curvature changes. Animate the water and exhaust and verify the [seven shots](brief.md#proposed-45-second-film) at playback speed before rendering the full film.
 
 ## Build with Docker
 
@@ -49,9 +56,7 @@ Use the [WSL2 and Docker setup](../../docker/README.md#headless-blender-in-wsl2)
 .\build.ps1 last-train-through-the-mountains
 ```
 
-The builder creates `scenes/last-train-through-the-mountains/last-train-through-the-mountains-generated.blend`. Move previous generated outputs aside before rebuilding. All geometry and materials are procedural. The steam and spray use static noise volumes.
-
-In Blender, expand `03 | Mountain express` and select a vehicle's parent empty to move the entire assembly. The six vehicles have 27 separate wheelsets. All reach rail height in the still. The largest lateral offset between a tread centre and the curved rail centre is 59 mm. The builder poses the wheelsets and rods for the still. Recheck their alignment and clearance throughout the curve when rigging.
+The builder creates `scenes/last-train-through-the-mountains/last-train-through-the-mountains-generated.blend`. Move previous generated outputs aside before rebuilding. All geometry and materials are procedural. The saved rig uses native Blender drivers and needs no Python callbacks at playback.
 
 ## Render the source
 
@@ -61,6 +66,21 @@ To render the generated project and verify its matching `-generated.png` in the 
 .\render.ps1 last-train-through-the-mountains -Format Still
 .\verify.ps1 last-train-through-the-mountains -Format Still
 ```
+
+To check the rig and render a silent 640 × 360 H.264 study at eight Cycles samples per frame, run the following from the repository root. The [study renderer](../../scripts/last-train-through-the-mountains/render_study.py) changes resolution only in memory. The shared video verifier expects 1080p, so use the [study verifier](../../scripts/last-train-through-the-mountains/verify_study.py) for this export. Start with an unused review folder.
+
+```powershell
+$scene = 'last-train-through-the-mountains'
+$base = "scenes/$scene/$scene-generated"
+$review = "renders/$scene/$scene-generated"
+wsl.exe -d Ubuntu-24.04 -- docker compose run --rm -T blender "$base.blend" --python "scripts/$scene/verify_motion.py"
+wsl.exe -d Ubuntu-24.04 -- docker compose run --rm -T gpu "$base.blend" --python "scripts/$scene/render_study.py"
+New-Item -ItemType Directory -Force $review
+wsl.exe -d Ubuntu-24.04 --exec docker compose run --rm -T --entrypoint ffmpeg post -v error -n -i "$base.mp4" "$review/review-%03d.png"
+wsl.exe -d Ubuntu-24.04 -- docker compose run --rm -T blender "$base.blend" --python "scripts/$scene/verify_study.py"
+```
+
+Git ignores local MP4 files. The decoded PNGs go under `renders/` for inspection. The verifier compares the first decoded frame with the 4K still reduced to the study resolution.
 
 The 3840 × 2160 still uses Cycles on a Quadro RTX 4000 with CUDA. Phase 6 raises the sample limit from 40 to 64, lowers the adaptive threshold from 0.045 to 0.035 and runs the compositor on the CPU. Timings include Docker startup. Design and scripting time was not tracked.
 
@@ -75,6 +95,8 @@ The 3840 × 2160 still uses Cycles on a Quadro RTX 4000 with CUDA. Phase 6 raise
 | Lighting and 4K review | 10.31 s | 1,108.93 s |
 
 ## Post-processing
+
+For an optional grade of the existing local study, run `.\postprocess.ps1 last-train-through-the-mountains -Profile Cinematic` from the repository root. The input is `scenes/last-train-through-the-mountains/last-train-through-the-mountains.mp4` and the export is `renders/last-train-through-the-mountains/last-train-through-the-mountains-cinematic.mp4`. Use `-Source Generated` to process the generated study instead.
 
 Use the [Docker FFmpeg service](../../docker/README.md#png-sequences-and-post-processing) to make a 1080p copy of the existing still without rebuilding. The original stays unchanged.
 
