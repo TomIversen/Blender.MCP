@@ -23,7 +23,7 @@ r.image_settings.color_mode = 'RGB'
 r.image_settings.color_depth = '8'
 r.image_settings.compression = 12
 args = sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
-out = Path(bpy.data.filepath).parents[1]/'phase-8.6'
+out = Path(__file__).resolve().parents[2]/'renders'/Path(__file__).parent.name/'phase-8.6'
 folder = out/('test' if args else 'frames')
 folder.mkdir(parents=True,exist_ok=True)
 r.filepath = str(folder/'train-')

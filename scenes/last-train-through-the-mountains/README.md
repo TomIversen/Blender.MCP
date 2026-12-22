@@ -90,7 +90,15 @@ Read `storyboard.png` in the same folder from left to right, one row per shot. T
 
 The opening required a river surface under the viaduct. The bridge move exposed gaps below the old banks and foreground trees across the engine. Extended the valley floor and shortened trees along the sightlines. A short platform opposite the station keeps the train moving to screen right. A review of the final lift showed part of the roof at the edge, so the final camera aims slightly lower.
 
-The [camera checks](../../scripts/last-train-through-the-mountains/check_cameras.py) verify all 1,080 frames after reopening the file. They test the six cuts, direction, framing, reference pose and stationary camera from frame 1056 onward. The largest camera step within a shot was 0.534 m and the largest turn was 0.0148 radians. Phase 8.6 will test the complete edit at playback speed.
+The [camera checks](../../scripts/last-train-through-the-mountains/check_cameras.py) verify all 1,080 frames after reopening the file. They test the six cuts, direction, framing, reference pose and stationary camera from frame 1056 onward. The largest camera step within a shot was 0.534 m and the largest turn was 0.0148 radians. Phase 8.6 tests the complete edit at playback speed.
+
+### Phase 8.6 · Full playback test
+
+Open `renders/last-train-through-the-mountains/phase-8.6/preview.mp4` locally for the complete silent edit. The seven shots run for 45 seconds at 24 fps. The phase 8.5 project was rendered unchanged. The preview uses a lower resolution and fewer samples than the final film. Check the motion of the steam and the fine foliage for shimmer, especially at Skardli.
+
+FFprobe counted 1,080 H.264 frames at 512 × 288. The decoded frames showed no exact repeats within shots. Mean absolute RGB error against the render sequence was 2.69 levels out of 255 and 2.39 at frame 577. The local `cuts.png` pairs the last and first frames at each of the six cuts. The bottom row shows frames 1056 and 1080 during the hold on the empty track.
+
+Real-time FFmpeg decoding completed without errors or black intervals. The only near-static interval detected was 44.125–44.667 s, inside the intentional final hold.
 
 ## Build with Docker
 
@@ -112,7 +120,7 @@ wsl.exe -d Ubuntu-24.04 -- docker compose run --rm -T blender --python scripts/l
 
 ### Phase 8.6 · Full preview
 
-Use the saved phase 8.5 edit for the first complete playback test. The [preview renderer](../../scripts/last-train-through-the-mountains/render_preview.py) reads the 45-second timeline and sets 512 × 288, four Cycles samples, two bounces and a volume step rate of two in memory. The saved project keeps its original settings. The commands below use the archived project. For a fresh build use the generated project from the previous section and copy it to the same archive path with the previous run moved aside.
+Use the saved phase 8.5 edit for the first complete playback test. The [preview renderer](../../scripts/last-train-through-the-mountains/render_preview.py) reads the 45-second timeline and sets 512 × 288, four Cycles samples, two bounces and a volume step rate of two in memory. The saved project keeps its original settings. The commands below use the archived project. For a fresh build use the generated project from the previous section in place of the archived input and move the previous review folder aside.
 
 ```powershell
 wsl.exe -d Ubuntu-24.04 -- docker compose run --rm -T -v ./renders:/workspace/renders gpu renders/last-train-through-the-mountains/phase-8.5/film.blend --python scripts/last-train-through-the-mountains/render_preview.py
@@ -209,6 +217,9 @@ The 3840 × 2160 still uses Cycles on a Quadro RTX 4000 with CUDA. Phase 6 raise
 | Phases 8.2–8.3 tunnel and station, eight inspection frames | 12.79 s | 103.48 s |
 | Phase 8.4 weather and 60 inspection frames | 12.74 s | 767.19 s |
 | Phase 8.5 seven shots and 24 inspection frames | 13.04 s | 312.82 s |
+| Phase 8.6 full preview, 1,080 frames | Same phase 8.5 project | 12,927.82 s |
+
+The preview render took 3 h 35 min 28 s including Docker startup, excluding encoding and verification. A five-frame timing pass took 62.93 s before the full run. After the first frame, the sampled bridge, driving wheels, portal and station frames took 13.15, 11.38, 10.40 and 12.61 s respectively. These measurements apply to preview settings only.
 
 The phase 8.4 render time excludes H.264 encoding. Decoded frames differed from the PNGs by a mean absolute 2.17 RGB levels for the bridge and 2.05 for the portal on a 0–255 scale. The first visible pulse outside the tunnel appears at frame 295. Cylinder emission was checked numerically across the timeline. Neither excerpt includes the wheel close-up.
 
