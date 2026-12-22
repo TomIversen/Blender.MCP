@@ -80,7 +80,7 @@ wsl.exe -d Ubuntu-24.04 --exec docker compose run --rm -T --entrypoint ffmpeg po
 wsl.exe -d Ubuntu-24.04 -- docker compose run --rm -T blender "$base.blend" --python "scripts/$scene/verify_study.py"
 ```
 
-Git ignores local MP4 files. The decoded PNGs go under `renders/` for inspection. The verifier compares the first decoded frame with the 4K still reduced to the study resolution.
+Git ignores local MP4 files. The decoded PNGs go under `renders/` for inspection. The first decoded frame differed from the downscaled 4K still by a mean absolute 6.88 levels per RGB channel on a 0–255 scale. Frames 36 and 37 show the camera cut. Frames 46, 55, 79 and 120 show the rods at different points in the stroke.
 
 The 3840 × 2160 still uses Cycles on a Quadro RTX 4000 with CUDA. Phase 6 raises the sample limit from 40 to 64, lowers the adaptive threshold from 0.045 to 0.035 and runs the compositor on the CPU. Timings include Docker startup. Design and scripting time was not tracked.
 
@@ -93,6 +93,8 @@ The 3840 × 2160 still uses Cycles on a Quadro RTX 4000 with CUDA. Phase 6 raise
 | Engine, tender and coaches | 10.16 s | 416.79 s |
 | Water, steam and atmosphere | 10.38 s | 557.03 s |
 | Lighting and 4K review | 10.31 s | 1,108.93 s |
+| Running gear and revised 4K still | 10.38 s | 1,254.50 s |
+| Five-second motion study | Same project | 1,187.87 s |
 
 ## Post-processing
 

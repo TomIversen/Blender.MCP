@@ -6,11 +6,7 @@ Blender.MCP is a collection of reproducible Blender scenes, from miniature diora
 
 ## In review
 
-[The Last Train Through the Mountains](scenes/last-train-through-the-mountains/README.md) follows a steam train across an autumn gorge. [Blender project](scenes/last-train-through-the-mountains/last-train-through-the-mountains.blend) · [4K still](scenes/last-train-through-the-mountains/last-train-through-the-mountains.png)
-
-## In review
-
-[The Last Train Through the Mountains](scenes/last-train-through-the-mountains/README.md) follows a steam train across an autumn gorge. [Blender project](scenes/last-train-through-the-mountains/last-train-through-the-mountains.blend) · [4K still](scenes/last-train-through-the-mountains/last-train-through-the-mountains.png)
+[The Last Train Through the Mountains](scenes/last-train-through-the-mountains/README.md) follows a steam train across an autumn gorge. [Blender project](scenes/last-train-through-the-mountains/last-train-through-the-mountains.blend) · [4K still](scenes/last-train-through-the-mountains/last-train-through-the-mountains.png) · [Local motion study](scenes/last-train-through-the-mountains/last-train-through-the-mountains.mp4)
 
 ## Finished scenes
 
