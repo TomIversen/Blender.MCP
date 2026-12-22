@@ -15,7 +15,7 @@ configure_device(s,'CUDA')
 r.resolution_x,r.resolution_y,r.resolution_percentage = 512,288,100
 r.use_persistent_data = True
 s.cycles.samples = 4
-s.cycles.use_denoising = True
+s.cycles.use_denoising = '--raw' not in sys.argv
 s.cycles.volume_step_rate = 2
 s.cycles.max_bounces = 2
 r.image_settings.file_format = 'PNG'
@@ -25,6 +25,10 @@ r.image_settings.compression = 12
 args = sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
 out = Path(__file__).resolve().parents[2]/'renders'/Path(__file__).parent.name/'phase-8.6'
 folder = out/('test' if args else 'frames')
+if '--raw' in args:
+    args.remove('--raw')
+    assert args, 'Specify the test frames after --raw'
+    folder = out/'raw'
 folder.mkdir(parents=True,exist_ok=True)
 r.filepath = str(folder/'train-')
 r.use_overwrite = False

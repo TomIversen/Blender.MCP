@@ -100,6 +100,12 @@ FFprobe counted 1,080 H.264 frames at 512 × 288. The decoded frames showed no e
 
 Real-time FFmpeg decoding completed without errors or black intervals. The only near-static interval detected was 44.125–44.667 s, inside the intentional final hold.
 
+### Phase 8.7 · Delivery render
+
+The full-route project disables Cycles render and viewport denoising. It keeps a fixed sampling seed, uses ray marching for volumes and limits indirect outliers to 3.0. Neither the 4K still nor the film uses temporal filtering. Natural grain remains visible in fog, shadows and foliage. The saved project opens at frame 577 with a 64-sample limit, four bounces and an adaptive threshold of 0.035.
+
+The local `phase-8.6/stabilized/` experiment used motion-compensated averaging on preview PNGs. Its scripts and output are separate from delivery. To reproduce the unfiltered four-sample comparison on the phase 8.5 archive, append `-- --raw 576 577 578 579 580` to the preview render command.
+
 ## Build with Docker
 
 Use the [WSL2 and Docker setup](../../docker/README.md#headless-blender-in-wsl2) with Blender 5.2.6 LTS. From the repository root run
@@ -117,6 +123,23 @@ wsl.exe -d Ubuntu-24.04 -- docker compose run --rm -T blender --python scripts/l
 ```
 
 ## Render the source
+
+### Phase 8.7 · Final render commands
+
+Build once with the command above. From the repository root use the [delivery runner](../../scripts/last-train-through-the-mountains/deliver.ps1) for the final render. The shared video preset forces denoising and eight samples. The [delivery renderer](../../scripts/last-train-through-the-mountains/render_delivery.py) retains the project settings and only halves the resolution for video.
+
+```powershell
+$scene = 'last-train-through-the-mountains'
+$file = "scenes/$scene/$scene-generated.blend"
+wsl.exe -d Ubuntu-24.04 -- docker compose run --rm -T blender $file --python "scripts/$scene/verify_motion.py"
+.\scripts\last-train-through-the-mountains\deliver.ps1
+```
+
+The runner reads the saved generated project and writes its matching `-generated.png` (3840 × 2160) and `-generated.mp4` (1920 × 1080, 24 fps). The intermediate sequence is `renders/last-train-through-the-mountains/phase-8.7/frames/train-0001.png` through `train-1080.png`. The first measured Full HD bridge frame took 180.14 s in Blender. Frame 577 is reused by the full run.
+
+For an interrupted render, leave the project unchanged and rerun the delivery command. A project digest prevents mixing different builds. The renderer checks PNG dimensions and the end marker before skipping existing frames. Move an incomplete image or partial movie aside before retrying. `renders/last-train-through-the-mountains/phase-8.7/times.txt` records the completed ranges. Use a fresh output directory for a revised build.
+
+The Docker FFmpeg service encodes H.264 at CRF 16. After FFprobe checks the stream, the runner calls the shared scene verifier and [delivery comparison](../../scripts/last-train-through-the-mountains/verify_delivery.py). The comparison uses 22 decoded frames, including both sides of each cut and the 4K still downscaled to match frame 577. To repeat the checks on an existing generated export, run the delivery command with `-VerifyOnly`.
 
 ### Phase 8.6 · Full preview
 

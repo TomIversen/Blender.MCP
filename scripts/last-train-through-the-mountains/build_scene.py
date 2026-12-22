@@ -22,7 +22,15 @@ s.cycles.samples = 64
 s.cycles.adaptive_threshold = .035
 s.cycles.max_bounces = 4
 s.cycles.volume_bounces = 1
-s.cycles.use_denoising = True
+s.cycles.use_denoising = not full_route
+if full_route:
+    # Keep the sampling pattern fixed between frames. Neither output uses
+    # a denoiser or temporal averaging.
+    s.cycles.use_preview_denoising = False
+    s.cycles.use_animated_seed = False
+    s.cycles.volume_biased = True
+    s.cycles.sample_clamp_indirect = 3.0
+    s['delivery_phase'] = '8.7'
 s.render.resolution_x, s.render.resolution_y = 3840, 2160
 s.render.resolution_percentage = 100
 s.render.fps = 24
