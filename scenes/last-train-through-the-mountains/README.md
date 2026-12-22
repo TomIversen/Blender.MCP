@@ -46,11 +46,51 @@ The first clearance check found 39 mm of overlap between conservative end envelo
 
 ### Phase 8.1 · Mountain route
 
-The local working copy is `renders/last-train-through-the-mountains/phase-8.1/route.blend`. The published files above still show phase 7. Open the working copy at frame 577 for the crossing or jump to frame 1 and play the 45-second timeline at 24 fps. A temporary survey camera follows the train outside frames 481–672. The [seven film shots](brief.md#proposed-45-second-film) come later.
+The phase 8.1 archive is `renders/last-train-through-the-mountains/phase-8.1/route.blend`. The published files above still show phase 7. Open the working copy at frame 577 for the crossing or jump to frame 1 and play the 45-second timeline at 24 fps. A temporary survey camera follows the train outside frames 481–672. The [seven film shots](brief.md#proposed-45-second-film) come later.
 
-The [route module](../../scripts/last-train-through-the-mountains/mountain_line.py) extends the track to 590 m. The train travels at 10.5 m/s from the western cutting across the 136 m radius viaduct, along a level station approach and into a 148 m radius curve. Three arrow markers locate the future portal, platform and rock spur at −115.6, +98 and +137 m from midspan. The next step is the tunnel in phase 8.2. The platform area is bare and the exhaust follows the engine provisionally.
+The [route module](../../scripts/last-train-through-the-mountains/mountain_line.py) extends the track to 590 m. The train travels at 10.5 m/s from the western cutting across the 136 m radius viaduct, along a level station approach and into a 148 m radius curve. Three arrow markers locate the future portal, platform and rock spur at −115.6, +98 and +137 m from midspan. In this version the platform area is bare and the exhaust follows the engine provisionally.
 
 The builder samples the body and bogie chords separately and stores linear keys for each frame. The single trailing axle uses the track tangent. Rotating the connecting rod's local axes preserved small movements near its rest angle. After reopening the saved file, the verifier checked all 1,080 frames. Peak offsets were 10.389 mm at the tread centres, 0.018 mm at the rods and 0.034 mm at the drawbars. The minimum projected end gap was 20.15 mm. The nearest sampled vegetation vertex was 2.014 m from the track centre. The [clearance check](../../scripts/last-train-through-the-mountains/check_line.py) samples mesh vertices within train height and does not test every triangle for contact.
+
+### Phase 8.2 · Tunnel
+
+The [wayside builder](../../scripts/last-train-through-the-mountains/wayside.py) adds a 224 m dark lining, 29 arch stones, a projecting keystone and a fictional 1908 date plate. Two spotlights parented to the locomotive sweep the rail heads. Inspect frames 230 and 271 inside the bore and 300 as the engine emerges. Each provisional steam volume becomes visible when its centre clears the mouth. Keeping the volume scale above zero avoids a failed OpenVDB render. The first review showed bare banks, so the final pass added rock ledges and small trees.
+
+### Phase 8.3 · Skardli
+
+Open the combined local working copy at `renders/last-train-through-the-mountains/phase-8.3/wayside.blend`. The phase 7 files above and the phase 8.1 working copy remain available. The latest build opens on the bridge at frame 577. Inspect the fictional halt from the valley at frames 730 and 790, then from the platform at 843 and 926. The train passes without stopping. The red timber building has a slate roof, a lit canopy, a ticket office signboard bearing the station name, benches and luggage. A second pass reduced the window brightness and filled the hillside behind the roof with birches and spruce.
+
+After reopening the file, the verifier checked the rig, active cameras and first exhaust pulse across 1,080 frames. The closest sampled vertices on the platform and tunnel lining were 1.945 m and 2.602 m from the track centre within the height of the train. The minimum projected gap between vehicle ends was 20.15 mm. These are geometry checks. The cameras are still for inspection. The following pass adds motion to the water and exhaust.
+
+### Phase 8.4 · Water, spray, steam and mist
+
+Open `renders/last-train-through-the-mountains/phase-8.4/weather.blend` at frame 577. This local review includes the route, tunnel and station from the previous passes. The published 4K still and five-second study above remain the phase 7 pair.
+
+The [weather module](../../scripts/last-train-through-the-mountains/weather_motion.py) gives each ribbon and foam layer a flight-time coordinate. Shifting the surface noise along this coordinate makes the pattern accelerate below the sill. Geometry Nodes move 9,536 spray streaks with gravity, crosswind and forward drag. A shared launch time keeps the four corners of each streak together. Slower noise motion in the valley mist and faster motion in the spray keep the two volumes distinct. This is procedural animation without a fluid cache.
+
+The locomotive releases a new volume every three frames after the chimney clears the tunnel. Each of 32 volumes expands, rises and loses density over four seconds. Birth positions follow the track. The older volumes drift behind the train. A first timing test exposed a mismatch between the position and density keys. They now use the same frame numbers and hold the last invisible pose before reuse. The cylinder drain puffs follow the two crank angles during the planned wheel shot.
+
+The [weather checks](../../scripts/last-train-through-the-mountains/check_weather.py) run with the mechanical verifier. They follow the position and density of each pulse at every frame, test the cylinder emission interval and sample the evaluated droplet trajectory, mist motion and shader drivers. This archive uses temporary cameras.
+
+### Phase 8.5 · Seven shots
+
+The latest local edit is `renders/last-train-through-the-mountains/phase-8.5/film.blend`. It opens at the approved crossing on frame 577. Jump to frame 1 and switch to camera view to play all seven shots. The [camera builder](../../scripts/last-train-through-the-mountains/film_cameras.py) binds a camera to each cut marker and stores the motion as linear keys. The train, weather and running gear use one continuous timeline. The [shot plan](brief.md#proposed-45-second-film) runs for 45 s at 24 fps.
+
+Read `storyboard.png` in the same folder from left to right, one row per shot. The three columns show the first frame, a selected interior frame and the last frame.
+
+| Frames | Lens | Camera movement | Middle image |
+| --- | ---: | --- | ---: |
+| 1–144 | 30 mm | Rise from the river mist past the piers and pan toward the western portal. | 80 |
+| 145–288 | 44 mm | Ease to a stop as the lamps emerge from the bore. | 260 |
+| 289–480 | 38 mm | Pull away from the track as the locomotive clears the tunnel. | 355 |
+| 481–672 | 42 mm | Track the viaduct and pass through the original camera transform at 24 s. | 577 |
+| 673–816 | 32 mm | Move low beside the crank pins and slide forward toward the cylinders. | 798 |
+| 817–960 | 32 mm | Watch from the valley platform, keeping the name board in view. | 875 |
+| 961–1080 | 39 mm | Rise above the last coach and hold on the empty curve. | 1015 |
+
+The opening required a river surface under the viaduct. The bridge move exposed gaps below the old banks and foreground trees across the engine. Extended the valley floor and shortened trees along the sightlines. A short platform opposite the station keeps the train moving to screen right. A review of the final lift showed part of the roof at the edge, so the final camera aims slightly lower.
+
+The [camera checks](../../scripts/last-train-through-the-mountains/check_cameras.py) verify all 1,080 frames after reopening the file. They test the six cuts, direction, framing, reference pose and stationary camera from frame 1056 onward. The largest camera step within a shot was 0.534 m and the largest turn was 0.0148 radians. Phase 8.6 will test the complete edit at playback speed.
 
 ## Build with Docker
 
@@ -62,13 +102,64 @@ Use the [WSL2 and Docker setup](../../docker/README.md#headless-blender-in-wsl2)
 
 The builder creates `scenes/last-train-through-the-mountains/last-train-through-the-mountains-generated.blend`. Move previous generated outputs aside before rebuilding. All geometry and materials are procedural. The saved rig uses native Blender drivers and needs no Python callbacks at playback.
 
-The default build now produces the 1,080-frame route. To reproduce the approved 120-frame study instead, start with the same generated filename free and run
+The default build produces the 1,080-frame route with seven cameras, the tunnel, station and animated weather. To reproduce the approved 120-frame study instead, start with the same generated filename free and run
 
 ```powershell
 wsl.exe -d Ubuntu-24.04 -- docker compose run --rm -T blender --python scripts/last-train-through-the-mountains/build_scene.py -- --study
 ```
 
 ## Render the source
+
+### Phase 8.6 · Full preview
+
+Use the saved phase 8.5 edit for the first complete playback test. The [preview renderer](../../scripts/last-train-through-the-mountains/render_preview.py) reads the 45-second timeline and sets 512 × 288, four Cycles samples, two bounces and a volume step rate of two in memory. The saved project keeps its original settings. The commands below use the archived project. For a fresh build use the generated project from the previous section and copy it to the same archive path with the previous run moved aside.
+
+```powershell
+wsl.exe -d Ubuntu-24.04 -- docker compose run --rm -T -v ./renders:/workspace/renders gpu renders/last-train-through-the-mountains/phase-8.5/film.blend --python scripts/last-train-through-the-mountains/render_preview.py
+wsl.exe -d Ubuntu-24.04 --exec docker compose run --rm -T --entrypoint ffmpeg post -v error -n -framerate 24 -start_number 1 -i renders/last-train-through-the-mountains/phase-8.6/frames/train-%04d.png -frames:v 1080 -an -c:v libx264 -crf 15 -pix_fmt yuv420p -movflags +faststart renders/last-train-through-the-mountains/phase-8.6/preview.mp4
+New-Item -ItemType Directory -Force renders/last-train-through-the-mountains/phase-8.6/decoded
+wsl.exe -d Ubuntu-24.04 --exec docker compose run --rm -T --entrypoint ffmpeg post -v error -n -i renders/last-train-through-the-mountains/phase-8.6/preview.mp4 -start_number 1 renders/last-train-through-the-mountains/phase-8.6/decoded/train-%04d.png
+wsl.exe -d Ubuntu-24.04 -- docker compose run --rm -T blender --python scripts/last-train-through-the-mountains/verify_preview.py
+```
+
+PNG sequences are stored locally under `renders/last-train-through-the-mountains/phase-8.6/frames/`. To resume the same project and settings, repeat the render command. Existing complete frames are skipped. Move any incomplete PNG out of the directory before resuming. Start with an unused output folder when changing the source or settings. The [preview verifier](../../scripts/last-train-through-the-mountains/verify_preview.py) compares each decoded frame against its source and reports changes within shots and across cuts.
+
+### Camera and effects tests
+
+For phase 8.5, run the verifier and [shot review](../../scripts/last-train-through-the-mountains/review_shots.py) from the repository root with no previous `shot-*.png` files in the scene directory. The renderer writes 24 PNGs beside the generated project using five Cycles samples on CUDA at 576 × 324. Pass frame numbers after `--` for a subset. The full review includes both sides of every cut and three extra checks at 420, 750 and 1056.
+
+```powershell
+$scene = 'last-train-through-the-mountains'
+$file = "scenes/$scene/$scene-generated.blend"
+wsl.exe -d Ubuntu-24.04 -- docker compose run --rm -T blender $file --python "scripts/$scene/verify_motion.py"
+wsl.exe -d Ubuntu-24.04 -- docker compose run --rm -T gpu $file --python "scripts/$scene/review_shots.py"
+New-Item -ItemType Directory -Force "renders/$scene/phase-8.5"
+wsl.exe -d Ubuntu-24.04 --exec docker compose run --rm -T --entrypoint ffmpeg post -v error -n -pattern_type glob -i "scenes/last-train-through-the-mountains/shot-*.png" -vf "select='not(eq(n,8)+eq(n,14)+eq(n,22))',tile=3x7:padding=6:margin=6:color=0x14171c" -frames:v 1 -update 1 renders/last-train-through-the-mountains/phase-8.5/storyboard.png
+```
+
+After checking the sheet, archive the generated file as `film.blend` and the PNGs beside it. Use an unused destination for repeat reviews. Older review commands below sample the active cameras in their input file. Use the archived project from the relevant phase for its original angles.
+
+For phase 8.4, start with an empty `scenes/last-train-through-the-mountains/weather-review/` directory or let the [review renderer](../../scripts/last-train-through-the-mountains/review_weather.py) create it. It skips existing PNGs. Use a fresh directory after any change to the project. The [exporter](../../scripts/last-train-through-the-mountains/export_weather.ps1) writes native-rate H.264 excerpts and decoded frames under `renders/last-train-through-the-mountains/phase-8.4/` and refuses to overwrite either clip. The [comparison](../../scripts/last-train-through-the-mountains/verify_weather_clips.py) reads the original and decoded frames before archiving.
+
+```powershell
+$scene = 'last-train-through-the-mountains'
+$file = "scenes/$scene/$scene-generated.blend"
+wsl.exe -d Ubuntu-24.04 -- docker compose run --rm -T blender $file --python "scripts/$scene/verify_motion.py"
+wsl.exe -d Ubuntu-24.04 -- docker compose run --rm -T gpu $file --python "scripts/$scene/review_weather.py"
+.\scripts\last-train-through-the-mountains\export_weather.ps1
+wsl.exe -d Ubuntu-24.04 -- docker compose run --rm -T blender --python "scripts/$scene/verify_weather_clips.py"
+```
+
+Review `portal.mp4` (289–312) and `bridge.mp4` (565–600). Each uses 576 × 324, 24 fps and four Cycles samples on CUDA. The low sample count can introduce shimmer. Archive the generated project as `weather.blend` and move the source PNG folder beside the clips after checking them.
+
+For phases 8.2 and 8.3, run the verifier and [wayside review](../../scripts/last-train-through-the-mountains/review_wayside.py) on the default build. The eight 960 × 540 PNGs use eight Cycles samples on CUDA. Each file is named `wayside-####.png` beside the generated project. Archive the files under an unused local folder in `renders/last-train-through-the-mountains/` before repeating the review.
+
+```powershell
+$scene = 'last-train-through-the-mountains'
+$file = "scenes/$scene/$scene-generated.blend"
+wsl.exe -d Ubuntu-24.04 -- docker compose run --rm -T blender $file --python "scripts/$scene/verify_motion.py"
+wsl.exe -d Ubuntu-24.04 -- docker compose run --rm -T gpu $file --python "scripts/$scene/review_wayside.py"
+```
 
 For phase 8.1, check the saved route and render six 768 × 432 inspection frames with five Cycles samples on CUDA. The [review script](../../scripts/last-train-through-the-mountains/review_route.py) writes `route-0001.png`, `route-0316.png`, `route-0577.png`, `route-0827.png`, `route-0965.png` and `route-1080.png` beside the generated file. Move these local previews and the working copy to an unused folder under `renders/` after inspection.
 
@@ -115,6 +206,11 @@ The 3840 × 2160 still uses Cycles on a Quadro RTX 4000 with CUDA. Phase 6 raise
 | Running gear and revised 4K still | 10.38 s | 1,254.50 s |
 | Five-second motion study | Same project | 1,187.87 s |
 | Phase 8.1 route and six inspection frames | 14.08 s | 80.97 s |
+| Phases 8.2–8.3 tunnel and station, eight inspection frames | 12.79 s | 103.48 s |
+| Phase 8.4 weather and 60 inspection frames | 12.74 s | 767.19 s |
+| Phase 8.5 seven shots and 24 inspection frames | 13.04 s | 312.82 s |
+
+The phase 8.4 render time excludes H.264 encoding. Decoded frames differed from the PNGs by a mean absolute 2.17 RGB levels for the bridge and 2.05 for the portal on a 0–255 scale. The first visible pulse outside the tunnel appears at frame 295. Cylinder emission was checked numerically across the timeline. Neither excerpt includes the wheel close-up.
 
 ## Post-processing
 

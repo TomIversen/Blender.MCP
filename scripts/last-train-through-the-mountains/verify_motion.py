@@ -3,6 +3,8 @@ import sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import check_line
+import check_cameras
+import check_weather
 import mountain_line as line
 from math import hypot, sin, cos, atan2, pi
 import bpy
@@ -24,12 +26,32 @@ assert s.frame_end in (120,1080)
 car = vehicles[0]
 max_offset = pin_error = link_error = 0
 min_gap = 10
+wayside = 'Skardli halt' in ' '.join(c.name for c in s.collection.children)
+weather = check_weather.Weather(s) if s.get('effects_phase') else None
+edit = check_cameras.Edit(s) if s.get('cut_version') else None
 if route:
     check_line.corridor(s)
+    if wayside:
+        assert len([o for o in s.objects if o.name.startswith('Rail beam') and o.parent==car])==2
+        assert bpy.data.objects['Sooted bore and keyed arch']
+        assert bpy.data.objects['Granite platform and oak decking']
 for f in range(1,s.frame_end+1):
     s.frame_set(f)
     if route:
-        assert s.camera.name == ("Valley overlook" if 481<=f<673 else "Route survey"), (f,s.camera.name)
+        view = "Valley overlook" if 481<=f<673 else "Route survey"
+        if wayside:
+            if f<340:
+                view = 'Portal approach' if f<289 else 'Out of the mountain'
+            if 730<=f<961:
+                view = 'Skardli from the valley' if f<817 else 'Platform edge'
+            if weather:
+                weather.check(f)
+            else:
+                assert bpy.data.objects['Steam pulse 00'].hide_render == (line.offset(f)+8.34<=line.PORTAL)
+        if edit:
+            edit.check(s,f,vehicles)
+        else:
+            assert s.camera.name == view, (f,s.camera.name)
     else:
         assert s.camera.name.startswith('Valley' if f<37 else 'Running gear')
     distance = line.offset(f) if route else (f-1)*3.45/24

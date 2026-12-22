@@ -57,24 +57,30 @@ def pin(body,x):
     return u+x*cos(a),v+x*sin(a)
 
 
-def bake(ob, channels, rows):
+def bake(ob, channels, rows, frames=None, holds=()):
     """Write ordinary linear F-curves, keeping the rig portable without callbacks."""
-    action = bpy.data.actions.new(ob.name+' | route')
-    ob.animation_data_create().action = action
-    slot = action.slots.new('OBJECT',ob.name)
-    ob.animation_data.action_slot = slot
-    bag = action.layers.new('Route').strips.new(type='KEYFRAME').channelbags.new(slot)
+    if frames is None:
+        frames = range(1,len(rows)+1)
+    anim = ob.animation_data_create()
+    if anim.action:
+        bag = anim.action.layers[0].strips[0].channelbags[0]
+    else:
+        action = bpy.data.actions.new(ob.name+' | route')
+        anim.action = action
+        slot = action.slots.new(ob.id_type,ob.name)
+        anim.action_slot = slot
+        bag = action.layers.new('Route').strips.new(type='KEYFRAME').channelbags.new(slot)
     for (path,idx),values in zip(channels,zip(*rows)):
         fc = bag.fcurves.new(data_path=path,index=idx)
         keys = fc.keyframe_points
         keys.add(len(rows))
-        keys.foreach_set('co',[n for k,v in enumerate(values,1) for n in (k,v)])
+        keys.foreach_set('co',[n for k,v in zip(frames,values) for n in (k,v)])
         for key in keys:
-            key.interpolation = 'LINEAR'
+            key.interpolation = 'CONSTANT' if key.co.x in holds else 'LINEAR'
         fc.update()
 
 
-def travel(scene,vehicles,plumes):
+def travel(scene,vehicles):
     # Sample every output frame, including the transition between radii.
     distances = [offset(f) for f in range(1,scene.frame_end+1)]
     transforms = [('location',0),('location',1),('rotation_euler',2)]
@@ -107,39 +113,6 @@ def travel(scene,vehicles,plumes):
             dy = (v-y)*cos(a)-(u-x)*sin(a)
             samples.append((atan2(-dy,-dx)+3.141592653589793,hypot(dx,dy)/bar['length']))
         bake(bar,[('rotation_euler',2),('scale',0)],samples)
-
-    # Keep the chimney aligned for route previews. Phase 8.4 replaces these
-    # transported poses with the time-dependent exhaust.
-    for plume in plumes:
-        x,y,z = plume.location
-        positions = []
-        for d in distances:
-            u,v,a = pose(x+d)
-            px,py,pa = pose(x)
-            dx,dy = x-px,y-py
-            positions.append((u+dx*cos(a-pa)-dy*sin(a-pa),
-                              v+dx*sin(a-pa)+dy*cos(a-pa)))
-        bake(plume,transforms[:2],positions)
-    # Inspection view for the unfinished shots. Keep the approved bridge angle.
-    survey = bpy.data.objects.new('Route survey',bpy.data.cameras.new('Survey lens'))
-    scene.collection.objects.link(survey)
-    survey.data.lens = 40
-    survey.data.clip_end = 1500
-    views = []
-    for d in distances:
-        eye = Vector(point(d+17,-33,37))
-        dx,dy,dz = Vector(point(d-5,0,1))-eye
-        views.append((*eye,atan2(hypot(dx,dy),-dz),atan2(dy,dx)-1.57079632679))
-    bake(survey,[('location',i) for i in range(3)]+[('rotation_euler',0),('rotation_euler',2)],views)
-    scene.timeline_markers.clear()
-    for f,name in [(1,'River'),(145,'Tunnel'),(289,'Portal exit'),(481,'Bridge'),
-                   (HERO,'Approved frame'),(673,'Drivers'),(817,'Station'),(961,'Rock spur')]:
-        marker = scene.timeline_markers.new(name,frame=f)
-        if f in (1,673):
-            marker.camera = survey
-        if f==481:
-            marker.camera = bpy.data.objects['Valley overlook']
-    scene.frame_set(HERO)
 
 
 def terrain(b):
@@ -185,7 +158,9 @@ def terrain(b):
         for _ in range(int((hi-lo)*6)):
             d = rng.uniform(lo,hi)
             y = rng.choice((-1,1))*rng.uniform(6.8,51)
-            if 71<d<122 and 0<y<24:
+            if (71<d<122 and 0<y<24) or (84<d<115 and -29<y<0):
+                continue
+            if (PORTAL-2<d<PORTAL+32 and -14<y<10) or (d<PORTAL and abs(y)<9):
                 continue
             h = rng.uniform(3,12)
             x1,y1,z1 = point(d,y,land(d,y))
@@ -197,11 +172,32 @@ def terrain(b):
         for _ in range(162):
             d = center+rng.uniform(-17,17)
             y = side*rng.uniform(6.3,21)
+            if center==PORTAL and d>center-1 and abs(y)<10:
+                continue
             z = land(d,y)
             h = rng.uniform(2,6)*(1-abs(d-center)/23)
             r = rng.uniform(1.2,3.1)
             b.rod(point(d,y,z-5),point(d+.61,y,z+h),r,b.rock,7,r*.69)
         b.weathered_surface('Gneiss outcrop')
+    # Broken ledges and small birches along the damp mouth of the cutting.
+    b.g = b.Parts()
+    for side in (-1,1):
+        for _ in range(310):
+            d = PORTAL+rng.uniform(.8,22)
+            y = rng.uniform(3.4,10)*side
+            if side<0 and -y<3.7+.29*(d-PORTAL):
+                continue
+            z = land(d,y)
+            r = rng.uniform(.22,1.2)*min(1,(abs(y)-2.5)/2)
+            b.rod(point(d,y,z-1.8*r),point(d+.3*r,y-.36*side*r,z+r*rng.uniform(.28,1.28)),
+                  r,b.rock,7,r*.74)
+            if rng.random()<.27:
+                b.plant(*point(d,y,z+.08),rng.uniform(.68,3.3))
+    b.weathered_surface('Portal scree')
+    for _ in range(112):
+        d = rng.uniform(73,122)
+        y = rng.uniform(16.8,24) if abs(d-PLATFORM)<9 else rng.uniform(9.6,24)
+        b.plant(*point(d,y,land(d,y)),rng.uniform(3.1,12.5))
     for d,name in ((PORTAL,'Portal threshold'),(PLATFORM,'Station midpoint'),(SPUR,'Exit spur')):
         marker = b.obj(name,None)
         marker.location = point(d,0,.3)

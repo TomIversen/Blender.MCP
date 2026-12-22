@@ -8,6 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import mountain_line as line
+import weather_motion as effects
 
 # The original five-second study remains available for comparison.
 full_route = '--study' not in sys.argv
@@ -1371,6 +1372,8 @@ g.finish('Split rock sill', .037)
 
 g = Parts()
 droplets = Parts()
+launches = []
+spray_tones = [m.copy() for m in foam[1:]] if full_route else foam[1:]
 for left,right,speed,spread in channels:
     for j in range(int((right-left)*39)):
         x = draw(left,right)
@@ -1410,10 +1413,19 @@ for left,right,speed,spread in channels:
             py -= draw(.09,.68)*t
             r = draw(.005,.024)
             length = draw(.043,.162)*t
+            if full_route and j%2:
+                flow.choice(spray_tones)
+                continue
+            if full_route:
+                # Keep corners together and let Geometry Nodes advance each streak.
+                launches.append((round(drift+dx/max(t,.8),2),round(-velocity-.34,2),round(t*4/3.57,3)))
+                px,py,pz = x,y-.13,h
             droplets.add([(px-r,py,pz),(px,py,pz+length),
                           (px+r,py,pz),(px+dx*.012,py,pz-length)],
-                         [(0,1,2,3)],flow.choice(foam[1:]))
-g.finish('Five braided falls')
+                         [(0,1,2,3)],flow.choice(spray_tones))
+jets = g.finish('Five braided falls')
+if full_route:
+    effects.flow_coordinates(jets,2,.027,-1,foam)
 
 # Fine foam in the core softens the contrast between individual jets.
 sheet = mat('Churned water behind the spray',(.33,.465,.54),1.7,0,.18)
@@ -1444,8 +1456,11 @@ for left,right,speed,spread in channels:
             fan = (.16*time+.35*time*time)*(u-.5)
             return (px+fan+.055*sin(19*time+layer),py+.18*fb(x,time*4),pz)
         surface(136,13,core,sheet)
-g.finish('Aerated cores')
-droplets.finish('Airborne droplets')
+cores = g.finish('Aerated cores')
+drops = droplets.finish('Airborne droplets')
+if full_route:
+    effects.flow_coordinates(cores,13,.023,0,[sheet])
+    effects.droplets(drops,launches)
 
 
 def cloud(name, color, density, scale, detail, threshold, anisotropy=.14):
@@ -1540,7 +1555,7 @@ group('05c | Exhaust')
 flow.seed(246)
 # Place successive exhaust pulses by age. Fresh steam rises vertically
 # before the slipstream trails it back above the tender and coaches.
-for i in range(22):
+for i in ([] if full_route else range(22)):
     age = (i/21)**1.32
     trail = 42*age**1.65
     lift = 5.12*(1-exp(-6.1*age))
@@ -1566,8 +1581,14 @@ for plume in ([] if full_route else col.objects):
 s.frame_set(1)
 if full_route:
     # The shared mesh helpers use the builder's current Parts accumulator.
-    line.travel(s, vehicles, list(col.objects))
+    line.travel(s, vehicles)
+    effects.atmosphere(sys.modules[__name__])
+    effects.exhaust(sys.modules[__name__])
     line.terrain(sys.modules[__name__])
+    import wayside
+    wayside.build(sys.modules[__name__])
+    import film_cameras
+    film_cameras.build(sys.modules[__name__])
 path=Path(__file__).resolve().parents[2]/'scenes'/Path(__file__).parent.name
 target=path/(path.name+'-generated.blend')
 assert bpy.app.version[:3]==(5,2,6) and not target.exists()

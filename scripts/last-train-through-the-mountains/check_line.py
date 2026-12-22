@@ -29,7 +29,7 @@ def corridor(scene):
     cache = {}
     nearest = {}
     for obj in scene.objects:
-        if obj.type!='MESH' or not obj.users_collection[0].name.startswith(('04','06')):
+        if obj.type!='MESH' or not obj.users_collection[0].name.startswith(('04','06','07','08')):
             continue
         x,y,z = obj.location
         category = obj.name.split('.')[0]
