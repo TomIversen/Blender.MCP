@@ -11,8 +11,8 @@ pick = random.choice
 bpy.ops.wm.read_factory_settings(use_empty=True)
 s = bpy.context.scene
 s.render.engine = 'CYCLES'
-s.cycles.samples = 40
-s.cycles.adaptive_threshold = .045
+s.cycles.samples = 64
+s.cycles.adaptive_threshold = .035
 s.cycles.max_bounces = 4
 s.cycles.volume_bounces = 1
 s.cycles.use_denoising = True
@@ -25,7 +25,7 @@ s.world = bpy.data.worlds.new('Evening skylight')
 s.world.color = (.36,.46,.63)
 s.world.use_nodes=True
 bg=s.world.node_tree.nodes.get('Background')
-bg.inputs[0].default_value=(.26,.39,.62,1)
+bg.inputs[0].default_value=(.196,.342,.585,1)
 bg.inputs[1].default_value=.68
 
 def group(name):
@@ -45,10 +45,64 @@ cam.rotation_euler = (Vector((0,0,-.7))-cam.location).to_track_quat('-Z','Y').to
 cam.data.lens = 42
 s.camera = cam
 sun = obj('Last sunlight',bpy.data.lights.new('Amber','SUN'))
-sun.data.energy = 5.5
+sun.data.energy = 4.2
 sun.data.color = (1,.61,.29)
 sun.data.angle = .055
 sun.rotation_euler = Vector((-.52,.88,-.51)).to_track_quat('-Z','Y').to_euler()
+
+# Phase 6. Keep the established lens and camera position. Large sources
+# stand in for a break in the clouds and the open sky across the gorge.
+def light_bank(name, position, aim, width, height, watts, color, scatter):
+    lamp = obj(name, bpy.data.lights.new(name, 'AREA'))
+    lamp.location = position
+    lamp.rotation_euler = (Vector(aim)-lamp.location).to_track_quat('-Z','Y').to_euler()
+    lamp.data.shape = 'RECTANGLE'
+    lamp.data.size = width
+    lamp.data.size_y = height
+    lamp.data.energy = watts
+    lamp.data.color = color
+    lamp.data.volume_factor = scatter
+    return lamp
+
+
+rim = light_bank('Sun break | backlight', (-4,12,14), (0,0,3), 23,5,2440,
+           (1,.51,.205), .41)
+rim.data.specular_factor = .58
+light_bank('Sky | boiler reflection', (6,-10,9), (3,0,2.5), 15,3,775,
+           (.56,.76,1), .035)
+s.view_settings.look = 'AgX - High Contrast'
+s.view_settings.exposure = .11
+s.render.compositor_device = 'CPU'
+
+
+def finish_still():
+    """Grade scene-linear light before the AgX display transform."""
+    tree = bpy.data.node_groups.new('Valley | dusk finish','CompositorNodeTree')
+    s.compositing_node_group = tree
+    tree.interface.new_socket(name='Image', in_out='OUTPUT', socket_type='NodeSocketColor')
+    source = tree.nodes.new('CompositorNodeRLayers')
+    source.location = (-640,0)
+    glow = tree.nodes.new('CompositorNodeGlare')
+    glow.location = (-380,0)
+    glow.label = 'Bloom on the lanterns'
+    for key,value in [('Type','Fog Glow'),('Quality','High'),('Size',.34),
+                      ('Threshold',1.65),('Smoothness',.34),('Strength',.29)]:
+        glow.inputs[key].default_value = value
+    grade = tree.nodes.new('CompositorNodeColorBalance')
+    grade.location = (-80,0)
+    grade.label = 'Blue shadows and amber highlights'
+    for socket in grade.inputs:
+        if socket.type == 'RGBA' and socket.name == 'Lift':
+            socket.default_value = (.991,.998,1.008,1)
+        if socket.type == 'RGBA' and socket.name == 'Gain':
+            socket.default_value = (1.031,1.009,.982,1)
+    out = tree.nodes.new('NodeGroupOutput')
+    out.location = (290,0)
+    for a,b in ((source,glow),(glow,grade),(grade,out)):
+        tree.links.new(a.outputs['Image'],b.inputs['Image'])
+
+
+finish_still()
 
 def mat(name,c,grain=0,metal=0,glow=0):
     m = bpy.data.materials.new(name)
@@ -407,7 +461,7 @@ light = mat('Paraffin lamps', (1,.61,.24), 0,0,12)
 linen = mat('Pleated shades', (.31,.115,.041), 12,0,.63)
 velvet = mat('Green moquette', (.018,.043,.036), 8)
 lamps = [mat('Amber compartment', (1,.395,.119), 0,0,k)
-         for k in (.016,.30,.87,1.54,2.46)]
+         for k in (.016,.30,.81,1.39,2.15)]
 skin = mat('Lamplit profile', (.19,.079,.038), 0,0,.23)
 coats = [mat('Wool coat', c) for c in ((.036,.023,.015),(.06,.02,.014),(.012,.02,.031))]
 black.node_tree.nodes.get('Principled BSDF').inputs['Coat Weight'].default_value = .42

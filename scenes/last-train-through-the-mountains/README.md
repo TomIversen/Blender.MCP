@@ -6,11 +6,11 @@ A coal-fired locomotive pulls claret coaches across a curved granite viaduct at 
 
 [Blender project](last-train-through-the-mountains.blend) · [4K still](last-train-through-the-mountains.png) · [Builder](../../scripts/last-train-through-the-mountains/build_scene.py)
 
-The train is posed for one frame for visual review. The [scene brief](brief.md) describes the next round of detail work and the proposed 45-second film.
+The train is posed for one frame for visual review. The [scene brief](brief.md) describes the composition and the proposed 45-second film.
 
 ## Scene development
 
-All passes use the same 42 mm camera and evening light. Compare the cliff beside the waterfall, the trees at the left abutment and the stone courses above the nearest arch.
+All passes use the same 42 mm camera. The lighting changes in phase 6. Compare the cliff beside the waterfall, the trees at the left abutment and the stone courses above the nearest arch.
 
 | Phase | Work and review |
 | --- | --- |
@@ -30,9 +30,14 @@ The steam rises in 22 overlapping pulses. Older pulses spread out and thin above
 
 The water and exhaust are static poses for this frame. The film will need continuous changes in the flow and plume over time. Inspect the three collections beginning with `05` to edit the falls, gorge air and exhaust independently.
 
+### Phase 6 · Still for approval
+
+Kept the camera and all mesh placements fixed. Lowered the direct sun, cooled the skylight and added two broad area lights. The warm light behind the train catches the steam and boiler trim. The cooler light in front brings out the dark paint and wheel rims. The first test gave the cab roof a strong reflection, so the final pass reduced the backlight and its specular contribution.
+
+The saved compositor applies a subtle Fog Glow to bright lamps and balances the colour of shadows and highlights. The AgX High Contrast look uses +0.11 stops of exposure. Review the handrail against the boiler, passenger silhouettes against the compartment lights and the separation between spray and rock. The grade is part of the source render. The 4K PNG contains no pure black pixels. All 37 pure white pixels fall within the headlamp area.
+
 ### Planned work
 
-6. Review the 4K still before animation.
 7. Rig the wheelsets, rods and bogies. Check wheel contact and coupler clearance through the curve.
 8. Extend the route to the tunnel and station, then animate and verify the [seven shots](brief.md#proposed-45-second-film).
 
@@ -57,7 +62,7 @@ To render the generated project and verify its matching `-generated.png` in the 
 .\verify.ps1 last-train-through-the-mountains -Format Still
 ```
 
-The 3840 × 2160 still uses Cycles on a Quadro RTX 4000 with CUDA and a 40-sample limit. The current gorge has tapered outcrops, folded rock layers, mineral flecks and dark runoff streaks. Timings include Docker startup. Design and scripting time was not tracked.
+The 3840 × 2160 still uses Cycles on a Quadro RTX 4000 with CUDA. Phase 6 raises the sample limit from 40 to 64, lowers the adaptive threshold from 0.045 to 0.035 and runs the compositor on the CPU. Timings include Docker startup. Design and scripting time was not tracked.
 
 | Pass | Build | Render |
 | --- | ---: | ---: |
@@ -67,6 +72,7 @@ The 3840 × 2160 still uses Cycles on a Quadro RTX 4000 with CUDA and a 40-sampl
 | Viaduct and track | 9.82 s | 511.59 s |
 | Engine, tender and coaches | 10.16 s | 416.79 s |
 | Water, steam and atmosphere | 10.38 s | 557.03 s |
+| Lighting and 4K review | 10.31 s | 1,108.93 s |
 
 ## Post-processing
 
