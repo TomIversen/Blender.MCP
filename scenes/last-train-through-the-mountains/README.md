@@ -44,9 +44,13 @@ In Blender, select `Railway | travel in metres` in `03 | Mountain express`. Its 
 
 The first clearance check found 39 mm of overlap between conservative end envelopes. Increased spacing and shortened the tender buffers. The [mechanical verifier](../../scripts/last-train-through-the-mountains/verify_motion.py) checks all 120 frames, including both sides of the running gear, the 27 wheelsets and the five drawbars. The closest projected end gap is 20 mm. The largest tread-centre offset is 10.41 mm. This is a geometric check of the test curve, not a collision simulation.
 
-### Next · Phase 8
+### Phase 8.1 · Mountain route
 
-Extend the route to the tunnel and station. Recalculate bogie orientation and coupling clearance where the curvature changes. Animate the water and exhaust and verify the [seven shots](brief.md#proposed-45-second-film) at playback speed before rendering the full film.
+The local working copy is `renders/last-train-through-the-mountains/phase-8.1/route.blend`. The published files above still show phase 7. Open the working copy at frame 577 for the crossing or jump to frame 1 and play the 45-second timeline at 24 fps. A temporary survey camera follows the train outside frames 481–672. The [seven film shots](brief.md#proposed-45-second-film) come later.
+
+The [route module](../../scripts/last-train-through-the-mountains/mountain_line.py) extends the track to 590 m. The train travels at 10.5 m/s from the western cutting across the 136 m radius viaduct, along a level station approach and into a 148 m radius curve. Three arrow markers locate the future portal, platform and rock spur at −115.6, +98 and +137 m from midspan. The next step is the tunnel in phase 8.2. The platform area is bare and the exhaust follows the engine provisionally.
+
+The builder samples the body and bogie chords separately and stores linear keys for each frame. The single trailing axle uses the track tangent. Rotating the connecting rod's local axes preserved small movements near its rest angle. After reopening the saved file, the verifier checked all 1,080 frames. Peak offsets were 10.389 mm at the tread centres, 0.018 mm at the rods and 0.034 mm at the drawbars. The minimum projected end gap was 20.15 mm. The nearest sampled vegetation vertex was 2.014 m from the track centre. The [clearance check](../../scripts/last-train-through-the-mountains/check_line.py) samples mesh vertices within train height and does not test every triangle for contact.
 
 ## Build with Docker
 
@@ -58,7 +62,22 @@ Use the [WSL2 and Docker setup](../../docker/README.md#headless-blender-in-wsl2)
 
 The builder creates `scenes/last-train-through-the-mountains/last-train-through-the-mountains-generated.blend`. Move previous generated outputs aside before rebuilding. All geometry and materials are procedural. The saved rig uses native Blender drivers and needs no Python callbacks at playback.
 
+The default build now produces the 1,080-frame route. To reproduce the approved 120-frame study instead, start with the same generated filename free and run
+
+```powershell
+wsl.exe -d Ubuntu-24.04 -- docker compose run --rm -T blender --python scripts/last-train-through-the-mountains/build_scene.py -- --study
+```
+
 ## Render the source
+
+For phase 8.1, check the saved route and render six 768 × 432 inspection frames with five Cycles samples on CUDA. The [review script](../../scripts/last-train-through-the-mountains/review_route.py) writes `route-0001.png`, `route-0316.png`, `route-0577.png`, `route-0827.png`, `route-0965.png` and `route-1080.png` beside the generated file. Move these local previews and the working copy to an unused folder under `renders/` after inspection.
+
+```powershell
+$scene = 'last-train-through-the-mountains'
+$file = "scenes/$scene/$scene-generated.blend"
+wsl.exe -d Ubuntu-24.04 -- docker compose run --rm -T blender $file --python "scripts/$scene/verify_motion.py"
+wsl.exe -d Ubuntu-24.04 -- docker compose run --rm -T gpu $file --python "scripts/$scene/review_route.py"
+```
 
 To render the generated project and verify its matching `-generated.png` in the same directory, run
 
@@ -67,7 +86,7 @@ To render the generated project and verify its matching `-generated.png` in the 
 .\verify.ps1 last-train-through-the-mountains -Format Still
 ```
 
-To check the rig and render a silent 640 × 360 H.264 study at eight Cycles samples per frame, run the following from the repository root. The [study renderer](../../scripts/last-train-through-the-mountains/render_study.py) changes resolution only in memory. The shared video verifier expects 1080p, so use the [study verifier](../../scripts/last-train-through-the-mountains/verify_study.py) for this export. Start with an unused review folder.
+For the `--study` build only, use these commands to render the silent 640 × 360 H.264 study at eight Cycles samples per frame. The [study renderer](../../scripts/last-train-through-the-mountains/render_study.py) changes resolution only in memory. The shared video verifier expects 1080p, so use the [study verifier](../../scripts/last-train-through-the-mountains/verify_study.py) for this export. Start with an unused review folder.
 
 ```powershell
 $scene = 'last-train-through-the-mountains'
@@ -95,6 +114,7 @@ The 3840 × 2160 still uses Cycles on a Quadro RTX 4000 with CUDA. Phase 6 raise
 | Lighting and 4K review | 10.31 s | 1,108.93 s |
 | Running gear and revised 4K still | 10.38 s | 1,254.50 s |
 | Five-second motion study | Same project | 1,187.87 s |
+| Phase 8.1 route and six inspection frames | 14.08 s | 80.97 s |
 
 ## Post-processing
 

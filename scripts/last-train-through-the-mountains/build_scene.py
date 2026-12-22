@@ -1,10 +1,16 @@
 """Autumn on the mountain line. Distances in metres."""
 import bpy
+import sys
 import random
 from math import sin, cos, pi, sqrt, atan2, exp
 from mathutils import Vector, noise
 from pathlib import Path
 
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import mountain_line as line
+
+# The original five-second study remains available for comparison.
+full_route = '--study' not in sys.argv
 random.seed(1709)
 U = random.uniform
 pick = random.choice
@@ -180,6 +186,8 @@ def rod(a,b,r,m,n=10,end=None):
           [(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)],m)
 
 def arc(x,y,z):
+    if full_route:
+        return line.point(x,y,z)
     return ((136-y)*sin(x/136),136-(136-y)*cos(x/136),z)
 
 def bend():
@@ -386,7 +394,7 @@ bend()
 g.finish('Scuppers, cornice walk and wrought iron guard', .005)
 
 g = Parts()
-for i in range(-107,106):
+for i in (range(-539,397) if full_route else range(-107,106)):
     x = i*.63
     box(x,0,-.208,.258,2.65,.166,wood)
     for side in (-1,1):
@@ -398,7 +406,7 @@ for i in range(-107,106):
 bend()
 g.finish('Oak sleepers, tie plates and spikes', .004)
 g = Parts()
-for i in range(-136,134):
+for i in (range(2*line.START,2*line.END) if full_route else range(-136,134)):
     for side in (-1,1):
         y = side*.752
         # 1.435 m between the gauge faces. The wheel contact plane is z=0.
@@ -410,7 +418,7 @@ g.finish('Flat bottom rails with burnished heads')
 
 gravel = [mat('Ballast %d'%i,(c,c*.95,c*.875)) for i,c in enumerate((.049,.083,.119,.17))]
 g = Parts()
-for i in range(-67,67):
+for i in (range(line.START,line.END) if full_route else range(-67,67)):
     box(i+.5,0,-.195,1,3.41,.115,gravel[1])
 bend()
 g.finish('Ballast foundation')
@@ -436,13 +444,13 @@ for variant in range(5):
                   [((k+1)%5,k,6) for k in range(5)], detail.choice(gravel))
     bend()
     patches.append(g.finish('Crushed granite %02d'%variant))
-for i in range(-54,53):
+for i in (range(-270,199) if full_route else range(-54,53)):
     if i in range(5):
         patch = patches[i]
     else:
         patch = obj('Crushed granite', detail.choice(patches).data)
     patch.location = arc(i*1.26,0,0)
-    patch.rotation_euler.z = i*1.26/136
+    patch.rotation_euler.z = line.pose(i*1.26)[2] if full_route else i*1.26/136
 
 group('03 | Mountain express')
 # Independent stream for fittings. Preserve the original coal and passenger
@@ -492,14 +500,14 @@ glass = glazing()
 
 # Phase 7: one distance channel for the entire circular test section.
 RADIUS = 136.0
-SPEED = 3.45
-s.frame_end = 120
+SPEED = line.SPEED if full_route else 3.45
+s.frame_end = 1080 if full_route else 120
 motion = obj('Railway | travel in metres', None)
 motion.empty_display_type = 'CIRCLE'
 motion.empty_display_size = .4
 vehicles = []
 for frame in (1, s.frame_end):
-    motion['distance'] = (frame-1)*SPEED/s.render.fps
+    motion['distance'] = (frame-(line.HERO if full_route else 1))*SPEED/s.render.fps
     motion.keyframe_insert(data_path='["distance"]', frame=frame)
 for curve in motion.animation_data.action.layers[0].strips[0].channelbags[0].fcurves:
     for key in curve.keyframe_points:
@@ -521,6 +529,8 @@ def driven(ob, path, index, expression):
 def follow_arc(ob, distance, inset=0):
     # Radial shift places the coach centre on the chord joining its bogies.
     ob['station'] = distance
+    if full_route:
+        return
     angle = f'(({distance}+d)/136)'
     driven(ob,'location',0,f'{RADIUS-inset}*sin({angle})')
     driven(ob,'location',1,f'136-{RADIUS-inset}*cos({angle})')
@@ -683,12 +693,18 @@ for side in (-1,1):
     rod((-.68,side*1.11,.465),(-.68,side*1.261,.465),.14,oil,24)
     rod((-.68,side*1.26,.465),(-.68,side*1.283,.465),.073,steel,8)
     main = component('Main connecting rod',.005,(-.68,side*1.181,.465))
+    # Keep small rod movements away from Blender's near-zero rotation cutoff.
+    rest = atan2(.375,wrist+.68)
+    if full_route:
+        from mathutils import Matrix
+        main.data.transform(Matrix.Rotation(-pi/2,4,'Y'))
+        rest += pi/2
     for link in (coupling,main):
         link['side'] = side
         driven(link,'location',0,xpin)
         driven(link,'location',2,zpin)
     driven(main,'rotation_euler',1,
-           f'{atan2(.375,wrist+.68)}-{tilt}')
+           f'{rest}-{tilt}')
     box(wrist,side*1.177,.84,.301,.185,.17,oil)
     rod((wrist,side*1.18,.84),(4.11,side*1.18,.84),.054,chrome)
     rod((wrist,y,.84),(wrist,side*1.29,.84),.054,brass,8)
@@ -1169,8 +1185,12 @@ def weathered_surface(name):
 def ground(x,y):
     bank = min(1.18*abs(x+.63*min(y,0))-42,-.45)
     cut = y-x*x/275
-    return (bank - max(0,y-10)*.37 + .46*max(cut,0) + .10*max(-cut,0)
+    height = (bank - max(0,y-10)*.37 + .46*max(cut,0) + .10*max(-cut,0)
             + fb(x*.075,y*.07)*3.2 - 2.1 + fb(x*.38,y*.37)*.62)
+    if full_route and x < -58:
+        across = (y-16.17)*cos(67/136)+(x+64.31)*sin(67/136)
+        height = min(height,-.4+max(0,abs(across)-3))
+    return height
 
 
 g = Parts()
@@ -1192,7 +1212,8 @@ def cliff(x,z):
     # Fold the exposed beds, with small fractured edges following the dip.
     bed = z - .29*x + fb(x*.11,z*.12)*.69
     folds = abs(fb(joint*.076,bed*.58))*.56 + fb(x*.71,z*.74)*.19
-    return (52 + fb(x*.048,z*.025)*5 + fb(x*.24,z*.056)*1.4
+    retreat = max(0,-x-89)*.9 if full_route else 0
+    return (52 + retreat + fb(x*.048,z*.025)*5 + fb(x*.24,z*.056)*1.4
             + max(0,z-12)*.36 + lip*(shelves*.72+folds-1.08))
 
 
@@ -1221,6 +1242,8 @@ for j in range(3):
     def ridge(a,b):
         x=a*1.6-460
         y=94+88*j+b*1.6
+        if full_route:
+            y += max(0,min(160,(abs(x)-58)*2.8))
         return x,y,-12+sin(b*pi/100)*(49+j*23+32*fb(x*.018,y*.015)+abs(x+100)*.14)
     surface(101,430,ridge,mat('High peaks',(.17,.19,.235),.09))
     weathered_surface('Distant ridge')
@@ -1534,13 +1557,17 @@ for i in range(22):
              (r*.78,r*.53,r*.64),draw(-.71,.71))
 
 # Delay the drift of older exhaust behind the moving chimney.
-for plume in col.objects:
+for plume in ([] if full_route else col.objects):
     x,y,z = plume.location
     lag = min(1,max(0,(8.34-x)/42))
     driven(plume,'location',0,f'{x}+d*{1-.62*lag}')
     driven(plume,'location',1,f'{y}+d*({x}+d*.5)/136')
     driven(plume,'location',2,f'{z}+{.16*min(1,lag*12)}*sin(1.4*d+{lag*8})')
 s.frame_set(1)
+if full_route:
+    # The shared mesh helpers use the builder's current Parts accumulator.
+    line.travel(s, vehicles, list(col.objects))
+    line.terrain(sys.modules[__name__])
 path=Path(__file__).resolve().parents[2]/'scenes'/Path(__file__).parent.name
 target=path/(path.name+'-generated.blend')
 assert bpy.app.version[:3]==(5,2,6) and not target.exists()

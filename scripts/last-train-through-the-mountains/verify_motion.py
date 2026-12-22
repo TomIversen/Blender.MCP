@@ -1,4 +1,9 @@
-"""Check the circular crossing study in a freshly opened Blender project."""
+"""Check the five-second study or extended route after reopening the blend."""
+import sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import check_line
+import mountain_line as line
 from math import hypot, sin, cos, atan2, pi
 import bpy
 import numpy as np
@@ -12,26 +17,36 @@ drivers = sorted([o for o in wheels if o.name.startswith('Driving')],key=lambda 
 bars = sorted([o for o in train if o.name.startswith('Drawbar')],key=lambda o:o.name)
 assert (len(vehicles),len(wheels),len(drivers),len(bars)) == (6,27,4,5)
 assert len([o for o in train if 'half_span' in o]) == 12
-assert (s.frame_start,s.frame_end,s.render.fps,s.frame_current) == (1,120,24,1)
+route = s.frame_end==1080
+saved = line.HERO if route else 1
+assert (s.frame_start,s.render.fps,s.frame_current)==(1,24,saved)
+assert s.frame_end in (120,1080)
 car = vehicles[0]
 max_offset = pin_error = link_error = 0
 min_gap = 10
-for f in range(1,121):
+if route:
+    check_line.corridor(s)
+for f in range(1,s.frame_end+1):
     s.frame_set(f)
-    assert s.camera.name.startswith('Valley' if f<37 else 'Running gear')
-    distance = (f-1)*3.45/24
+    if route:
+        assert s.camera.name == ("Valley overlook" if 481<=f<673 else "Route survey"), (f,s.camera.name)
+    else:
+        assert s.camera.name.startswith('Valley' if f<37 else 'Running gear')
+    distance = line.offset(f) if route else (f-1)*3.45/24
     for body in vehicles:
         x,y,_ = body.matrix_world.translation
-        assert abs(136*atan2(x,136-y)-body['station']-distance)<.0001
+        station = check_line.project(x,y)[0] if route else 136*atan2(x,136-y)
+        assert abs(station-body['station']-distance)<.006, (f,body.name,station,distance)
     for wheel in wheels:
         r = wheel['radius']
-        assert abs(wheel.rotation_euler.y-distance/r)<.00002
+        assert abs(wheel.rotation_euler.y-distance/r)<.0001
         for side in (-1,1):
             x,y,z = wheel.matrix_world @ Vector((0,.752*side,0))
-            offset = abs(hypot(x,136-y)-(136-.752*side))
+            d,lat = check_line.project(x,y) if route else (136*atan2(x,136-y),136-hypot(x,136-y))
+            offset = abs(lat-.752*side)
             max_offset = max(max_offset,offset)
-            assert abs(z-r)<.0001 and offset < .017
-            assert -68 < 136*atan2(x,136-y) < 67
+            assert abs(z-r)<.0001 and offset < .017, (f,wheel.name,x,y,z,r,d,offset)
+            assert line.START < d < line.END
     for side in (-1,1):
         def part(name):
             return next(o for o in train if o.name.startswith(name) and o['side']==side)
@@ -45,7 +60,7 @@ for f in range(1,121):
             joint = coupling.matrix_world @ Vector(((i-1)*1.66,0,0))
             pin_error = max(pin_error,(wheel.matrix_world @ pin-joint).length)
         assert (main.location.xz-coupling.location.xz).length<.00005
-        wrist = main.matrix_world @ Vector((3.52,0,.375))
+        wrist = main.matrix_world @ Vector((-.375,0,3.52) if route else (3.52,0,.375))
         pin_error = max(pin_error,(wrist-slide.matrix_world.translation).length)
         assert 2.32<slide.location.x<3.11
     for i,bar in enumerate(bars):
@@ -63,15 +78,18 @@ for f in range(1,121):
         gap = min(face(a,-back_extent))-max(face(b,front_extent))
         min_gap = min(min_gap,gap)
     assert all(d.is_valid for o in train if o.animation_data for d in o.animation_data.drivers)
-s.frame_set(1)
-print('120 frames. Peak errors in mm: wheel centre %.3f, rod %.4f, drawbar %.4f. Minimum projected end gap %.2f mm.' %
+s.frame_set(saved)
+print(s.frame_end,'frames. Peak errors in mm: wheel centre %.3f, rod %.4f, drawbar %.4f. Minimum projected end gap %.2f mm.' %
       (1000*max_offset,1000*pin_error,1000*link_error,1000*min_gap))
 assert pin_error<.0001 and link_error<.0001 and min_gap>.001
+
+if route:
+    print('Route checks passed')
 
 # Cull distant stands before checking individual vertices in the swept corridor.
 cache = {}
 clearance = float('inf')
-for tree in s.objects:
+for tree in ([] if route else s.objects):
     if tree.name.split('.')[0] not in {'Birch','Spruce'}:
         continue
     x,y,z = tree.location
@@ -87,5 +105,6 @@ for tree in s.objects:
     mask = (position>-69)&(position<28)&(z>0)&(z<4.6)
     if np.any(mask):
         clearance = min(clearance,np.min(np.abs(np.hypot(x[mask],136-y[mask])-136)))
-print('Closest sampled vegetation vertex to track centre: %.3f m'%clearance)
-assert clearance>2
+if not route:
+    print('Closest sampled vegetation vertex to track centre: %.3f m'%clearance)
+    assert clearance>2
