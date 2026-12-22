@@ -1117,77 +1117,241 @@ for i in range(94):
     z = summit(x)
     plant(x,cliff(x,z),z-.4,U(4,10))
 
-random.seed(7753)
-water=mat('Falling water',(.51,.64,.74),1,0,.24)
-g=Parts()
-for j in range(176):
-    x=pick([U(-4,-3),U(-3,-1.7),U(-1.6,-1.25),U(-.84,-.2)])
-    z=summit(x)
-    offset=U(0,1.4)
-    drift=U(-2,2)
-    w=U(.022,.126)
-    def fall(a,b):
-        t=b/80
-        h=z-53*t*t
-        return (x+a*w+sin(t*12+x)*t*.54+U(-.18,.18)*t+drift*t*t,
-                min(cliff(x,z)-t*10-offset-1.5,cliff(x,h)-.52-offset),h)
-    surface(81,2,fall,water)
-g.finish('Cascade')
+group('05a | Falls and suspended spray')
+# A snapshot of the flow. Distances are in metres and flight times in seconds.
+flow = random.Random(7753)
+draw = flow.uniform
+foam = [mat('Aerated water %02d'%i, c, 3.1, 0, e) for i,(c,e) in enumerate((
+    ((.127,.211,.26),.12), ((.292,.426,.498),.19),
+    ((.47,.59,.64),.29), ((.65,.75,.78),.34),
+    ((.81,.89,.92),.42)))]
+wet = mat('Wet rock at the brink', (.037,.045,.049), 2.3, .18)
+channels = [(-4.65,-4.27,1.65,-.44), (-3.94,-2.57,3.24,-.21),
+            (-2.54,-1.68,2.76,.07), (-1.24,-.37,2.34,.26),
+            (-.16,.27,1.49,.57)]
 
-group('05 | Air and steam')
-def mist(name,density,steam=False):
-    m=bpy.data.materials.new(name)
-    m.use_nodes=True
-    t=m.node_tree
-    t.nodes.clear()
-    new,link=t.nodes.new,t.links.new
-    out=new('ShaderNodeOutputMaterial')
-    v=new('ShaderNodeVolumeScatter')
-    v.location=(-220,0)
-    v.inputs[0].default_value=(.95,.965,1,1) if steam else (.32,.49,.88,1)
-    v.inputs[1].default_value=density
-    link(v.outputs[0],out.inputs['Volume'])
-    if steam:
-        tc=new('ShaderNodeTexCoord')
-        dist=new('ShaderNodeVectorMath')
-        dist.operation='DISTANCE'
-        link(tc.outputs[0],dist.inputs[0])
-        dist.inputs[1].default_value=(.5,.5,.5)
-        n=new('ShaderNodeTexNoise')
-        n.inputs['Scale'].default_value=4
-        link(tc.outputs[0],n.inputs[0])
-        sub=new('ShaderNodeMath')
-        sub.operation='SUBTRACT'
-        link(n.outputs[0],sub.inputs[0])
-        link(dist.outputs[1],sub.inputs[1])
-        ramp=new('ShaderNodeMapRange')
-        ramp.inputs[1].default_value=.225
-        ramp.inputs[2].default_value=.46
-        ramp.inputs[4].default_value=density
-        link(sub.outputs[0],ramp.inputs[0])
-        link(ramp.outputs[0],v.inputs[1])
-        for i,node in enumerate((ramp,sub,n,dist,tc)):
-            node.location=(-500-240*i,0)
+
+def lip(x):
+    return summit(x)+.22+.125*sin(5*x)+.06*sin(12*x)
+
+
+def trajectory(x, y, z, speed, drift, time, seed):
+    drop = 4.905*time*time
+    # Fluctuations are correlated within a stream. Wind carries lighter
+    # spray across the gorge as the jets lose forward speed.
+    breakup = min(1, drop/15)
+    ripple = sin(9*time+seed)+.46*sin(19*time+2*seed)
+    across = drift*time - .094*time*time + .083*ripple*breakup
+    forward = speed*time/(1+.096*time)
+    h = z-drop
+    return (x+across, min(y-forward,cliff(x+across,h)-.19), h)
+
+
+# Anchor the free-falling jets to a shallow upstream reach and a broken sill.
+g = Parts()
+for j in range(47):
+    x = -5.3+j*.13
+    h = lip(x)
+    y = cliff(x,summit(x))
+    rise = .27 if any(a<x<b for a,b,_,_ in channels) else -.19
+    rod((x,y+.65,h-1.84),(x+.09,y-.13,h-rise),.59,wet,7,.3)
+for j in range(44):
+    x = draw(-5.9,1.2)
+    if any(a-.09<x<b+.09 for a,b,_,_ in channels):
+        continue
+    z = lip(x)
+    y = cliff(x,summit(x))
+    rod((x,y+.24,z-1.62),(x+draw(-.22,.22),y-.06,z+draw(0,.39)),
+        draw(.23,.52),rock,7,.18)
+g.finish('Split rock sill', .037)
+
+g = Parts()
+droplets = Parts()
+for left,right,speed,spread in channels:
+    for j in range(int((right-left)*39)):
+        x = draw(left,right)
+        h = lip(x)+draw(-.035,.052)
+        y = cliff(x,summit(x))-draw(.17,.44)
+        velocity = speed*draw(.84,1.18)
+        drift = spread+draw(-.25,.25)
+        width = draw(.021,.078)
+        seed = x*3+draw(-.39,.39)
+        tone = flow.choice([0,1,1,2,2,3,3,4])
+        verts, faces = [], []
+        # The first pair of points lies upstream. The remaining points
+        # sample at equal time intervals, stretching as the flow accelerates.
+        lifetime = draw(2.49,4.09)
+        for k in range(-1,153):
+            t = max(0,k)*.027
+            px,py,pz = trajectory(x,y,h,velocity,drift,t,seed)
+            if k < 0:
+                py = y+3.6
+                pz += .24
+            amplitude = min(.34,.023+t*t*.059)
+            px += draw(-amplitude,amplitude)*.19
+            py += draw(-amplitude,amplitude)*.44
+            w = width*(1+.45*sin(22*t+seed))*draw(.61,1.29)/(1+.55*t)
+            verts.extend(((px-w,py,pz),(px+w,py+.48*w,pz)))
+            if k>=0 and t<lifetime and (t<.8 or draw(0,1)>.145*(t-.8)**2):
+                idx = 2*k
+                faces.append((idx,idx+2,idx+3,idx+1))
+        g.add(verts,faces,foam[tone])
+        # Short streaks separate from the core, with the greatest spread
+        # low in the gorge where the water has broken into spray.
+        for j in range(128):
+            t = draw(.24,3.57)
+            px,py,pz = trajectory(x,y,h,velocity,drift,t,seed)
+            dx = flow.gauss(0,.057+t*t*.135)
+            px += dx
+            py -= draw(.09,.68)*t
+            r = draw(.005,.024)
+            length = draw(.043,.162)*t
+            droplets.add([(px-r,py,pz),(px,py,pz+length),
+                          (px+r,py,pz),(px+dx*.012,py,pz-length)],
+                         [(0,1,2,3)],flow.choice(foam[1:]))
+g.finish('Five braided falls')
+
+# Fine foam in the core softens the contrast between individual jets.
+sheet = mat('Churned water behind the spray',(.33,.465,.54),1.7,0,.18)
+tree = sheet.node_tree
+surface_shader = tree.nodes.get('Principled BSDF')
+transparent = tree.nodes.new('ShaderNodeBsdfTransparent')
+transparent.location = (0,390)
+blend = tree.nodes.new('ShaderNodeMixShader')
+blend.location = (340,200)
+tree.links.new(transparent.outputs[0],blend.inputs[1])
+tree.links.new(surface_shader.outputs[0],blend.inputs[2])
+tree.links.new(tree.nodes.get('Noise Texture').outputs[0],blend.inputs[0])
+output = tree.nodes.get('Material Output')
+output.location = (580,170)
+tree.links.new(blend.outputs[0],output.inputs[0])
+g = Parts()
+for left,right,speed,spread in channels:
+    if right-left<.5:
+        continue
+    for layer in range(2):
+        def core(a,b):
+            time = b*.023
+            u = a/12
+            x = left+(right-left)*u
+            gap = .08*layer+.13
+            y = cliff(x,summit(x))-gap
+            px,py,pz = trajectory(x,y,lip(x),speed*.94,spread,time,x)
+            fan = (.16*time+.35*time*time)*(u-.5)
+            return (px+fan+.055*sin(19*time+layer),py+.18*fb(x,time*4),pz)
+        surface(136,13,core,sheet)
+g.finish('Aerated cores')
+droplets.finish('Airborne droplets')
+
+
+def cloud(name, color, density, scale, detail, threshold, anisotropy=.14):
+    """Taper turbulent density to zero before the edges of each volume."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    tree = m.node_tree
+    tree.nodes.clear()
+    link = tree.links.new
+
+    def node(kind, x, y):
+        n = tree.nodes.new('ShaderNode'+kind)
+        n.location = x,y
+        return n
+
+    tex = node('TexCoord',-1430,100)
+    pos = tex.outputs['Generated']
+    radius = node('VectorMath',-1180,-250)
+    radius.operation = 'DISTANCE'
+    link(pos,radius.inputs[0])
+    radius.inputs[1].default_value = (.5,.5,.5)
+    turbulence = node('TexNoise',-1190,250)
+    link(pos,turbulence.inputs[0])
+    turbulence.inputs['Scale'].default_value = scale
+    turbulence.inputs['Detail'].default_value = detail
+    turbulence.inputs['Roughness'].default_value = .62
+    turbulence.inputs['Distortion'].default_value = .38
+    shape = node('Math',-920,160)
+    shape.operation = 'SUBTRACT'
+    link(turbulence.outputs[0],shape.inputs[0])
+    link(radius.outputs[1],shape.inputs[1])
+    pattern = node('MapRange',-700,180)
+    pattern.interpolation_type = 'SMOOTHERSTEP'
+    link(shape.outputs[0],pattern.inputs[0])
+    pattern.inputs[1].default_value = threshold
+    pattern.inputs[2].default_value = threshold+.34
+    pattern.inputs[4].default_value = density
+    edge = node('MapRange',-700,-190)
+    edge.interpolation_type = 'SMOOTHERSTEP'
+    link(radius.outputs[1],edge.inputs[0])
+    edge.inputs[1].default_value = .315
+    edge.inputs[2].default_value = .494
+    edge.inputs[3].default_value = 1
+    edge.inputs[4].default_value = 0
+    mask = node('Math',-435,100)
+    mask.operation = 'MULTIPLY'
+    link(pattern.outputs[0],mask.inputs[0])
+    link(edge.outputs[0],mask.inputs[1])
+    v = node('VolumeScatter',-220,100)
+    v.inputs['Anisotropy'].default_value = anisotropy
+    v.inputs['Color'].default_value = (*color,1)
+    link(mask.outputs[0],v.inputs['Density'])
+    link(v.outputs[0],node('OutputMaterial',0,100).inputs['Volume'])
     return m
 
-g=Parts()
-box(-70,115,40,550,348,190,mist('Blue distance',.0035))
-g.finish('Evening haze')
-for i in range(28):
-    t=(i/27)**1.6
-    r=.55+t**.68*3.86
-    g=Parts()
-    box(0,0,0,2,2,2,mist('Steam',6.2*exp(-2.65*t),True))
-    o=g.finish('Exhaust')
-    o.location=(8.34-36*t*t,.28+t*U(-1,1),4.57+5.6*sqrt(t)+r*U(-.38,.38))
-    o.scale=(r*1.48,r,r)
-    o.rotation_euler.y=U(-.52,.52)
-for i in range(15):
-    g=Parts()
-    box(0,0,0,2,2,2,mist('Fine spray',.12,True))
-    o=g.finish('Spindrift')
-    o.location=(U(-5,0),U(38,43),U(-28,4))
-    o.scale=(U(2,5),4,U(4,8))
+
+def puff(name, material, center, size, angle=0):
+    global g
+    g = Parts()
+    box(0,0,0,2,2,2,material)
+    ob = g.finish(name)
+    ob.location = center
+    ob.scale = size
+    ob.rotation_euler.y = angle
+    return ob
+
+
+spray = cloud('Backlit spindrift',(.68,.86,1),.39,4.3,4,.118)
+for i in range(11):
+    t = (i+1)/11
+    r = 1.52+t*5.3
+    puff('Frayed margins',spray,(-2+draw(-1.9,1.7),47-t*10,13-41*t),
+         (r,r*.77,4+4*t),draw(-.21,.21))
+group('05b | Cool air below the crossing')
+air = bpy.data.materials.new('Blue distance')
+air.use_nodes = True
+tree = air.node_tree
+tree.nodes.clear()
+out = tree.nodes.new('ShaderNodeOutputMaterial')
+scatter = tree.nodes.new('ShaderNodeVolumeScatter')
+scatter.location = (-220,0)
+scatter.inputs['Color'].default_value = (.33,.50,.86,1)
+scatter.inputs['Density'].default_value = .00285
+tree.links.new(scatter.outputs[0],out.inputs['Volume'])
+puff('Clear upper gorge',air,(-70,115,40),(275,174,95))
+pool = cloud('Cold valley floor',(.37,.61,.94),.059,3,3,.055)
+puff('River inversion',pool,(-12,16,-24),(79,41,21))
+puff('Spray drifting below arches',spray,(-6,32,-25),(18,17,13),.13)
+puff('Mist above the river',pool,(-24,23,-13),(27,19,7),-.09)
+
+group('05c | Exhaust')
+flow.seed(246)
+# Place successive exhaust pulses by age. Fresh steam rises vertically
+# before the slipstream trails it back above the tender and coaches.
+for i in range(22):
+    age = (i/21)**1.32
+    trail = 42*age**1.65
+    lift = 5.12*(1-exp(-6.1*age))
+    x = 8.34-trail
+    y = .29+trail*.055+draw(-.46,.46)*age
+    z = 4.61+lift+(.62*sin(25*age)+.43*sin(11*age))*min(1,age*8)
+    r = .57+4.47*age**.69
+    strength = 6.6*exp(-3.44*age)*(1+.42*cos(2.45*i))
+    vapor = cloud('Exhaust %02d'%i,(.972,.985,1),strength,3.37+age*1.8,5,.183+.058*age,.06)
+    puff('Steam pulse %02d'%i,vapor,(x,y,z),(r*(.92+age*.97),r*.92,r*1.12),
+         draw(-.44,.44))
+    if i in (3,5,7,10,12,15,18,20):
+        puff('Curl in the wake',vapor,(x-r*.53,y-.47*r,z+.599*r),
+             (r*.78,r*.53,r*.64),draw(-.71,.71))
+
 path=Path(__file__).resolve().parents[2]/'scenes'/Path(__file__).parent.name
 target=path/(path.name+'-generated.blend')
 assert bpy.app.version[:3]==(5,2,6) and not target.exists()

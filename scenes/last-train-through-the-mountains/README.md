@@ -22,9 +22,16 @@ All passes use the same 42 mm camera and evening light. Compare the cliff beside
 | 4 · Engine and tender | Gave the fictional engine number 47. Added open spokes and counterweights, separate rods, copper feed pipes, valve wheels, a glazed cab with crew and a riveted tender loaded with broken coal. Used a dry finish on the smokebox and a reflective coating on the boiler. |
 | 4 · Passenger coaches | Replaced flat luminous panels with recessed glazing, seats, curtains and passengers. The first camera test showed mostly dark partitions. Moved the lit surfaces closer to the glass and varied the compartment lighting. Added curved roofs, vents and sprung bogie details. |
 
+### Phase 5 · Water, steam and atmosphere
+
+Five channels cross an uneven rock sill at different speeds. The builder samples the falling water at equal time intervals so the strands stretch as they accelerate. The first test showed a hard lower edge. Varying the breakup distance, adding translucent foam behind the main streams and scattering 19,072 droplet streaks softened the transition into the mist.
+
+The steam rises in 22 overlapping pulses. Older pulses spread out and thin above the coaches. A separate layer of cool mist gathers below the arches. Compare the dark rock between the falls and the headlamps, the plume above the cab and the visibility of the lower piers.
+
+The water and exhaust are static poses for this frame. The film will need continuous changes in the flow and plume over time. Inspect the three collections beginning with `05` to edit the falls, gorge air and exhaust independently.
+
 ### Planned work
 
-5. Refine the waterfall, spray, exhaust and mist.
 6. Review the 4K still before animation.
 7. Rig the wheelsets, rods and bogies. Check wheel contact and coupler clearance through the curve.
 8. Extend the route to the tunnel and station, then animate and verify the [seven shots](brief.md#proposed-45-second-film).
@@ -59,6 +66,7 @@ The 3840 × 2160 still uses Cycles on a Quadro RTX 4000 with CUDA and a 40-sampl
 | Weathered cliffs | 7.90 s | 403.45 s |
 | Viaduct and track | 9.82 s | 511.59 s |
 | Engine, tender and coaches | 10.16 s | 416.79 s |
+| Water, steam and atmosphere | 10.38 s | 557.03 s |
 
 ## Post-processing
 
