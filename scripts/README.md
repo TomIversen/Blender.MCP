@@ -6,13 +6,17 @@ Build any scene with `.\build.ps1 <scene-slug>` in PowerShell. Use the scene fol
 
 ## The Last Train Through the Mountains
 
-The [builder](last-train-through-the-mountains/build_scene.py) builds the [590 m route](last-train-through-the-mountains/mountain_line.py) with 1,080 frames by default. The [tunnel and station](last-train-through-the-mountains/wayside.py) are included. Use the [weather review](last-train-through-the-mountains/review_weather.py) and [clip exporter](last-train-through-the-mountains/export_weather.ps1) to preview the tunnel and bridge at 24 fps. The [camera builder](last-train-through-the-mountains/film_cameras.py) sets up seven shots. For the full-resolution still and film without denoising, use the [delivery runner](last-train-through-the-mountains/deliver.ps1) and [final render commands](../scenes/last-train-through-the-mountains/README.md#phase-87--final-render-commands). Follow the [full preview commands](../scenes/last-train-through-the-mountains/README.md#phase-86--full-preview) to [render](last-train-through-the-mountains/render_preview.py) and [verify](last-train-through-the-mountains/verify_preview.py) all 1,080 frames. Use the [shot review](last-train-through-the-mountains/review_shots.py) for both sides of the cuts and the [wayside review](last-train-through-the-mountains/review_wayside.py) for the earlier location study. Use `--study` for the 120-frame mechanical test in Blender 5.2.6 LTS. Follow the [scene commands](../scenes/last-train-through-the-mountains/README.md#render-the-source) for the [rig checks](last-train-through-the-mountains/verify_motion.py), [640 × 360 study renderer](last-train-through-the-mountains/render_study.py) and [decoded frame comparison](last-train-through-the-mountains/verify_study.py). Run from the repository root with the generated output names free.
+Use Blender 5.2.6 LTS and CUDA for the [45-second film](../scenes/last-train-through-the-mountains/README.md#final-files). The [builder](last-train-through-the-mountains/build_scene.py) assembles the [route](last-train-through-the-mountains/mountain_line.py), [tunnel and station](last-train-through-the-mountains/wayside.py), [weather](last-train-through-the-mountains/weather_motion.py) and [seven cameras](last-train-through-the-mountains/film_cameras.py).
+
+For a fresh build, follow the [output and restart instructions](../scenes/last-train-through-the-mountains/README.md#render-the-source). Run from the repository root with the generated names free.
 
 ```powershell
 .\build.ps1 last-train-through-the-mountains
-.\render.ps1 last-train-through-the-mountains -Format Still
-.\verify.ps1 last-train-through-the-mountains -Format Still
+wsl.exe -d Ubuntu-24.04 -- docker compose run --rm -T blender scenes/last-train-through-the-mountains/last-train-through-the-mountains-generated.blend --python scripts/last-train-through-the-mountains/verify_motion.py
+.\scripts\last-train-through-the-mountains\deliver.ps1
 ```
+
+The [delivery runner](last-train-through-the-mountains/deliver.ps1) keeps denoising off and checks the 4K still and Full HD movie. Use `-VerifyOnly` with the existing generated outputs and frame archive. See the [preview commands](../scenes/last-train-through-the-mountains/development.md#phase-86--full-preview), [camera and effects tests](../scenes/last-train-through-the-mountains/development.md#camera-and-effects-tests) and [five-second study](../scenes/last-train-through-the-mountains/development.md#five-second-study) for earlier passes.
 
 ## The Rainforest Suspension Bridge
 
