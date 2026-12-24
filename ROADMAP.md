@@ -39,8 +39,12 @@
 | [Compact Home 70](scenes/compact-home/) | A raised two-bedroom home in a Thai village with a covered terrace and an interactive room tour. | Complete |
 | [The Bookshelf to Harbour Rally](scenes/bookshelf-to-harbour-rally/) | Six Matchbox cars race from a bookshelf to a handmade Norwegian harbour. [Original brief](scenes/bookshelf-to-harbour-rally/BRIEF.md) | Complete |
 | [The Rainforest Suspension Bridge](scenes/rainforest-suspension-bridge/) | An orange leaf slips off a rain-soaked footbridge as the mist reveals the river below. [Original brief](scenes/rainforest-suspension-bridge/brief.md) | Complete |
+| [The Last Train Through the Mountains](scenes/last-train-through-the-mountains/) | A steam train crosses a Norwegian gorge and passes Skardli station at dusk. [Original brief](scenes/last-train-through-the-mountains/brief.md) | Complete |
 
 ## New scene ideas
+
+<details>
+<summary>Original concepts for the completed scenes</summary>
 
 ### The Last Train Through the Mountains (*Det siste toget gjennom fjellene*)
 
@@ -49,9 +53,6 @@ On an autumn evening in the Norwegian mountains, a black steam locomotive pulls 
 In the proposed 45-second film, glide through the river mist until two headlights appear in a tunnel. Follow the train out onto the viaduct, then cut close to the turning wheels and driving rods. As the train passes a small station, rise above the tracks and watch the last coach disappear around the mountainside at sunset.
 
 See the [full scene brief](scenes/last-train-through-the-mountains/brief.md) for the still composition, train mechanics and shot timings.
-
-<details>
-<summary>Original concepts for the completed scenes</summary>
 
 | Scene | Detailed description |
 | --- | --- |

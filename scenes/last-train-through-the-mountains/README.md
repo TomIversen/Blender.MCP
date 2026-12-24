@@ -6,7 +6,7 @@ A steam train emerges from a mountain tunnel, crosses a granite viaduct beside a
 
 ## Final files
 
-Phase 8.7 is rendered and verified, pending creative approval. These links open the local outputs. Git excludes generated projects, generated stills, videos and the `renders/` directory. On a fresh checkout, use the build and render instructions below.
+Phase 8.7 was completed and approved on 24 December 2026. These links open the local outputs. Git excludes generated projects, generated stills, videos and the `renders/` directory. On a fresh checkout, use the build and render instructions below.
 
 | Local file | Details |
 | --- | --- |

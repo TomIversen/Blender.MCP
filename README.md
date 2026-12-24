@@ -4,14 +4,11 @@ Blender.MCP is a collection of reproducible Blender scenes, from miniature diora
 
 [Run Blender headlessly in Docker](docker/README.md) to build, render and verify scenes from PowerShell with the desktop application closed. See [PNG storage and cleanup](docker/README.md#storage-and-testing) to list cached frames and check disk use.
 
-## In review
-
-[The Last Train Through the Mountains](scenes/last-train-through-the-mountains/README.md) follows a steam train across an autumn gorge. The 45-second Full HD film is ready for review. [Local film, 4K still and Blender project](scenes/last-train-through-the-mountains/README.md#final-files) · [Build instructions](scenes/last-train-through-the-mountains/README.md#build-with-docker) · [Earlier study](scenes/last-train-through-the-mountains/README.md#earlier-study)
-
 ## Finished scenes
 
 | Scene | What it contains | Files |
 | --- | --- | --- |
+| [The Last Train Through the Mountains](scenes/last-train-through-the-mountains/README.md) | A steam train crosses an autumn gorge in a 45-second film. | [Local film, 4K still and Blender project](scenes/last-train-through-the-mountains/README.md#final-files) · [Build instructions](scenes/last-train-through-the-mountains/README.md#build-with-docker) |
 | [The Rainforest Suspension Bridge](scenes/rainforest-suspension-bridge/README.md) | A tree frog, a windblown leaf and two toucans frame a crossing high above a rainforest river. | [Blender](scenes/rainforest-suspension-bridge/rainforest-suspension-bridge.blend) · [Still](scenes/rainforest-suspension-bridge/rainforest-suspension-bridge.png) · [Local film](scenes/rainforest-suspension-bridge/rainforest-suspension-bridge.mp4) |
 | [The Rainforest Suspension Bridge](scenes/rainforest-suspension-bridge/README.md) | A tree frog, a windblown leaf and two toucans frame a crossing high above a rainforest river. | [Blender](scenes/rainforest-suspension-bridge/rainforest-suspension-bridge.blend) · [Still](scenes/rainforest-suspension-bridge/rainforest-suspension-bridge.png) · [Local film](scenes/rainforest-suspension-bridge/rainforest-suspension-bridge.mp4) |
 | [Living Christmas Card](scenes/living-christmas-card/README.md) | A paper mountain village unfolds with skaters, a Christmas train and a sleigh crossing the moon. | [Editable scene](scenes/living-christmas-card/living-christmas-card.blend) · [4K still](scenes/living-christmas-card/living-christmas-card.png) · [Film](scenes/living-christmas-card/living-christmas-card.mp4) · [Gallery](scenes/living-christmas-card/gallery.html) |

@@ -52,7 +52,7 @@ Keep the train moving left to right across cuts. Match its speed and wheel phase
 
 ## Blender build and review
 
-The [final local project, still and film](README.md#final-files) are ready for creative review. The [development log](development.md) covers the route, tunnel, station, weather and seven-shot edit. See [verification and timing](README.md#verification-and-timing) for the results of the original review plan below.
+The [final local project, still and film](README.md#final-files) were approved on 24 December 2026. The [development log](development.md) covers the route, tunnel, station, weather and seven-shot edit. See [verification and timing](README.md#verification-and-timing) for the results of the original review plan below.
 
 1. Refine the still in Blender 5.2.6 LTS using the [Docker workflow](README.md#build-with-docker) and [Python builder](../../scripts/last-train-through-the-mountains/build_scene.py). Use Blender MCP for live inspection when connected. Review the revised Cycles render at 3840 × 2160 before committing to the film.
 2. Once the still is approved, test the full route with a low-resolution animation. Check wheel contact, couplings, foliage clearance and continuity across cuts. Time representative frames with dense steam and close foliage before scheduling the full render.
