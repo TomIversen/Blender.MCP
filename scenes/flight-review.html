@@ -12,12 +12,13 @@ small,time,.mark{font:12px monospace;text-transform:uppercase;letter-spacing:.14
 .mark{color:#eeb570}
 h1{font-size:clamp(25px,3vw,40px);font-weight:550;letter-spacing:-.045em;margin:.18em 0 0}
 main{display:grid;grid-template-columns:3fr 1fr;gap:2vw;margin:2em 0}
-video{display:block;width:100%;aspect-ratio:16/9;background:black}
+[hidden]{display:none}
+video,img{display:block;object-fit:contain;width:100%;aspect-ratio:16/9;background:black}
 nav{display:flex;flex-direction:column;gap:.6em}
-button{font:inherit;cursor:pointer;color:inherit;text-align:left;background:#141e2b;border:1px solid transparent;border-radius:4px;padding:1em}
+button{font:inherit;cursor:pointer;color:inherit;text-align:left;background:#141e2b;border:1px solid transparent;border-radius:4px;padding:.65em .9em}
 button:hover{background:#223142}
 button[aria-current=true]{border-color:#edb472;background:#272527}
-nav span{display:block;margin-top:.45em;font-size:1.04rem}
+nav span{display:block;margin-top:.2em;font-size:1.04rem}
 header button{background:#edb472;color:#131820;font-weight:600;padding:.75em 1em}
 header button:hover{background:#ffce8e}
 footer{margin-top:1em}
@@ -25,31 +26,81 @@ a{color:#eeb570;text-underline-offset:.26em}
 .links{display:flex;gap:1.3em}
 @media(max-width:850px){main{grid-template-columns:1fr}nav{display:grid;grid-template-columns:1fr 1fr;margin-top:1em}}
 </style>
-<header><div><small class="mark">Blender.MCP &nbsp; / &nbsp; Screening room</small><h1>Flight studies</h1></div><small>4 films · 57 seconds · 24 fps</small><button id="all">▶ &nbsp; Play all</button></header>
-<main><section><video controls muted playsinline preload="metadata"></video>
+<header><div><small class="mark">Blender.MCP &nbsp; / &nbsp; Screening room</small><h1>Flight studies</h1></div><small>8 scenes · 5 s per still</small><button id="all">▶ &nbsp; Play all</button></header>
+<main><section><video controls muted playsinline preload="metadata"></video><img hidden alt="">
 <footer><small id="caption"></small><div class="links"><a id="blend">Blender</a><a id="still">Still</a><a id="film">MP4</a></div></footer></section>
-<nav aria-label="Choose film"></nav></main>
+<nav aria-label="Choose scene"></nav></main>
 <script>
-const films=[{"slug":"nostromo-night-shift","title":"Nostromo on the Night Shift","duration":10},{"slug":"endurance-ice-moon","title":"Endurance over an Ice Moon","duration":15},{"slug":"discovery-one","title":"Discovery One in Profile","duration":20},{"slug":"serenity-desert-outpost","title":"Serenity at a Desert Outpost","duration":12}];
-const player=document.querySelector("video"),nav=document.querySelector("nav");
-let current=0,sequence=false;
-function show(i,play){
-  current=i;
-  const {slug,title}=films[i],base=slug+"/"+slug;
-  player.poster=base+".png";
-  player.src=base+".mp4";
-  document.querySelector("#caption").textContent="0"+(i+1)+" / "+title;
-  for(const [id,ext] of Object.entries({blend:"blend",still:"png",film:"mp4"}))document.getElementById(id).href=base+"."+ext;
-  [...nav.children].forEach((b,j)=>b.setAttribute("aria-current",i===j));
-  if(play)player.play().catch(()=>{});
+const scenes = [
+  {"slug":"nostromo-night-shift","title":"Nostromo on the Night Shift","duration":10},
+  {"slug":"endurance-ice-moon","title":"Endurance over an Ice Moon","duration":15},
+  {"slug":"discovery-one","title":"Discovery One in Profile","duration":20},
+  {"slug":"serenity-desert-outpost","title":"Serenity at a Desert Outpost","duration":12},
+  {"slug":"uss-voyager","title":"USS Voyager"},
+  {"slug":"enterprise-drydock","title":"USS Enterprise in Drydock","duration":12},
+  {"slug":"x-wing-at-first-light","title":"X-wing at First Light","duration":8},
+  {"slug":"millennium-falcon","title":"Millennium Falcon"}
+];
+const player = document.querySelector("video"), picture = document.querySelector("img");
+const nav = document.querySelector("nav"), film = document.querySelector("#film");
+const all = document.querySelector("#all");
+let current = 0, sequence = false, timer;
+
+function setSequence(active) {
+  sequence = active;
+  clearTimeout(timer);
+  all.textContent = active ? "■  Stop" : "▶  Play all";
 }
-films.forEach(({title,duration},i)=>{
-  const b=document.createElement("button");
-  b.innerHTML="<time>0"+(i+1)+" &nbsp; / &nbsp; "+duration+" s</time><span>"+title+"</span>";
-  b.onclick=()=>{sequence=false;show(i,true)};
+function advance() {
+  if (!sequence) return;
+  if (current + 1 < scenes.length) show(current + 1, true);
+  else setSequence(false);
+}
+function show(i, play) {
+  clearTimeout(timer);
+  current = i;
+  const {slug,title,duration} = scenes[i], base = slug+"/"+slug;
+  player.onerror = null;
+  player.pause();
+  player.hidden = !duration;
+  picture.hidden = !!duration;
+  film.hidden = !duration;
+  document.querySelector("#caption").textContent = String(i+1).padStart(2,"0")+" / "+title;
+  document.querySelector("#blend").href = base+".blend";
+  document.querySelector("#still").href = base+".png";
+  [...nav.children].forEach((b,j)=>b.setAttribute("aria-current",i===j));
+  if (!duration) {
+    player.removeAttribute("src");
+    player.load();
+    film.removeAttribute("href");
+    picture.alt = title;
+    picture.src = base+".png";
+    if (sequence) timer = setTimeout(advance, 5000);
+    return;
+  }
+  player.poster = base+".png";
+  film.href = base+".mp4";
+  player.src = film.href;
+  player.onerror = () => {
+    if (!player.error || current !== i) return;
+    scenes[i].duration = null;
+    nav.children[i].querySelector("time").textContent = "Still";
+    show(i, false);
+  };
+  if (play) player.play().catch(()=>{});
+}
+scenes.forEach(({title,duration},i)=>{
+  const b = document.createElement("button");
+  b.innerHTML = "<small>"+String(i+1).padStart(2,"0")+" &nbsp; / &nbsp; </small><time>"+
+    (duration ? duration+" s" : "Still")+"</time><span>"+title+"</span>";
+  b.onclick = ()=>{setSequence(false); show(i,true)};
   nav.append(b);
 });
-document.querySelector("#all").onclick=()=>{sequence=true;show(0,true)};
-player.onended=()=>{if(sequence&&current+1<films.length)show(current+1,true);else sequence=false};
+all.onclick = ()=>{
+  setSequence(!sequence);
+  if (sequence) show(0,true);
+  else player.pause();
+};
+player.onended = advance;
 show(0,false);
 </script></html>

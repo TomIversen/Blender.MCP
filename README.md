@@ -4,7 +4,7 @@ Blender.MCP is a collection of reproducible Blender scenes, from miniature diora
 
 [Run Blender headlessly in Docker](docker/README.md) to build, render and verify scenes from PowerShell with the desktop application closed. See [PNG storage and cleanup](docker/README.md#storage-and-testing) to list cached frames and check disk use.
 
-[Play the four flight studies locally](scenes/flight-review.html) with the MP4 files in their scene folders. Git excludes the films.
+[View all eight flight studies locally](scenes/flight-review.html). Play all shows each still for five seconds and plays available MP4 files from the scene folders. Git excludes the films.
 
 ## Finished scenes
 
