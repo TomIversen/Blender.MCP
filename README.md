@@ -8,6 +8,7 @@ Blender.MCP is a collection of reproducible Blender scenes, from miniature diora
 
 | Scene | What it contains | Files |
 | --- | --- | --- |
+| [USS Enterprise in Drydock](scenes/enterprise-drydock/README.md) | A 12-second inspection flight beneath the refitted NCC-1701. | [Blender](scenes/enterprise-drydock/enterprise-drydock.blend) · [Still](scenes/enterprise-drydock/enterprise-drydock.png) · [Local film](scenes/enterprise-drydock/enterprise-drydock.mp4) |
 | [Millennium Falcon](scenes/millennium-falcon/README.md) | Classic freighter with a round dish and illuminated engines. | [Blender](scenes/millennium-falcon/millennium-falcon.blend) · [Still](scenes/millennium-falcon/millennium-falcon.png) |
 | [USS Voyager](scenes/uss-voyager/README.md) | Editable starship exterior with three camera views. | [Blender](scenes/uss-voyager/uss-voyager.blend) · [Still](scenes/uss-voyager/uss-voyager.png) |
 | [The Last Train Through the Mountains](scenes/last-train-through-the-mountains/README.md) | A steam train crosses an autumn gorge in a 45-second film. | [Local film, 4K still and Blender project](scenes/last-train-through-the-mountains/README.md#final-files) · [Build instructions](scenes/last-train-through-the-mountains/README.md#build-with-docker) |

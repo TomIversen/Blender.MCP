@@ -4,6 +4,10 @@ Each scene uses matching folders under [`scripts/`](.) and [`scenes/`](../scenes
 
 Build any scene with `.\build.ps1 <scene-slug>` in PowerShell. Use the scene folder name. The [Docker guide](../docker/README.md) covers the PowerShell wrappers, CUDA rendering and generated files on Windows.
 
+## USS Enterprise in Drydock
+
+Run `.\build.ps1 enterprise-drydock` to create the [ship, orbital dock and inspection flight](enterprise-drydock/build_scene.py). The [render instructions](../scenes/enterprise-drydock/README.md#render-the-source) include the [camera and spotlight check](enterprise-drydock/verify_motion.py) and [film comparison](enterprise-drydock/check_video.py).
+
 ## Millennium Falcon
 
 Run `.\build.ps1 millennium-falcon` for the [editable exterior](../scenes/millennium-falcon/README.md). The [builder](millennium-falcon/build_scene.py) creates all geometry and materials. Follow the [render and verification instructions](../scenes/millennium-falcon/README.md#render-the-source).
