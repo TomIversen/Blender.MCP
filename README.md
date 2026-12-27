@@ -8,6 +8,7 @@ Blender.MCP is a collection of reproducible Blender scenes, from miniature diora
 
 | Scene | What it contains | Files |
 | --- | --- | --- |
+| [X-wing at First Light](scenes/x-wing-at-first-light/README.md) | Red Five lifts off over a rain-soaked apron in an eight-second shot. | [Blender](scenes/x-wing-at-first-light/x-wing-at-first-light.blend) · [Still](scenes/x-wing-at-first-light/x-wing-at-first-light.png) · [Local film](scenes/x-wing-at-first-light/x-wing-at-first-light.mp4) |
 | [USS Enterprise in Drydock](scenes/enterprise-drydock/README.md) | A 12-second inspection flight beneath the refitted NCC-1701. | [Blender](scenes/enterprise-drydock/enterprise-drydock.blend) · [Still](scenes/enterprise-drydock/enterprise-drydock.png) · [Local film](scenes/enterprise-drydock/enterprise-drydock.mp4) |
 | [Millennium Falcon](scenes/millennium-falcon/README.md) | Classic freighter with a round dish and illuminated engines. | [Blender](scenes/millennium-falcon/millennium-falcon.blend) · [Still](scenes/millennium-falcon/millennium-falcon.png) |
 | [USS Voyager](scenes/uss-voyager/README.md) | Editable starship exterior with three camera views. | [Blender](scenes/uss-voyager/uss-voyager.blend) · [Still](scenes/uss-voyager/uss-voyager.png) |

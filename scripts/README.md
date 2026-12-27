@@ -4,6 +4,10 @@ Each scene uses matching folders under [`scripts/`](.) and [`scenes/`](../scenes
 
 Build any scene with `.\build.ps1 <scene-slug>` in PowerShell. Use the scene folder name. The [Docker guide](../docker/README.md) covers the PowerShell wrappers, CUDA rendering and generated files on Windows.
 
+## X-wing at First Light
+
+Run `.\build.ps1 x-wing-at-first-light` to build the [fighter and animated apron](x-wing-at-first-light/build_scene.py). The [render instructions](../scenes/x-wing-at-first-light/README.md#render-the-source) include [motion checks](x-wing-at-first-light/verify_motion.py) and [film verification](x-wing-at-first-light/check_video.py).
+
 ## USS Enterprise in Drydock
 
 Run `.\build.ps1 enterprise-drydock` to create the [ship, orbital dock and inspection flight](enterprise-drydock/build_scene.py). The [render instructions](../scenes/enterprise-drydock/README.md#render-the-source) include the [camera and spotlight check](enterprise-drydock/verify_motion.py) and [film comparison](enterprise-drydock/check_video.py).
