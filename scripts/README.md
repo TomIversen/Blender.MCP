@@ -4,6 +4,10 @@ Each scene uses matching folders under [`scripts/`](.) and [`scenes/`](../scenes
 
 Build any scene with `.\build.ps1 <scene-slug>` in PowerShell. Use the scene folder name. The [Docker guide](../docker/README.md) covers the PowerShell wrappers, CUDA rendering and generated files on Windows.
 
+## USS Voyager
+
+Run `.\build.ps1 uss-voyager` to generate the [ship](../scenes/uss-voyager/README.md) with the [procedural builder](uss-voyager/build_scene.py). Follow the [still rendering and verification steps](../scenes/uss-voyager/README.md#render-the-source).
+
 ## The Last Train Through the Mountains
 
 Use Blender 5.2.6 LTS and CUDA for the [45-second film](../scenes/last-train-through-the-mountains/README.md#final-files). The [builder](last-train-through-the-mountains/build_scene.py) assembles the [route](last-train-through-the-mountains/mountain_line.py), [tunnel and station](last-train-through-the-mountains/wayside.py), [weather](last-train-through-the-mountains/weather_motion.py) and [seven cameras](last-train-through-the-mountains/film_cameras.py).
