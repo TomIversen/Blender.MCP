@@ -40,6 +40,8 @@
 | [The Bookshelf to Harbour Rally](scenes/bookshelf-to-harbour-rally/) | Six Matchbox cars race from a bookshelf to a handmade Norwegian harbour. [Original brief](scenes/bookshelf-to-harbour-rally/BRIEF.md) | Complete |
 | [The Rainforest Suspension Bridge](scenes/rainforest-suspension-bridge/) | An orange leaf slips off a rain-soaked footbridge as the mist reveals the river below. [Original brief](scenes/rainforest-suspension-bridge/brief.md) | Complete |
 | [The Last Train Through the Mountains](scenes/last-train-through-the-mountains/) | A steam train crosses a Norwegian gorge and passes Skardli station at dusk. [Original brief](scenes/last-train-through-the-mountains/brief.md) | Complete |
+| [USS Voyager](scenes/uss-voyager/) | An editable model of NCC-74656 based on three supplied reference images. | Complete |
+| [Millennium Falcon](scenes/millennium-falcon/) | An editable model of the classic freighter with a round radar dish, based on six photographs of the studio miniature. | Complete |
 
 ## New scene ideas
 
@@ -87,8 +89,9 @@ See the [full scene brief](scenes/last-train-through-the-mountains/brief.md) for
 | A Weather Station Above the Clouds | Place a small weather station on a rocky summit with a sea of clouds below. Keep the camera beside the instruments as the anemometer spins and the first sunlight reaches the ridge. The clouds drift low enough to reveal a second peak. |
 | A Dropped Pomegranate | Build a still life around a split pomegranate on a pale stone floor. Frame it from floor level, with a trail of translucent seeds leading from the fruit to a single seed in sharp focus. Use hard side light to pick out the juice and the rough edge of the rind. |
 
-
 ### Winter Rally on the Living Room Floor
+
+*Vinterrally på stuegulvet*
 
 Build a toy racetrack through a homemade winter landscape beneath the Christmas tree. Two Matchbox cars line up on top of a stack of books. One is a red rally car with a white stripe, the other a dark green off-roader with a spare tire on the roof. Surround them with cotton wool snow, cardboard mountains, and miniature spruce trees. Let the Christmas tree lights blur softly in the background.
 
@@ -99,10 +102,6 @@ Build a toy racetrack through a homemade winter landscape beneath the Christmas 
 **The animation** can run for about eight seconds. The starting barrier swings up and the cars roll down the ramp. The off-roader closes the gap in the turn. Both cars disappear into the tunnel. Hold the camera at the finish line for a beat before the green car emerges first and hits the flag.
 
 **Building the scene with MCP** can start with the two cars, the ramp, the banked turn, and a camera at wheel height. Once the angle works, add the bridge, tunnel, snow, and lighting. Finally, have each car follow its own curve along the track. Animate the wheels turning and give the cars a little body roll in the turn.
-
-### Winter Rally on the Living Room Floor (*Vinterrally på stuegulvet*)
-
-Revisit the [original scene brief](#winter-rally-on-the-living-room-floor) for an eight-second Matchbox race beneath the Christmas tree. Frame the still at wheel height as the red rally car leads out of the banked turn. In the animation, the green off-roader emerges from the shoebox tunnel first and hits the checkered flag.
 
 ### The Bookshelf to Harbour Rally (*Fra bokhylla til havna*)
 
