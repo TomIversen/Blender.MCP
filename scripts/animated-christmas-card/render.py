@@ -27,13 +27,20 @@ if mode in ("film","portrait","loop"):
         s.camera.data.lens=28
         s.eevee.taa_render_samples=4
     if mode=="loop":
-        s.frame_set(697)
-        s.camera=s.objects["Postcard master"]
-        for ob in s.objects:
-            if ob.animation_data and not ob.name.startswith(("Snowfall","Skater","Steam","Flame","Ember")):
+        # The 96-frame cycles continue from the last film frame on wrap.
+        end=s.frame_end
+        s.frame_set(end)
+        final_pose=s.camera.matrix_world.copy()
+        camera=bpy.data.objects.new("Film end",s.camera.data.copy())
+        camera.data.animation_data_clear()
+        s.collection.objects.link(camera)
+        camera.matrix_world=final_pose
+        s.camera=camera
+        for ob in list(s.objects):
+            if ob.type!="CAMERA" and ob.animation_data and not ob.name.startswith(("Snowfall","Skater","Steam","Flame","Ember")):
                 ob.animation_data_clear()
-        s.frame_start,s.frame_end=575,670
-        r.resolution_x,r.resolution_y=1280,720
+        s.frame_start=end-95
+        print("Loop locked to film camera",camera.name,end,final_pose,flush=True)
     render(base.with_name(base.name+("" if mode=="film" else "-"+mode)+".mp4"),True)
 else:
     r.image_settings.media_type="IMAGE"

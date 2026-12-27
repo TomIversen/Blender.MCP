@@ -8,7 +8,7 @@ from mathutils import Vector
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from scene_tools import Stage,key
 
-t=Stage("Living Christmas Card")
+t=Stage("Animated Christmas Card")
 scene=t.scene
 # Start model
 scene.unit_settings.system="METRIC"
@@ -188,7 +188,7 @@ key(cam,"rotation_euler",230,(Vector((0,.12,1.13))-cam.location).to_track_quat("
 exec(compile(Path(__file__).with_name("village.py").read_text(encoding="utf8"),"village.py","exec"))
 exec(compile(Path(__file__).with_name("compositor.py").read_text(encoding="utf-8-sig"), "compositor.py", "exec"))
 import os
-output=Path(os.environ.get("BLENDER_SCENE_OUTPUT",Path(__file__).resolve().parents[2]/"scenes/living-christmas-card/living-christmas-card-generated.blend")).resolve()
+output=Path(os.environ.get("BLENDER_SCENE_OUTPUT",Path(__file__).resolve().parents[2]/"scenes/animated-christmas-card/animated-christmas-card-generated.blend")).resolve()
 assert not output.exists()
 bpy.context.window.scene=scene
 for area in bpy.context.screen.areas:

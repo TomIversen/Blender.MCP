@@ -1,6 +1,6 @@
-# Living New Year Card
+# Animated New Year Card
 
-*Levende nyttårskort* · [Scene roadmap](../../ROADMAP.md#new-scene-ideas) · [Living Christmas Card](../living-christmas-card/README.md)
+*Animert nyttårskort* · [Scene roadmap](../../ROADMAP.md#new-scene-ideas) · [Animated Christmas Card](../animated-christmas-card/README.md)
 
 The last minute of the year fits inside a paper clock. On the cover of a midnight-blue card, two gold hands almost meet at twelve. As the cover lifts, the clock rises with it. Through the opening in the cover we discover that the dial belongs to a tiny harbor tower. A child in a red coat is waiting on the quay, looking up.
 
@@ -8,7 +8,7 @@ Only when the card is fully open does the minute hand click into place. A single
 
 ## From the table to the harbor
 
-Return to the worn oak table, brass candleholder and shallow focus of the [Christmas card](../living-christmas-card/BRIEF.md). A curled silver ribbon, an opened envelope and two slender glasses of sparkling cider catch the candlelight. Leave the center of the table clear. In the closing shot, the nearest glass will hold a tiny upside-down reflection of the fireworks.
+Return to the worn oak table, brass candleholder and shallow focus of the [Christmas card](../animated-christmas-card/BRIEF.md). A curled silver ribbon, an opened envelope and two slender glasses of sparkling cider catch the candlelight. Leave the center of the table clear. In the closing shot, the nearest glass will hold a tiny upside-down reflection of the fireworks.
 
 Use heavy blue stock with visible fibers, a fine gold border and a round die-cut window. Match the dial in the cover window to the clock on the waterfront. Give the tower straight sides from the base to the top of the clock face. Fix the copper spire to the tower so they rise together in front of the mountains.
 

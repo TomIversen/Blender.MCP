@@ -6,7 +6,7 @@ Build any scene with `.\build.ps1 <scene-slug>` in PowerShell. Use the scene fol
 
 ## Docker MCP builds
 
-The [MCP server and client](../docker/flight_mcp.py) use the Python MCP SDK over standard input and output on Windows. The server runs the PowerShell build wrapper and reopens the saved project in Blender in Docker. It supports the four flights below and the [Living New Year Card](#living-new-year-card). It needs no desktop Blender session, network listener or client configuration change.
+The [MCP server and client](../docker/flight_mcp.py) use the Python MCP SDK over standard input and output on Windows. The server runs the PowerShell build wrapper and reopens the saved project in Blender in Docker. It supports the four flights below and the [Animated New Year Card](#animated-new-year-card). It needs no desktop Blender session, network listener or client configuration change.
 
 Install PowerShell 7 and uv alongside the [WSL2 Docker setup](../docker/README.md#install-or-rebuild-the-image). On a fresh machine, omit `--offline` on the first call so uv can cache the MCP 1.x SDK. Use `build` for a fresh build and readback, or `check` for an existing generated project. To connect another stdio MCP client, pass `server` in place of both scene and mode.
 
@@ -67,41 +67,41 @@ blender -b --factory-startup "$base.blend" --python-exit-code 1 -P scripts/rainf
 
 The [verifier](rainforest-suspension-bridge/verify.py) checks the saved frame, animation channels, media dimensions, duration and frame rate. It extracts sample frames to the supplied review directory and compares frame 289 to the PNG. The shared renderer and verifier assume half-resolution movies. This scene uses its own pair to keep the rope mesh legible at 1080p.
 
-## Living New Year Card
+## Animated New Year Card
 
-Build the [pop-up harbor](../scenes/living-new-year-card/README.md) with the [builder](living-new-year-card/build_scene.py). The [inspection script](living-new-year-card/inspect.py) checks the greeting, both pairs of sleeves and mittens, the lantern grip and the fireworks. It measures clearance between the cover, mountain layers and waterfront at half-frame intervals during opening and checks that the full clock tower stays in front of both ridges. Preview mode renders eight camera views and three side views in the scene folder.
+Build the [pop-up harbor](../scenes/animated-new-year-card/README.md) with the [builder](animated-new-year-card/build_scene.py). The [inspection script](animated-new-year-card/inspect.py) checks the greeting, both pairs of sleeves and mittens, the lantern grip and the fireworks. It measures clearance between the cover, mountain layers and waterfront at half-frame intervals during opening and checks that the full clock tower stays in front of both ridges. Preview mode renders eight camera views and three side views in the scene folder.
 
 ```powershell
-uv run --offline --with "mcp<2" python docker/flight_mcp.py living-new-year-card build
-uv run --offline --with "mcp<2" python docker/flight_mcp.py living-new-year-card preview
-.\render.ps1 living-new-year-card -Format Still
-.\render.ps1 living-new-year-card -Format Video
-.\verify.ps1 living-new-year-card
-Get-Content -Raw scripts/living-new-year-card/check_film.py | wsl.exe -d Ubuntu-24.04 -- docker compose run --rm -T --entrypoint python3 post - scenes/living-new-year-card/living-new-year-card-generated
+uv run --offline --with "mcp<2" python docker/flight_mcp.py animated-new-year-card build
+uv run --offline --with "mcp<2" python docker/flight_mcp.py animated-new-year-card preview
+.\render.ps1 animated-new-year-card -Format Still
+.\render.ps1 animated-new-year-card -Format Video
+.\verify.ps1 animated-new-year-card
+Get-Content -Raw scripts/animated-new-year-card/check_film.py | wsl.exe -d Ubuntu-24.04 -- docker compose run --rm -T --entrypoint python3 post - scenes/animated-new-year-card/animated-new-year-card-generated
 ```
 
-## Living Christmas Card
+## Animated Christmas Card
 
-Build the [animated paper village](../scenes/living-christmas-card/README.md) in Docker with Blender 5.2 LTS. The subsequent checks and custom exports use the local Blender CLI. Each export starts from the saved project so the loop can freeze the moving camera independently.
+Build the [animated paper village](../scenes/animated-christmas-card/README.md) in Docker with Blender 5.2 LTS. The subsequent checks and custom exports use the local Blender CLI. Each export starts from the saved project so the loop can freeze the moving camera independently.
 
 ```powershell
-$base = 'scenes/living-christmas-card/living-christmas-card-generated'
-.\build.ps1 living-christmas-card
-blender -b "$base.blend" --python-exit-code 1 -P scripts/living-christmas-card/verify_folds.py
-blender -b "$base.blend" --python-exit-code 1 -P scripts/living-christmas-card/verify_skaters.py
+$base = 'scenes/animated-christmas-card/animated-christmas-card-generated'
+.\build.ps1 animated-christmas-card
+blender -b "$base.blend" --python-exit-code 1 -P scripts/animated-christmas-card/verify_folds.py
+blender -b "$base.blend" --python-exit-code 1 -P scripts/animated-christmas-card/verify_skaters.py
 foreach ($mode in 'still','film','loop','portrait') {
-    blender -b "$base.blend" --python-exit-code 1 -P scripts/living-christmas-card/render.py -- $base $mode
+    blender -b "$base.blend" --python-exit-code 1 -P scripts/animated-christmas-card/render.py -- $base $mode
 }
-blender -b "$base.blend" --python-exit-code 1 -P scripts/living-christmas-card/verify.py -- $base
+blender -b "$base.blend" --python-exit-code 1 -P scripts/animated-christmas-card/verify.py -- $base
 ```
 
-The [builder](living-christmas-card/build_scene.py) runs the [village animation](living-christmas-card/village.py). The [renderer](living-christmas-card/render.py) writes the 4K still at frame 697 and eleven additional stills at their saved camera frames. The [verifier](living-christmas-card/verify.py) checks the greeting timing, personal message emission, both still sizes and all three movies. The gallery expects published filenames without the generated suffix.
+The [builder](animated-christmas-card/build_scene.py) runs the [village animation](animated-christmas-card/village.py). The [renderer](animated-christmas-card/render.py) writes the 4K still at frame 697 and eleven additional stills at their saved camera frames. The [verifier](animated-christmas-card/verify.py) checks the greeting timing, personal message emission, both still sizes and all three movies. The gallery expects published filenames without the generated suffix.
 
-The background build runs the [compositor setup](living-christmas-card/compositor.py) after the village animation. It appends Film Grain from Blender's bundled assets. The saved project contains the node group locally. The verifier checks the settings and connections for Fog Glow, Bloom and animated Super 8 mm grain. The live MCP preview skips this setup.
+The background build runs the [compositor setup](animated-christmas-card/compositor.py) after the village animation. It appends Film Grain from Blender's bundled assets. The saved project contains the node group locally. The verifier checks the settings and connections for Fog Glow, Bloom and animated Super 8 mm grain. The live MCP preview skips this setup.
 
-With the MCP add-on connected, run `python scripts/living-christmas-card/show_live.py` from a Python environment with mcp-for-blender installed. This creates a separate scene in the current session and leaves it unsaved. Use `--upgrade` only on the original paper model before adding the village.
+With the MCP add-on connected, run `python scripts/animated-christmas-card/show_live.py` from a Python environment with mcp-for-blender installed. This creates a separate scene in the current session and leaves it unsaved. Use `--upgrade` only on the original paper model before adding the village.
 
-The [fold check](living-christmas-card/verify_folds.py) measures clearance between the moving cover and all 42 mountain and snowcap meshes every half frame during opening. For an open copy with the original frame 224 cover timing, run `python scripts/living-christmas-card/show_live.py --fix-cover` once to move the final hinge keys to frame 214.
+The [fold check](animated-christmas-card/verify_folds.py) measures clearance between the moving cover and all 42 mountain and snowcap meshes every half frame during opening. For an open copy with the original frame 224 cover timing, run `python scripts/animated-christmas-card/show_live.py --fix-cover` once to move the final hinge keys to frame 214.
 
 ## Cabin in a Snow Globe
 

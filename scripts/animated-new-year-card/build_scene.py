@@ -1,4 +1,4 @@
-"""Living New Year Card. One unit represents 2.5 cm on the table."""
+"""Animated New Year Card. One unit represents 2.5 cm on the table."""
 import sys
 from pathlib import Path
 here = Path(__file__).resolve().parent
@@ -6,7 +6,7 @@ sys.path.insert(0, str(here.parent))
 import flight_tools as ft
 from flight_tools import *
 
-scene = start(__file__, 'Living New Year Card', 30, (.051,.071,.139))
+scene = start(__file__, 'Animated New Year Card', 30, (.051,.071,.139))
 scene.unit_settings.scale_length = .025
 scene.cycles.max_bounces = 5
 scene.cycles.transmission_bounces = 4
@@ -544,7 +544,7 @@ for f,c,t,lens in [
     key(cam.data.dof,'focus_distance',f)
 for f,title in [(1,'Eleven fifty-nine'),(73,'Open'),(193,'Harbor'),(241,'Midnight'),(265,'First spark'),(287,'Ruby burst'),(301,'Boy reacts'),(321,'Pointing'),(414,'Spiral'),(601,'Greeting'),(664,'Silver star')]:
     scene.timeline_markers.new(title,frame=f)
-exec((here.parent/'living-christmas-card'/'compositor.py').read_text())
+exec((here.parent/'animated-christmas-card'/'compositor.py').read_text())
 nodes=scene.compositing_node_group.nodes
 nodes['Film Grain'].inputs['Factor'].default_value=.15
 next(n for n in nodes if n.type=='GLARE').inputs['Strength'].default_value=.49

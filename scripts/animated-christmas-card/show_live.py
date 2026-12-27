@@ -24,8 +24,8 @@ from mathutils import Vector, Matrix
 from random import Random
 assert bpy.app.version[:3]==(5,3,1)
 assert bpy.context.mode=="OBJECT"
-assert "Living Christmas Card" not in bpy.data.scenes
-scene=bpy.data.scenes.new("Living Christmas Card")
+assert "Animated Christmas Card" not in bpy.data.scenes
+scene=bpy.data.scenes.new("Animated Christmas Card")
 current=[None]"""]
     for item in ast.parse(stage).body:
         if isinstance(item,ast.FunctionDef) and item.name=="key":
@@ -48,7 +48,7 @@ current=[None]"""]
                 parts.append(ast.unparse(fn))
     if "--upgrade" in sys.argv:
         parts[0]=parts[0].split('assert "Living')[0]+"""scene=bpy.context.scene
-assert scene.name=="Living Christmas Card"
+assert scene.name=="Animated Christmas Card"
 assert "09 Christmas Eve" not in bpy.data.collections
 current=[None]
 lid=scene.objects["Spine"]
@@ -96,7 +96,7 @@ async def main():
             if "--fix-cover" in sys.argv:
                 reply=await call("execute_blender_code",code="""import bpy
 scene=bpy.context.scene
-assert scene.name=="Living Christmas Card"
+assert scene.name=="Animated Christmas Card"
 lid=scene.objects["Spine"]
 action=lid.animation_data.action
 curves=[curve for layer in action.layers for strip in layer.strips for bag in strip.channelbags for curve in bag.fcurves if curve.data_path in ("rotation_euler","scale")]

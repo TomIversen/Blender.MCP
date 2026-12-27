@@ -46,6 +46,13 @@ def verify_compositor(scene):
         assert not node.mute
         for key, expected in settings.items():
             socket = node.inputs[key]
+            if node == grain and key == "Factor" and "--edited" in sys.argv:
+                link = socket.links[0]
+                noise = link.from_node
+                assert noise.type == "TEX_NOISE" and link.from_socket.name == "Factor"
+                time = noise.inputs["W"].links[0]
+                assert time.from_node.type == "SCENE_TIME" and time.from_socket.name == "Frame"
+                continue
             assert not socket.is_linked
             value = socket.default_value
             if isinstance(expected, float):

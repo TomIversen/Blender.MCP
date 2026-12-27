@@ -8,7 +8,7 @@ Blender.MCP is a collection of reproducible Blender scenes, from miniature diora
 
 ## In review
 
-[Living New Year Card](scenes/living-new-year-card/README.md) · [Blender project](scenes/living-new-year-card/living-new-year-card.blend) · [4K still](scenes/living-new-year-card/living-new-year-card.png)
+[Animated New Year Card](scenes/animated-new-year-card/README.md) · [Local film](scenes/animated-new-year-card/animated-new-year-card.mp4) · [Blender project](scenes/animated-new-year-card/animated-new-year-card.blend) · [4K still](scenes/animated-new-year-card/animated-new-year-card.png)
 
 ## Finished scenes
 
@@ -24,7 +24,7 @@ Blender.MCP is a collection of reproducible Blender scenes, from miniature diora
 | [USS Voyager](scenes/uss-voyager/README.md) | Editable starship exterior with three camera views. | [Blender](scenes/uss-voyager/uss-voyager.blend) · [Still](scenes/uss-voyager/uss-voyager.png) |
 | [The Last Train Through the Mountains](scenes/last-train-through-the-mountains/README.md) | A steam train crosses an autumn gorge in a 45-second film. | [Local film, 4K still and Blender project](scenes/last-train-through-the-mountains/README.md#final-files) · [Build instructions](scenes/last-train-through-the-mountains/README.md#build-with-docker) |
 | [The Rainforest Suspension Bridge](scenes/rainforest-suspension-bridge/README.md) | A tree frog, a windblown leaf and two toucans frame a crossing high above a rainforest river. | [Blender](scenes/rainforest-suspension-bridge/rainforest-suspension-bridge.blend) · [Still](scenes/rainforest-suspension-bridge/rainforest-suspension-bridge.png) · [Local film](scenes/rainforest-suspension-bridge/rainforest-suspension-bridge.mp4) |
-| [Living Christmas Card](scenes/living-christmas-card/README.md) | A paper mountain village unfolds with skaters, a Christmas train and a sleigh crossing the moon. | [Editable scene](scenes/living-christmas-card/living-christmas-card.blend) · [4K still](scenes/living-christmas-card/living-christmas-card.png) · [Film](scenes/living-christmas-card/living-christmas-card.mp4) · [Gallery](scenes/living-christmas-card/gallery.html) |
+| [Animated Christmas Card](scenes/animated-christmas-card/README.md) | A paper mountain village unfolds with skaters, a Christmas train and a sleigh crossing the moon. | [Editable scene](scenes/animated-christmas-card/animated-christmas-card.blend) · [4K still](scenes/animated-christmas-card/animated-christmas-card.png) · [Film](scenes/animated-christmas-card/animated-christmas-card.mp4) · [Gallery](scenes/animated-christmas-card/gallery.html) |
 | [Cabin in a Snow Globe](scenes/snow-globe/README.md) | A lit cabin among snowy spruce trees, with falling snow and an eight-second camera orbit. | [Blender](scenes/snow-globe/snow-globe-cabin.blend) · [Still](scenes/snow-globe/snow-globe-cabin.png) · [Video](scenes/snow-globe/snow-globe-cabin.mp4) |
 | [Matchbox Café](scenes/matchbox-cafe/README.md) | A miniature café in an open matchbox, with a tiled counter, bistro tables, and a matchstick streetlamp. | [Blender](scenes/matchbox-cafe/matchbox-cafe.blend) · [Still](scenes/matchbox-cafe/matchbox-cafe.png) |
 | [3D Logo Sign](scenes/logo-sign/README.md) | A brushed-metal BLENDER.MCP sign whose cyan and amber neon circuits light up in sequence. | [Blender](scenes/logo-sign/blender-mcp-sign.blend) · [Still](scenes/logo-sign/blender-mcp-sign.png) · [Video](scenes/logo-sign/blender-mcp-sign.mp4) |

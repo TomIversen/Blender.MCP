@@ -1,6 +1,6 @@
-# Living Christmas Card
+# Animated Christmas Card
 
-*Levende julekort* · [Scene roadmap](../../ROADMAP.md#completed-scenes) · [Completed scene](README.md)
+*Animert julekort* · [Scene roadmap](../../ROADMAP.md#completed-scenes) · [Completed scene](README.md)
 
 On Christmas Eve, a dark green card lies beside a cup of cocoa. As the cover lifts, folded paper mountains rise behind a Norwegian village. The first sign of life is a light in a single cottage window. Then chimney smoke curls into the air, a train emerges from a tunnel and a child begins to skate.
 
@@ -134,7 +134,7 @@ Keep both lines editable in Blender. Use a separate warm parchment material (`Pa
 
 Use Blender 5.3.1 for the proposed build. Start with the card, three simple folded ridges, one cottage and the hero camera. Test the opening from the side and through the camera before detailing the village. Check that the closed layers fit between the covers and that the rooflines clear each other throughout the fold.
 
-Keep each major assembly in its own collection. Save the modeling and animation scripts under `scripts/living-christmas-card/` with `build_scene.py` as the entry point.
+Keep each major assembly in its own collection. Save the modeling and animation scripts under `scripts/animated-christmas-card/` with `build_scene.py` as the entry point.
 
 | Stage | Work in Blender |
 | --- | --- |

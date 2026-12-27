@@ -34,7 +34,7 @@
 | [A Printshop in Two Colors](scenes/printshop-in-two-colors/) | A blank sheet on a hand-cranked proof press lifts to reveal a navy and vermilion railway poster. One ink layer sits slightly out of register. | Complete |
 | [A Weather Station Above the Clouds](scenes/weather-station-above-the-clouds/) | Cup anemometers turn beside a small summit shelter. The first warm light reaches the ridge as a drifting cloud bank uncovers a neighboring peak. | Complete |
 | [A Dropped Pomegranate](scenes/dropped-pomegranate/) | A split pomegranate and its pith sit on pale limestone. A trail of translucent arils and a little juice lead from the fruit to a single foreground seed. | Complete |
-| [Living Christmas Card](scenes/living-christmas-card/) | A pop-up village comes to life beneath the northern lights. [Original brief](scenes/living-christmas-card/BRIEF.md) | Complete |
+| [Animated Christmas Card](scenes/animated-christmas-card/) | A pop-up village comes to life beneath the northern lights. [Original brief](scenes/animated-christmas-card/BRIEF.md) | Complete |
 | [Winter Rally on the Living Room Floor](scenes/winter-rally/) | Two toy cars race through a snowy landscape beneath the Christmas tree and emerge from a tunnel at the finish line. | Complete |
 | [Compact Home 70](scenes/compact-home/) | A raised two-bedroom home in a Thai village with a covered terrace and an interactive room tour. | Complete |
 | [The Bookshelf to Harbour Rally](scenes/bookshelf-to-harbour-rally/) | Six Matchbox cars race from a bookshelf to a handmade Norwegian harbour. [Original brief](scenes/bookshelf-to-harbour-rally/BRIEF.md) | Complete |
@@ -51,9 +51,9 @@
 
 ## New scene ideas
 
-### Living New Year Card
+### Animated New Year Card
 
-A midnight-blue card opens into a snow-covered Norwegian harbor. Once the last paper roof is upright, the clock strikes twelve and multicolored fireworks bloom over the fjord. The camera follows their reflections back to the gold words *Happy New Year 2027*. [Scene brief](scenes/living-new-year-card/BRIEF.md)
+A midnight-blue card opens into a snow-covered Norwegian harbor. Once the last paper roof is upright, the clock strikes twelve and multicolored fireworks bloom over the fjord. The camera follows their reflections back to the gold words *Happy New Year 2027*. [Scene brief](scenes/animated-new-year-card/BRIEF.md)
 
 ## Scene archive
 
@@ -145,11 +145,11 @@ Six Matchbox cars race from a bookshelf to a handmade Norwegian harbour. The fie
 
 See the [full scene brief](scenes/bookshelf-to-harbour-rally/BRIEF.md) for the 18 m course, six car designs, 36-second storyboard, 13 cameras and Docker render tests.
 
-### Living Christmas Card (*Levende julekort*)
+### Animated Christmas Card (*Animert julekort*)
 
 A handmade card opens on an oak table by the fire. A Norwegian mountain village unfolds from the paper. Windows light up one by one, a steam train crosses a stone bridge, and the northern lights appear above the rooftops. Pull back to reveal a personal Christmas greeting in gold.
 
-See the [full scene brief](scenes/living-christmas-card/BRIEF.md) for the miniature layout, 30-second storyboard, 12 cameras, Blender MCP build plan and proposed deliverables.
+See the [full scene brief](scenes/animated-christmas-card/BRIEF.md) for the miniature layout, 30-second storyboard, 12 cameras, Blender MCP build plan and proposed deliverables.
 
 ### The Rainforest Suspension Bridge (*Hengebroen over regnskogsjuvet*)
 
