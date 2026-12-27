@@ -89,13 +89,13 @@ $base = 'scenes/animated-christmas-card/animated-christmas-card-generated'
 .\build.ps1 animated-christmas-card
 blender -b "$base.blend" --python-exit-code 1 -P scripts/animated-christmas-card/verify_folds.py
 blender -b "$base.blend" --python-exit-code 1 -P scripts/animated-christmas-card/verify_skaters.py
-foreach ($mode in 'still','film','loop','portrait') {
+foreach ($mode in 'still','film','loop','portrait','portrait-loop') {
     blender -b "$base.blend" --python-exit-code 1 -P scripts/animated-christmas-card/render.py -- $base $mode
 }
 blender -b "$base.blend" --python-exit-code 1 -P scripts/animated-christmas-card/verify.py -- $base
 ```
 
-The [builder](animated-christmas-card/build_scene.py) runs the [village animation](animated-christmas-card/village.py). The [renderer](animated-christmas-card/render.py) writes the 4K still at frame 697 and eleven additional stills at their saved camera frames. The [verifier](animated-christmas-card/verify.py) checks the greeting timing, personal message emission, both still sizes and all three movies. The gallery expects published filenames without the generated suffix.
+The [builder](animated-christmas-card/build_scene.py) runs the [village animation](animated-christmas-card/village.py). The [renderer](animated-christmas-card/render.py) writes the 4K still at frame 697 and eleven additional stills at their saved camera frames. The [verifier](animated-christmas-card/verify.py) checks the greeting timing, personal message emission, both still sizes and all four movies. For resumable landscape and portrait loops, see the [headless Docker commands](../scenes/animated-christmas-card/README.md#render-the-source). The gallery expects published filenames without the generated suffix.
 
 The background build runs the [compositor setup](animated-christmas-card/compositor.py) after the village animation. It appends Film Grain from Blender's bundled assets. The saved project contains the node group locally. The verifier checks the settings and connections for Fog Glow, Bloom and animated Super 8 mm grain. The live MCP preview skips this setup.
 

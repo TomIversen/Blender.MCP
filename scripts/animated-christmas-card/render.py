@@ -16,17 +16,18 @@ def render(path,film=False):
     bpy.ops.render.render(animation=film,write_still=not film)
     assert path.is_file()
     print("MEASURED",path.name,round(time.perf_counter()-start,2),flush=True)
-if mode in ("film","portrait","loop"):
+loop_mode=mode in ("loop","loop-frames","portrait-loop","portrait-loop-frames")
+if mode in ("film","portrait") or loop_mode:
     r.image_settings.media_type="VIDEO"
     r.ffmpeg.format="MPEG4"
     r.ffmpeg.codec="H264"
     r.ffmpeg.constant_rate_factor="HIGH"
-    if mode=="portrait":
+    if mode.startswith("portrait"):
         r.resolution_x,r.resolution_y=720,1280
         s.objects["Room"].scale.z=4
         s.camera.data.lens=28
         s.eevee.taa_render_samples=4
-    if mode=="loop":
+    if loop_mode:
         # The 96-frame cycles continue from the last film frame on wrap.
         end=s.frame_end
         s.frame_set(end)
@@ -41,7 +42,21 @@ if mode in ("film","portrait","loop"):
                 ob.animation_data_clear()
         s.frame_start=end-95
         print("Loop locked to film camera",camera.name,end,final_pose,flush=True)
-    render(base.with_name(base.name+("" if mode=="film" else "-"+mode)+".mp4"),True)
+    if mode.endswith("-frames"):
+        base.mkdir(parents=True,exist_ok=True)
+        r.image_settings.media_type="IMAGE"
+        r.image_settings.file_format="PNG"
+        r.image_settings.color_mode="RGB"
+        r.image_settings.color_depth="8"
+        r.image_settings.compression=15
+        r.filepath=str(base/"loop-####")
+        r.use_overwrite=False
+        r.use_placeholder=False
+        start=time.perf_counter()
+        bpy.ops.render.render(animation=True)
+        print("MEASURED loop frames",round(time.perf_counter()-start,2),flush=True)
+    else:
+        render(base.with_name(base.name+("" if mode=="film" else "-"+mode)+".mp4"),True)
 else:
     r.image_settings.media_type="IMAGE"
     r.image_settings.file_format="PNG"
