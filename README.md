@@ -6,6 +6,10 @@ Blender.MCP is a collection of reproducible Blender scenes, from miniature diora
 
 [View all eight flight studies locally](scenes/flight-review.html). Play all shows each still for five seconds and plays available MP4 files from the scene folders. Git excludes the films.
 
+## In review
+
+[Living New Year Card](scenes/living-new-year-card/README.md) · [Blender project](scenes/living-new-year-card/living-new-year-card.blend) · [4K still](scenes/living-new-year-card/living-new-year-card.png)
+
 ## Finished scenes
 
 | Scene | What it contains | Files |

@@ -6,7 +6,7 @@ Build any scene with `.\build.ps1 <scene-slug>` in PowerShell. Use the scene fol
 
 ## Docker MCP builds
 
-The [flight server and client](../docker/flight_mcp.py) use the Python MCP SDK over standard input and output on Windows. The server runs the existing PowerShell build wrapper and calls [Blender in Docker](inspect_flight.py) to reopen and inspect the saved project. It only accepts the four scene names below. It needs no desktop Blender session, network listener or client configuration change.
+The [MCP server and client](../docker/flight_mcp.py) use the Python MCP SDK over standard input and output on Windows. The server runs the PowerShell build wrapper and reopens the saved project in Blender in Docker. It supports the four flights below and the [Living New Year Card](#living-new-year-card). It needs no desktop Blender session, network listener or client configuration change.
 
 Install PowerShell 7 and uv alongside the [WSL2 Docker setup](../docker/README.md#install-or-rebuild-the-image). On a fresh machine, omit `--offline` on the first call so uv can cache the MCP 1.x SDK. Use `build` for a fresh build and readback, or `check` for an existing generated project. To connect another stdio MCP client, pass `server` in place of both scene and mode.
 
@@ -66,6 +66,19 @@ blender -b --factory-startup "$base.blend" --python-exit-code 1 -P scripts/rainf
 ```
 
 The [verifier](rainforest-suspension-bridge/verify.py) checks the saved frame, animation channels, media dimensions, duration and frame rate. It extracts sample frames to the supplied review directory and compares frame 289 to the PNG. The shared renderer and verifier assume half-resolution movies. This scene uses its own pair to keep the rope mesh legible at 1080p.
+
+## Living New Year Card
+
+Build the [pop-up harbor](../scenes/living-new-year-card/README.md) with the [builder](living-new-year-card/build_scene.py). The [inspection script](living-new-year-card/inspect.py) checks the greeting, both pairs of sleeves and mittens, the lantern grip and the fireworks. It measures clearance between the cover, mountain layers and waterfront at half-frame intervals during opening and checks that the full clock tower stays in front of both ridges. Preview mode renders eight camera views and three side views in the scene folder.
+
+```powershell
+uv run --offline --with "mcp<2" python docker/flight_mcp.py living-new-year-card build
+uv run --offline --with "mcp<2" python docker/flight_mcp.py living-new-year-card preview
+.\render.ps1 living-new-year-card -Format Still
+.\render.ps1 living-new-year-card -Format Video
+.\verify.ps1 living-new-year-card
+Get-Content -Raw scripts/living-new-year-card/check_film.py | wsl.exe -d Ubuntu-24.04 -- docker compose run --rm -T --entrypoint python3 post - scenes/living-new-year-card/living-new-year-card-generated
+```
 
 ## Living Christmas Card
 

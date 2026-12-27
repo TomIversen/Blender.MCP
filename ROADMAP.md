@@ -53,7 +53,7 @@
 
 ### Living New Year Card
 
-A midnight-blue card opens into a snow-covered Norwegian harbor. Once the last paper roof is upright, the clock strikes twelve and multicolored fireworks bloom over the fjord. The camera follows their reflections back to the gold words *happy new year*. [Scene brief](scenes/living-new-year-card/BRIEF.md)
+A midnight-blue card opens into a snow-covered Norwegian harbor. Once the last paper roof is upright, the clock strikes twelve and multicolored fireworks bloom over the fjord. The camera follows their reflections back to the gold words *Happy New Year 2027*. [Scene brief](scenes/living-new-year-card/BRIEF.md)
 
 ## Scene archive
 
