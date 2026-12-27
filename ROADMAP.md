@@ -43,12 +43,9 @@
 | [USS Voyager](scenes/uss-voyager/) | An editable model of NCC-74656 based on three supplied reference images. | Complete |
 | [Millennium Falcon](scenes/millennium-falcon/) | An editable model of the classic freighter with a round radar dish, based on six photographs of the studio miniature. | Complete |
 | [USS Enterprise in Drydock](scenes/enterprise-drydock/) | An inspection pod sweeps its searchlight across the underside of the refitted NCC-1701 in a 12-second shot. | Complete |
+| [X-wing at First Light](scenes/x-wing-at-first-light/) | Red Five lifts off from a rain-soaked apron as ripples break up its reflection. | Complete |
 
 ## New scene ideas
-
-### X-wing at First Light — *Star Wars: A New Hope*
-
-Park a weathered Red Five on a rain-soaked landing apron. Set the camera close to a puddle so the reflection shows the red wing markings beneath the four engine intakes. Over eight seconds, let the fighter lift clear of the apron, retract its landing gear and open its wings as ripples break up the reflection.
 
 ### Nostromo on the Night Shift — *Alien*
 
@@ -70,6 +67,10 @@ Set the transport on a dusty landing field at dusk. Frame it from the rear quart
 
 <details>
 <summary>Original concepts for the completed scenes</summary>
+
+### X-wing at First Light — *Star Wars: A New Hope*
+
+Park a weathered Red Five on a rain-soaked landing apron. Set the camera close to a puddle so the reflection shows the red wing markings beneath the four engine intakes. Over eight seconds, let the fighter lift clear of the apron, retract its landing gear and open its wings as ripples break up the reflection.
 
 ### USS Enterprise in Drydock — *Star Trek: The Motion Picture*
 
