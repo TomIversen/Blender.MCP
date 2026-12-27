@@ -44,8 +44,19 @@
 | [Millennium Falcon](scenes/millennium-falcon/) | An editable model of the classic freighter with a round radar dish, based on six photographs of the studio miniature. | Complete |
 | [USS Enterprise in Drydock](scenes/enterprise-drydock/) | An inspection pod sweeps its searchlight across the underside of the refitted NCC-1701 in a 12-second shot. | Complete |
 | [X-wing at First Light](scenes/x-wing-at-first-light/) | Red Five lifts off from a rain-soaked apron as ripples break up its reflection. | Complete |
+| [Nostromo on the Night Shift](scenes/nostromo-night-shift/) | A maintenance cage descends through escaping vapor beside the tug’s engines. | Complete |
+| [Endurance over an Ice Moon](scenes/endurance-ice-moon/) | Sunlight glints across the windows as the twelve modules rotate above an icy moon. | Complete |
+| [Discovery One in Profile](scenes/discovery-one/) | The camera tracks past the cargo pods toward the illuminated windows of the spherical command module. | Complete |
+| [Serenity at a Desert Outpost](scenes/serenity-desert-outpost/) | Serenity tilts its engines downward and rises into a hover as dust rolls past parked cargo carts. | Complete |
 
 ## New scene ideas
+
+No open scenes.
+
+## Scene archive
+
+<details>
+<summary>Original concepts for the completed scenes</summary>
 
 ### Nostromo on the Night Shift — *Alien*
 
@@ -62,11 +73,6 @@ Place the spherical command module against the dark limb of a planet. Let the lo
 ### Serenity at a Desert Outpost — *Serenity*
 
 Set the transport on a dusty landing field at dusk. Frame it from the rear quarter so the raised neck, twin engine pods and glowing tail form a clear silhouette. Over 12 seconds, pivot the engines downward and lift the ship into a hover, sending dust rolling past a row of parked cargo carts.
-
-## Scene archive
-
-<details>
-<summary>Original concepts for the completed scenes</summary>
 
 ### X-wing at First Light — *Star Wars: A New Hope*
 

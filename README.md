@@ -4,10 +4,16 @@ Blender.MCP is a collection of reproducible Blender scenes, from miniature diora
 
 [Run Blender headlessly in Docker](docker/README.md) to build, render and verify scenes from PowerShell with the desktop application closed. See [PNG storage and cleanup](docker/README.md#storage-and-testing) to list cached frames and check disk use.
 
+[Play the four flight studies locally](scenes/flight-review.html) with the MP4 files in their scene folders. Git excludes the films.
+
 ## Finished scenes
 
 | Scene | What it contains | Files |
 | --- | --- | --- |
+| [Nostromo on the Night Shift](scenes/nostromo-night-shift/README.md) | A maintenance cage descends through a vapor plume beside the tug’s engines. | [Blender](scenes/nostromo-night-shift/nostromo-night-shift.blend) · [Still](scenes/nostromo-night-shift/nostromo-night-shift.png) · [Local film](scenes/nostromo-night-shift/nostromo-night-shift.mp4) |
+| [Endurance over an Ice Moon](scenes/endurance-ice-moon/README.md) | A twelve-module ring rotates around a view of an icy crescent. | [Blender](scenes/endurance-ice-moon/endurance-ice-moon.blend) · [Still](scenes/endurance-ice-moon/endurance-ice-moon.png) · [Local film](scenes/endurance-ice-moon/endurance-ice-moon.mp4) |
+| [Discovery One in Profile](scenes/discovery-one/README.md) | The camera tracks along the cargo spine to the illuminated bridge. | [Blender](scenes/discovery-one/discovery-one.blend) · [Still](scenes/discovery-one/discovery-one.png) · [Local film](scenes/discovery-one/discovery-one.mp4) |
+| [Serenity at a Desert Outpost](scenes/serenity-desert-outpost/README.md) | The engine pods tilt down and dust rolls past the cargo carts. | [Blender](scenes/serenity-desert-outpost/serenity-desert-outpost.blend) · [Still](scenes/serenity-desert-outpost/serenity-desert-outpost.png) · [Local film](scenes/serenity-desert-outpost/serenity-desert-outpost.mp4) |
 | [X-wing at First Light](scenes/x-wing-at-first-light/README.md) | Red Five lifts off over a rain-soaked apron in an eight-second shot. | [Blender](scenes/x-wing-at-first-light/x-wing-at-first-light.blend) · [Still](scenes/x-wing-at-first-light/x-wing-at-first-light.png) · [Local film](scenes/x-wing-at-first-light/x-wing-at-first-light.mp4) |
 | [USS Enterprise in Drydock](scenes/enterprise-drydock/README.md) | A 12-second inspection flight beneath the refitted NCC-1701. | [Blender](scenes/enterprise-drydock/enterprise-drydock.blend) · [Still](scenes/enterprise-drydock/enterprise-drydock.png) · [Local film](scenes/enterprise-drydock/enterprise-drydock.mp4) |
 | [Millennium Falcon](scenes/millennium-falcon/README.md) | Classic freighter with a round dish and illuminated engines. | [Blender](scenes/millennium-falcon/millennium-falcon.blend) · [Still](scenes/millennium-falcon/millennium-falcon.png) |

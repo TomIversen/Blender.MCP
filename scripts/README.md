@@ -4,6 +4,23 @@ Each scene uses matching folders under [`scripts/`](.) and [`scenes/`](../scenes
 
 Build any scene with `.\build.ps1 <scene-slug>` in PowerShell. Use the scene folder name. The [Docker guide](../docker/README.md) covers the PowerShell wrappers, CUDA rendering and generated files on Windows.
 
+## Docker MCP builds
+
+The [flight server and client](../docker/flight_mcp.py) use the Python MCP SDK over standard input and output on Windows. The server runs the existing PowerShell build wrapper and calls [Blender in Docker](inspect_flight.py) to reopen and inspect the saved project. It only accepts the four scene names below. It needs no desktop Blender session, network listener or client configuration change.
+
+Install PowerShell 7 and uv alongside the [WSL2 Docker setup](../docker/README.md#install-or-rebuild-the-image). On a fresh machine, omit `--offline` on the first call so uv can cache the MCP 1.x SDK. Use `build` for a fresh build and readback, or `check` for an existing generated project. To connect another stdio MCP client, pass `server` in place of both scene and mode.
+
+```powershell
+uv run --offline --with "mcp<2" python docker/flight_mcp.py nostromo-night-shift build
+```
+
+The builders share [geometry and lighting tools](flight_tools.py). Each scene guide includes the render, [film verification](check_flight.py) and grading commands.
+
+- [Nostromo on the Night Shift](../scenes/nostromo-night-shift/README.md) · [nostromo-night-shift](nostromo-night-shift/build_scene.py)
+- [Endurance over an Ice Moon](../scenes/endurance-ice-moon/README.md) · [endurance-ice-moon](endurance-ice-moon/build_scene.py)
+- [Discovery One in Profile](../scenes/discovery-one/README.md) · [discovery-one](discovery-one/build_scene.py)
+- [Serenity at a Desert Outpost](../scenes/serenity-desert-outpost/README.md) · [serenity-desert-outpost](serenity-desert-outpost/build_scene.py)
+
 ## X-wing at First Light
 
 Run `.\build.ps1 x-wing-at-first-light` to build the [fighter and animated apron](x-wing-at-first-light/build_scene.py). The [render instructions](../scenes/x-wing-at-first-light/README.md#render-the-source) include [motion checks](x-wing-at-first-light/verify_motion.py) and [film verification](x-wing-at-first-light/check_video.py).
