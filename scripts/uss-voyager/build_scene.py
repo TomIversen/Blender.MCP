@@ -305,6 +305,7 @@ bg = next(n for n in scene.world.node_tree.nodes if n.type=='BACKGROUND')
 bg.inputs[0].default_value = (.004,.009,.022,1)
 scene.view_settings.exposure = -.55
 scene.render.engine = 'CYCLES'
+scene.cycles.device = 'GPU'
 scene.cycles.samples = 18
 scene.cycles.use_denoising = True
 scene.render.resolution_x,scene.render.resolution_y = 1920,1200

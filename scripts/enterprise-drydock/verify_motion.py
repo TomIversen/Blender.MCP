@@ -5,6 +5,19 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
 scene = bpy.context.scene
+# Both markings must share edges with their panels, including across stepped tiles.
+dorsal = next(o for o in bpy.data.collections['02   Dorsal mosaic'].objects
+              if o.name.startswith('Pearlescent hull plating')).data
+ink = {i for i,m in enumerate(dorsal.materials) if m.name == 'Carbon'}
+assert ink
+panel_edges = {e for face in dorsal.polygons if face.material_index not in ink for e in face.edge_keys}
+for label, radius in [('U.S.S. ENTERPRISE',39),('NCC-1701',49)]:
+    faces = [f for f in dorsal.polygons if f.material_index in ink
+             and abs(f.center.xy.length / .05 - radius) < 4 and f.center.y < 0]
+    shared = panel_edges.intersection(e for f in faces for e in f.edge_keys)
+    assert shared, f'{label} is detached from the dorsal hull'
+    print(f'{label} shares {len(shared)} edges with the hull panels')
+
 pod = bpy.data.objects['Workbee • pilot control']
 beam = bpy.data.objects['Scanning beam']
 plates = next(o for o in bpy.data.collections['02   Ventral mosaic'].objects if o.name.startswith('Pearlescent hull plating'))

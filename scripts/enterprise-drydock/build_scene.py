@@ -2,6 +2,7 @@
 import bpy
 from math import sin, cos, pi, radians
 from mathutils import Vector
+from mathutils.geometry import delaunay_2d_cdt
 from pathlib import Path
 import random
 
@@ -148,6 +149,79 @@ def letters(text,c,size,m,rot=(0,0,0)):
     o.rotation_euler = rot
     return o
 
+def paint_registry(plating):
+    """Cut projected type into the top faces so the paint has zero thickness."""
+    glyphs = []
+    for text, radius, size in [('NCC-1701',49,9.4),('U.S.S. ENTERPRISE',39,2.6)]:
+        for i,ch in enumerate(text):
+            if ch == ' ':
+                continue
+            a = (i-(len(text)-1)/2)*size*.735/radius
+            glyph = letters(ch,radial(a,radius),size,dark,(.073,0,a))
+            glyph.data.extrude = 0
+            glyphs.append(glyph)
+    bpy.context.view_layer.update()
+
+    def bounds(points):
+        xs,ys = zip(*points)
+        return min(xs),min(ys),max(xs),max(ys)
+
+    outlines = []
+    for glyph in glyphs:
+        ink = glyph.to_mesh()
+        points = [(glyph.matrix_world @ v.co).xy for v in ink.vertices]
+        outlines.append((bounds(points),points,[list(p.vertices) for p in ink.polygons]))
+        glyph.to_mesh_clear()
+    bpy.data.batch_remove(ids=glyphs+[g.data for g in glyphs])
+
+    mesh = plating.data
+    verts = [v.co.copy() for v in mesh.vertices]
+    faces,materials = [],[]
+    paint_index = len(mesh.materials)
+    mesh.materials.append(dark)
+    for face in mesh.polygons:
+        ids = list(face.vertices)
+        corners = [verts[i].xy for i in ids]
+        xmin,ymin,xmax,ymax = bounds(corners)
+        shapes = [list(range(len(ids)))]
+        if face.normal.z > .98:
+            for (x0,y0,x1,y1),points,tris in outlines:
+                if x1 < xmin or x0 > xmax or y1 < ymin or y0 > ymax:
+                    continue
+                offset = len(corners)
+                shapes.extend([[i+offset for i in tri] for tri in tris])
+                corners.extend(points)
+        if len(shapes)==1:
+            faces.append(ids)
+            materials.append(face.material_index)
+            continue
+        # Keep only triangles inside this panel. Overlap with any glyph is ink.
+        xy,_,tris,original,_,sources = delaunay_2d_cdt(corners,[],shapes,0,1e-7)
+        origin,normal = verts[ids[0]],face.normal
+        remap = {}
+        for tri,owners in zip(tris,sources):
+            if 0 not in owners:
+                continue
+            for j in tri:
+                if j in remap:
+                    continue
+                old = next((k for k in original[j] if k<len(ids)),None)
+                if old is not None:
+                    remap[j] = ids[old]
+                else:
+                    # Lift each cut back onto this panel's own plane.
+                    z = origin.z - (xy[j]-origin.xy).dot(normal.xy)/normal.z
+                    remap[j] = len(verts)
+                    verts.append(Vector((*xy[j],z)))
+            faces.append(tuple(remap[j] for j in tri))
+            materials.append(paint_index if len(owners)>1 else face.material_index)
+    if paint_index not in materials:
+        raise RuntimeError('Registry did not intersect the dorsal plating')
+    mesh.clear_geometry()
+    mesh.from_pydata(verts,[],faces)
+    mesh.polygons.foreach_set('material_index',materials)
+    mesh.update()
+
 group('01   Primary hull')
 lathe('Deck structure',O,Z,[(-10,9),(-7,25),(-3,66),(-2.5,70),(2.5,70),(3,66),(6,25),(9,15)],steel,224)
 for s in [-1,1]:
@@ -173,7 +247,9 @@ for s in [-1,1]:
     for i in range(16):
         a = i*tau/16
         patch(a-.012,a+.012,61,65,red,.38)
-    combine('Pearlescent hull plating')
+    plating = combine('Pearlescent hull plating')
+    if s>0:
+        paint_registry(plating)
     lathe('Rim bevel',O,Z*s,[(2.3,70.2),(2.85,70),(3.3,66)],pearl,224,False)
 
 group('03   Observation deck')
@@ -192,10 +268,6 @@ for s in [-1,1]:
         box((s*(5+j*3),67,.3),2.4,1.5,3,ruby,b=.24)
 
 group('04   Bridge and registry')
-for string,r,size in [('NCC-1701',49,9.4),('U.S.S. ENTERPRISE',39,2.6)]:
-    for i,ch in enumerate(string):
-        a = (i-(len(string)-1)/2)*size*.735/r
-        letters(ch,radial(a,r,3.49+(66-r)*3/41),size,dark,(.073,0,a))
 for s in [-1,1]:
     lathe('Command platform' if s>0 else 'Lower sensor array',O,Z*s,[(8,16),(10,14),(11,11),(11.5,8),(13,7.4),(13.4,6)],pearl,96)
     rim(Z*s*10.8,Z*s,10.8,.8,.55,steel)
@@ -254,7 +326,7 @@ for s,side in [(-1,'Port'),(1,'Starboard')]:
         box((x+k*6,140,26),1.5,139,1.3,red)
     box((x,231,22),14,7,14,navy,b=2.4)
     box((x,235,23),10,1,6,blue,b=.42)
-    letters('NCC-1701',(x,110,29.1),2.4,pearl,(0,0,pi/2))
+    letters('NCC-1701',(x,110,29),2.4,pearl,(0,0,pi/2))
 
 group('00   Ship control')
 ship = obj('USS Enterprise • NCC-1701',None)
@@ -418,6 +490,7 @@ scene.world = bpy.data.worlds.new('Orbit')
 scene.world.use_nodes = True
 next(n for n in scene.world.node_tree.nodes if n.type=='BACKGROUND').inputs[0].default_value = (.001,.003,.009,1)
 scene.render.engine = 'CYCLES'
+scene.cycles.device = 'GPU'
 scene.cycles.samples = 28
 scene.cycles.max_bounces = 2
 scene.cycles.use_denoising = True

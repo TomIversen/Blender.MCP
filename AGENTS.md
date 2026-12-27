@@ -10,6 +10,7 @@ This repository contains editable Blender projects, rendered media, and the Pyth
 
 ## 2. Build an editable scene and keep its scripts
 
+- Set `scene.cycles.device = "GPU"` during the build for every scene using Cycles, including builds on CPU-only hosts. Use `configure_cycles(scene)` from `scripts/scene_tools.py` when its denoising settings fit the scene. Verify GPU Compute in the saved project before any render-time device override. Leave other render engines unchanged.
 - Always prefer headless Blender 5.2 LTS in Docker for scene builds and rebuilds. Run `.\build.ps1 <scene-slug>` from the repository root. If Docker is unavailable or the scene requires a different Blender version, use the documented fallback and explain why.
 - Keep each scene's `.blend`, PNG still, and short `README.md` in `scenes/<scene-slug>/`. Include an MP4 when the scene calls for animation.
 - Save the Python used to build and animate the scene in `scripts/<scene-slug>/`, including scene-building code run through MCP. Use `build_scene.py` as the build entry point. Reuse the existing scene primitives, renderer, and verifier where they fit. Preserve the entry points used by older scenes.

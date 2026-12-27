@@ -13,6 +13,7 @@ S=B.context.scene
 S.name="After rain"
 R=S.render
 R.engine='CYCLES'
+S.cycles.device='GPU'
 R.resolution_x,R.resolution_y,R.fps=1920,1080,24
 S.frame_end=432
 S.cycles.samples=3

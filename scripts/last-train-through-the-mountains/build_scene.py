@@ -18,6 +18,7 @@ pick = random.choice
 bpy.ops.wm.read_factory_settings(use_empty=True)
 s = bpy.context.scene
 s.render.engine = 'CYCLES'
+s.cycles.device = 'GPU'
 s.cycles.samples = 64
 s.cycles.adaptive_threshold = .035
 s.cycles.max_bounces = 4

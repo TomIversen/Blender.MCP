@@ -26,7 +26,7 @@ try {
             if (Test-Path -LiteralPath "$base.$ext") { throw "Output exists: $base.$ext. Move this run before rebuilding." }
         }
         if ($Scene -eq 'the-last-bus-stop') { $options += @('-e','BUS_STOP_ANIMATE=1') }
-        $options += @($service,'--python',$builder)
+        $options += @($service,'--python',$builder,"$base.blend",'--python','docker/check_cycles_device.py')
     } elseif ($Format -eq 'Frames') {
         if (!(Test-Path -LiteralPath "$base.blend")) { throw "Run build.ps1 $Scene first." }
         $mode = if ($Resume) { 'resume' } else { 'start' }
