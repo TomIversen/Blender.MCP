@@ -42,12 +42,9 @@
 | [The Last Train Through the Mountains](scenes/last-train-through-the-mountains/) | A steam train crosses a Norwegian gorge and passes Skardli station at dusk. [Original brief](scenes/last-train-through-the-mountains/brief.md) | Complete |
 | [USS Voyager](scenes/uss-voyager/) | An editable model of NCC-74656 based on three supplied reference images. | Complete |
 | [Millennium Falcon](scenes/millennium-falcon/) | An editable model of the classic freighter with a round radar dish, based on six photographs of the studio miniature. | Complete |
+| [USS Enterprise in Drydock](scenes/enterprise-drydock/) | An inspection pod sweeps its searchlight across the underside of the refitted NCC-1701 in a 12-second shot. | Complete |
 
 ## New scene ideas
-
-### USS Enterprise in Drydock — *Star Trek: The Motion Picture*
-
-Model the refitted NCC-1701 inside an open orbital dock. Frame the saucer from just above its rim, with the registry in the foreground and both nacelles visible through the lattice of work lights. In a 12-second shot, follow a small inspection pod beneath the saucer as its searchlight picks out the alternating patterns in the hull plating.
 
 ### X-wing at First Light — *Star Wars: A New Hope*
 
@@ -73,6 +70,10 @@ Set the transport on a dusty landing field at dusk. Frame it from the rear quart
 
 <details>
 <summary>Original concepts for the completed scenes</summary>
+
+### USS Enterprise in Drydock — *Star Trek: The Motion Picture*
+
+Model the refitted NCC-1701 inside an open orbital dock. Frame the saucer from just above its rim, with the registry in the foreground and both nacelles visible through the lattice of work lights. In a 12-second shot, follow a small inspection pod beneath the saucer as its searchlight picks out the alternating patterns in the hull plating.
 
 ### The Last Train Through the Mountains (*Det siste toget gjennom fjellene*)
 

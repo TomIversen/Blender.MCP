@@ -6,7 +6,7 @@ The refitted NCC-1701 sits in orbital bay 07. A yellow inspection pod crosses th
 
 [Blender project](enterprise-drydock.blend) · [Still](enterprise-drydock.png) · [Local film](enterprise-drydock.mp4) · [Builder](../../scripts/enterprise-drydock/build_scene.py)
 
-Move the ship with the empty in **00 Ship control**. **10 Inspection pod** contains the animated pod and its independently aimed spotlight. The camera moves throughout the shot. All materials and geometry are stored in the project.
+The name and registry are painted directly into the dorsal panel mesh. Edit the lettering in `paint_registry` in the builder. Move the ship with the empty in **00 Ship control**. **10 Inspection pod** contains the animated pod and its independently aimed spotlight. The camera moves throughout the shot. All materials and geometry are stored in the project.
 
 ## Build with Docker
 
@@ -20,7 +20,7 @@ The output is `scenes/enterprise-drydock/enterprise-drydock-generated.blend`.
 
 ## Render the source
 
-Both renders read the generated project and write the PNG and MP4 beside it with the same base name. The [motion check](../../scripts/enterprise-drydock/verify_motion.py) tests camera framing and spotlight aim. The [video check](../../scripts/enterprise-drydock/check_video.py) compares the still to frame one and writes twelve samples to `renders/enterprise-review/enterprise-drydock-generated-sheet.png`.
+Both renders read the generated project and write the PNG and MP4 beside it with the same base name. The [motion check](../../scripts/enterprise-drydock/verify_motion.py) tests hull lettering, camera framing and spotlight aim. The [video check](../../scripts/enterprise-drydock/check_video.py) compares the still to frame one and writes twelve samples to `renders/enterprise-review/enterprise-drydock-generated-sheet.png`.
 
 ```powershell
 wsl.exe -d Ubuntu-24.04 -- docker compose run --rm -T blender scenes/enterprise-drydock/enterprise-drydock-generated.blend --python scripts/enterprise-drydock/verify_motion.py
@@ -30,7 +30,7 @@ wsl.exe -d Ubuntu-24.04 -- docker compose run --rm -T blender scenes/enterprise-
 Get-Content -Raw scripts/enterprise-drydock/check_video.py | wsl.exe -d Ubuntu-24.04 -- docker compose run --rm -T --entrypoint python3 post - scenes/enterprise-drydock/enterprise-drydock-generated
 ```
 
-Blender 5.2.6 LTS built the project in 6.92 s. Cycles CUDA rendered the 1920 × 1080 still in 12.77 s and the silent 960 × 540 film in 499.14 s (288 frames at 24 fps, 12 seconds). Times include Docker startup. Design and scripting time were not tracked.
+Blender 5.2.6 LTS built the project in 7.21 s. Cycles CUDA rendered the 1920 × 1080 still in 12.68 s and the silent 960 × 540 film in 513.20 s (288 frames at 24 fps, 12 seconds). Times include Docker startup. Design and scripting time were not tracked.
 
 ## Post-processing
 
