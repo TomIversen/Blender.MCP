@@ -45,6 +45,32 @@
 
 ## New scene ideas
 
+### USS Enterprise in Drydock — *Star Trek: The Motion Picture*
+
+Model the refitted NCC-1701 inside an open orbital dock. Frame the saucer from just above its rim, with the registry in the foreground and both nacelles visible through the lattice of work lights. In a 12-second shot, follow a small inspection pod beneath the saucer as its searchlight picks out the alternating patterns in the hull plating.
+
+### X-wing at First Light — *Star Wars: A New Hope*
+
+Park a weathered Red Five on a rain-soaked landing apron. Set the camera close to a puddle so the reflection shows the red wing markings beneath the four engine intakes. Over eight seconds, let the fighter lift clear of the apron, retract its landing gear and open its wings as ripples break up the reflection.
+
+### Nostromo on the Night Shift — *Alien*
+
+Show the industrial tug on its own, with a maintenance cage suspended beside one of the massive engine housings. Look up from the cage past pipes, vents and chipped yellow markings. In a ten-second shot, lower the cage through a cloud of escaping vapor until its work lamps reveal the scale of the hull above it.
+
+### Endurance over an Ice Moon — *Interstellar*
+
+Frame the twelve modules of the ring almost face-on, with a crescent of ice visible through the central opening. Give each module distinct surface details so the rotation is easy to follow. Hold the camera steady for 15 seconds as the station turns and a glint of sunlight travels from one window to the next.
+
+### Discovery One in Profile — *2001: A Space Odyssey*
+
+Place the spherical command module against the dark limb of a planet. Let the long spine run diagonally across the frame to the distant engine cluster. For a 20-second shot, track along the repeated cargo pods toward the command module, ending with a close view of the narrow illuminated windows.
+
+### Serenity at a Desert Outpost — *Serenity*
+
+Set the transport on a dusty landing field at dusk. Frame it from the rear quarter so the raised neck, twin engine pods and glowing tail form a clear silhouette. Over 12 seconds, pivot the engines downward and lift the ship into a hover, sending dust rolling past a row of parked cargo carts.
+
+## Scene archive
+
 <details>
 <summary>Original concepts for the completed scenes</summary>
 
