@@ -4,6 +4,10 @@ Each scene uses matching folders under [`scripts/`](.) and [`scenes/`](../scenes
 
 Build any scene with `.\build.ps1 <scene-slug>` in PowerShell. Use the scene folder name. The [Docker guide](../docker/README.md) covers the PowerShell wrappers, CUDA rendering and generated files on Windows.
 
+## Millennium Falcon
+
+Run `.\build.ps1 millennium-falcon` for the [editable exterior](../scenes/millennium-falcon/README.md). The [builder](millennium-falcon/build_scene.py) creates all geometry and materials. Follow the [render and verification instructions](../scenes/millennium-falcon/README.md#render-the-source).
+
 ## USS Voyager
 
 Run `.\build.ps1 uss-voyager` to generate the [ship](../scenes/uss-voyager/README.md) with the [procedural builder](uss-voyager/build_scene.py). Follow the [still rendering and verification steps](../scenes/uss-voyager/README.md#render-the-source).
