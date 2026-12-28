@@ -51,6 +51,14 @@
 
 ## New scene ideas
 
+### Ember Dragon
+
+Build a static, printable 3D dragon using MCP and headless Blender in Docker. [Model and print notes](scenes/ember-dragon/README.md)
+
+### Ember Dragon
+
+Build a static, printable 3D dragon using MCP and headless Blender in Docker. [Model and print notes](scenes/ember-dragon/README.md)
+
 ### Animated New Year Card
 
 A midnight-blue card opens into a snow-covered Norwegian harbor. Once the last paper roof is upright, the clock strikes twelve and multicolored fireworks bloom over the fjord. The camera follows their reflections back to the gold words *Happy New Year 2027*. [Scene brief](scenes/animated-new-year-card/BRIEF.md)

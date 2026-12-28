@@ -2,7 +2,7 @@
 import numpy as np
 
 step = .32
-origin = np.array([-65., -55., -3.])
+origin = np.array([-65., -55., -6.])
 field = np.full((410, 350, 380), 99., np.float32)
 
 def region(lo, hi, blend):
@@ -91,4 +91,3 @@ def mesh():
     vertices=vertices*step+origin
     vertices[vertices[:,2]<.001,2]=0
     return vertices,inv.reshape(-1,4)
-

@@ -1,7 +1,7 @@
 """Ember, a seated hatchling. All sculpt coordinates are millimetres."""
 import sys,time,math
 from pathlib import Path
-import bpy
+import bpy,bmesh
 from mathutils import Vector
 start=time.perf_counter()
 here=Path(__file__).resolve().parent
@@ -26,8 +26,8 @@ for side in (-1,1):
         stroke([(side*x,y,z,r) for x,y,z,r in points],k,cut)
     ball(14,-15,63,(8,9,8),2)
     # Layered brow, eye socket and raised almond eye
-    ball(12,-22,72,(8.1,6,7.7),1.3,True)
-    ball(12,-21,71.5,(6.5,6.4,6.7),.65)
+    ball(12,-24,72,(7.9,4.6,7.6),1.3,True)
+    ball(12,-21,71.5,(6.5,6.4,6.7),1.15)
     line([(5,-24,77,1.9),(11,-22.2,79.5,2.5),(16,-18,79.8,2.3),(21,-12,78,1.3)],1)
     ball(11.4,-27.2,71.6,(2.1,1.7,4.4),.45,True)
     ball(10,-27.1,73.4,(1.25,1.2,1.3),.35)
@@ -35,7 +35,7 @@ for side in (-1,1):
     ball(7,-33,66,(4.4,3.4,3.7),1)
     ball(7,-35.7,67.5,(2.2,2.4,2.1),.5,True)
     line([(0,-35,60.2,1),(6,-34.4,60.4,1.05),(11,-31,60.6,1.15),
-          (14,-26,61.2,1.1),(15,-23,62.6,1.2)],.35,True)
+          (14.6,-26,61.2,1.1),(15.8,-23,62.6,1.2)],.45,True)
     # Swept horns and smaller ear fins
     line([(13,-2,82,7),(16,1,89,5.5),(18,6,96,4),(18,12,102,2.8),(16,17,107,1.6)],1.25)
     for x,y,z,r in [(15,0,87,6.5),(17,3.5,92.5,5.3),(18,7.6,97.7,4.15)]:
@@ -47,6 +47,8 @@ for side in (-1,1):
 
     # Bent forelegs, heavy hind feet, and three rounded claws per paw
     ball(19,6,19,(12,14,15),2.4)
+    for x,y,z in [(29,2,26),(30,6,23),(29,-1,22),(30,3,19)]:
+        ball(x,y,z,(1.9,2.6,2.6),.85)
     ball(24,-3,11,(9,13,7),1.6)
     line([(14,-4,40,7.5),(17,-10,30,6.2),(13,-17,15,5.5)],2)
     ball(12,-19,11,(7.8,9,6.3),1.4)
@@ -95,10 +97,35 @@ jade=stage.mat("Satin jade",(.095,.365,.305),.38,.17)
 dragon=stage.mesh("Ember | print only",verts.tolist(),faces.tolist(),jade)
 bpy.context.view_layer.objects.active=dragon
 dragon.select_set(True)
+# Resolve ambiguous cell diagonals at joins and fill sealed air pockets.
+dragon.data.remesh_voxel_size=.32
+dragon.data.use_remesh_fix_poles=False
+dragon.data.use_remesh_preserve_volume=False
+bpy.ops.object.voxel_remesh()
+bm=bmesh.new()
+bm.from_mesh(dragon.data)
+top=max(bm.verts,key=lambda v:v.co.z)
+top.tag=True
+stack=[top]
+while stack:
+    v=stack.pop()
+    for e in v.link_edges:
+        w=e.other_vert(v)
+        if not w.tag:
+            w.tag=True
+            stack.append(w)
+bmesh.ops.delete(bm,geom=[v for v in bm.verts if not v.tag],context='VERTS')
+for _ in range(4):
+    bmesh.ops.smooth_vert(bm,verts=list(bm.verts),factor=.63,use_axis_x=True,use_axis_y=True,use_axis_z=True)
+for v in bm.verts:
+    if v.co.z<.12: v.co.z=0
+bmesh.ops.triangulate(bm,faces=list(bm.faces))
+bm.to_mesh(dragon.data)
+bm.free()
 for p in dragon.data.polygons: p.use_smooth=True
 stage.group("Photography | excluded from STL")
 ground=stage.mat("Slate",(.028,.041,.062),.8)
-stage.mesh("Studio floor",[(-900,-900,-.06),(900,-900,-.06),(900,900,-.06),(-900,900,-.06)],[(0,1,2,3)],ground)
+stage.mesh("Studio floor",[(-4000,-4000,-.06),(4000,-4000,-.06),(4000,4000,-.06),(-4000,4000,-.06)],[(0,1,2,3)],ground)
 s.world=bpy.data.worlds.new('Sky')
 s.world.color=(.2,.23,.29)
 def aim(o,at=(0,0,49)):
@@ -115,9 +142,9 @@ for name,loc,power,size,color in [
     lamp.color=color
     aim(stage.obj(name,lamp,location=loc))
 cam=bpy.data.cameras.new("Portrait")
-s.camera=stage.obj("Portrait",cam,location=(109,-272,129))
+s.camera=stage.obj("Portrait",cam,location=(76,-280,139))
 cam.lens=72
-cam.clip_end=2000
+cam.clip_end=6000
 aim(s.camera,(0,0,51))
 s.view_settings.look='AgX - Medium High Contrast'
 stage.finish(here.parents[1]/'scenes/ember-dragon/ember-dragon-generated.blend',size=(1600,1600),samples=32)

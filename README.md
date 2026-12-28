@@ -8,6 +8,10 @@ Blender.MCP is a collection of reproducible Blender scenes, from miniature diora
 
 ## In review
 
+[Ember Dragon](scenes/ember-dragon/README.md) · [Print STL](scenes/ember-dragon/ember-dragon.stl) · [Blender project](scenes/ember-dragon/ember-dragon.blend) · [Still](scenes/ember-dragon/ember-dragon.png)
+
+[Ember Dragon](scenes/ember-dragon/README.md) · [Print STL](scenes/ember-dragon/ember-dragon.stl) · [Blender project](scenes/ember-dragon/ember-dragon.blend) · [Still](scenes/ember-dragon/ember-dragon.png)
+
 [Animated New Year Card](scenes/animated-new-year-card/README.md) · [Local film](scenes/animated-new-year-card/animated-new-year-card.mp4) · [Blender project](scenes/animated-new-year-card/animated-new-year-card.blend) · [4K still](scenes/animated-new-year-card/animated-new-year-card.png)
 
 ## Finished scenes
