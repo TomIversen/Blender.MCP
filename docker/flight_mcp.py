@@ -11,7 +11,7 @@ from mcp.client.stdio import stdio_client
 from mcp.server.fastmcp import FastMCP
 
 ROOT = Path(__file__).resolve().parents[1]
-SCENES = ["nostromo-night-shift","endurance-ice-moon","discovery-one","serenity-desert-outpost","animated-new-year-card","ember-dragon"]
+SCENES = ["nostromo-night-shift","endurance-ice-moon","discovery-one","serenity-desert-outpost","animated-new-year-card","ember-dragon","cinder-dragon"]
 server = FastMCP("Blender Docker flights")
 
 def run(args):
@@ -36,7 +36,7 @@ def inspect_scene(scene: str, preview: bool = False) -> str:
     return run(["wsl.exe", "-d", "Ubuntu-24.04", "--", "docker", "compose", "run",
                 "--rm", "-T", "gpu" if preview else "blender",
                 f"scenes/{scene}/{scene}-generated.blend", "--python",
-                f"scripts/{scene}/inspect.py" if scene in ("animated-new-year-card","ember-dragon")
+                f"scripts/{scene}/inspect.py" if scene in ("animated-new-year-card","ember-dragon","cinder-dragon")
                 else "scripts/inspect_flight.py", "--", "preview" if preview else "check"])
 
 async def client(slug, mode):
