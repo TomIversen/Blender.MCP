@@ -51,9 +51,9 @@
 
 ## New scene ideas
 
-### Ember Dragon
+### Cinder Dragon
 
-Build a static, printable 3D dragon using MCP and headless Blender in Docker. [Model and print notes](scenes/ember-dragon/README.md)
+Build a second static dragon using MCP and headless Blender in Docker. Shape it to minimize support filament for 3D printing. [Model and print notes](scenes/cinder-dragon/README.md)
 
 ### Ember Dragon
 

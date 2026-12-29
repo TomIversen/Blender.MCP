@@ -8,7 +8,7 @@ Blender.MCP is a collection of reproducible Blender scenes, from miniature diora
 
 ## In review
 
-[Ember Dragon](scenes/ember-dragon/README.md) · [Print STL](scenes/ember-dragon/ember-dragon.stl) · [Blender project](scenes/ember-dragon/ember-dragon.blend) · [Still](scenes/ember-dragon/ember-dragon.png)
+[Cinder Dragon](scenes/cinder-dragon/README.md) · [Print STL](scenes/cinder-dragon/cinder-dragon.stl) · [Blender project](scenes/cinder-dragon/cinder-dragon.blend) · [Still](scenes/cinder-dragon/cinder-dragon.png)
 
 [Ember Dragon](scenes/ember-dragon/README.md) · [Print STL](scenes/ember-dragon/ember-dragon.stl) · [Blender project](scenes/ember-dragon/ember-dragon.blend) · [Still](scenes/ember-dragon/ember-dragon.png)
 
