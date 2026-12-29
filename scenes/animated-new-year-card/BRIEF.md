@@ -1,6 +1,6 @@
 # Animated New Year Card
 
-*Animert nyttårskort* · [Scene roadmap](../../ROADMAP.md#new-scene-ideas) · [Animated Christmas Card](../animated-christmas-card/README.md)
+*Animert nyttårskort* · [Scene roadmap](../../ROADMAP.md#animated-new-year-card) · [Animated Christmas Card](../animated-christmas-card/README.md)
 
 The last minute of the year fits inside a paper clock. On the cover of a midnight-blue card, two gold hands almost meet at twelve. As the cover lifts, the clock rises with it. Through the opening in the cover we discover that the dial belongs to a tiny harbor tower. A child in a red coat is waiting on the quay, looking up.
 

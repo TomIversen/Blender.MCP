@@ -6,18 +6,13 @@ Blender.MCP is a collection of reproducible Blender scenes, from miniature diora
 
 [View all eight flight studies locally](scenes/flight-review.html). Play all shows each still for five seconds and plays available MP4 files from the scene folders. Git excludes the films.
 
-## In review
-
-[Cinder Dragon](scenes/cinder-dragon/README.md) · [Print STL](scenes/cinder-dragon/cinder-dragon.stl) · [Blender project](scenes/cinder-dragon/cinder-dragon.blend) · [Still](scenes/cinder-dragon/cinder-dragon.png)
-
-[Ember Dragon](scenes/ember-dragon/README.md) · [Print STL](scenes/ember-dragon/ember-dragon.stl) · [Blender project](scenes/ember-dragon/ember-dragon.blend) · [Still](scenes/ember-dragon/ember-dragon.png)
-
-[Animated New Year Card](scenes/animated-new-year-card/README.md) · [Local film](scenes/animated-new-year-card/animated-new-year-card.mp4) · [Blender project](scenes/animated-new-year-card/animated-new-year-card.blend) · [4K still](scenes/animated-new-year-card/animated-new-year-card.png)
-
 ## Finished scenes
 
 | Scene | What it contains | Files |
 | --- | --- | --- |
+| [Cinder Dragon](scenes/cinder-dragon/README.md) | A sleeping dragon with folded wings and a curled tail, successfully printed without supports. | [Print STL](scenes/cinder-dragon/cinder-dragon.stl) · [Blender project](scenes/cinder-dragon/cinder-dragon.blend) · [Still](scenes/cinder-dragon/cinder-dragon.png) |
+| [Ember Dragon](scenes/ember-dragon/README.md) | A seated dragon with swept horns and outstretched wings on a round base. | [Print STL](scenes/ember-dragon/ember-dragon.stl) · [Blender project](scenes/ember-dragon/ember-dragon.blend) · [Still](scenes/ember-dragon/ember-dragon.png) |
+| [Animated New Year Card](scenes/animated-new-year-card/README.md) | A paper harbor unfolds as the clock strikes midnight and fireworks light up the fjord. | [Local film](scenes/animated-new-year-card/animated-new-year-card.mp4) · [Blender project](scenes/animated-new-year-card/animated-new-year-card.blend) · [4K still](scenes/animated-new-year-card/animated-new-year-card.png) |
 | [Nostromo on the Night Shift](scenes/nostromo-night-shift/README.md) | A maintenance cage descends through a vapor plume beside the tug’s engines. | [Blender](scenes/nostromo-night-shift/nostromo-night-shift.blend) · [Still](scenes/nostromo-night-shift/nostromo-night-shift.png) · [Local film](scenes/nostromo-night-shift/nostromo-night-shift.mp4) |
 | [Endurance over an Ice Moon](scenes/endurance-ice-moon/README.md) | A twelve-module ring rotates around a view of an icy crescent. | [Blender](scenes/endurance-ice-moon/endurance-ice-moon.blend) · [Still](scenes/endurance-ice-moon/endurance-ice-moon.png) · [Local film](scenes/endurance-ice-moon/endurance-ice-moon.mp4) |
 | [Discovery One in Profile](scenes/discovery-one/README.md) | The camera tracks along the cargo spine to the illuminated bridge. | [Blender](scenes/discovery-one/discovery-one.blend) · [Still](scenes/discovery-one/discovery-one.png) · [Local film](scenes/discovery-one/discovery-one.mp4) |

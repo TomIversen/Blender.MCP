@@ -48,8 +48,18 @@
 | [Endurance over an Ice Moon](scenes/endurance-ice-moon/) | Sunlight glints across the windows as the twelve modules rotate above an icy moon. | Complete |
 | [Discovery One in Profile](scenes/discovery-one/) | The camera tracks past the cargo pods toward the illuminated windows of the spherical command module. | Complete |
 | [Serenity at a Desert Outpost](scenes/serenity-desert-outpost/) | Serenity tilts its engines downward and rises into a hover as dust rolls past parked cargo carts. | Complete |
+| [Cinder Dragon](scenes/cinder-dragon/) | A sleeping dragon with folded wings and a curled tail, successfully printed without supports. | Complete |
+| [Ember Dragon](scenes/ember-dragon/) | A seated dragon with swept horns and outstretched wings on a round base. | Complete |
+| [Animated New Year Card](scenes/animated-new-year-card/) | A paper harbor unfolds as the clock strikes midnight and fireworks light up the fjord. | Complete |
 
 ## New scene ideas
+
+No open ideas.
+
+## Scene archive
+
+<details>
+<summary>Original concepts for the completed scenes</summary>
 
 ### Cinder Dragon
 
@@ -62,11 +72,6 @@ Build a static, printable 3D dragon using MCP and headless Blender in Docker. [M
 ### Animated New Year Card
 
 A midnight-blue card opens into a snow-covered Norwegian harbor. Once the last paper roof is upright, the clock strikes twelve and multicolored fireworks bloom over the fjord. The camera follows their reflections back to the gold words *Happy New Year 2027*. [Scene brief](scenes/animated-new-year-card/BRIEF.md)
-
-## Scene archive
-
-<details>
-<summary>Original concepts for the completed scenes</summary>
 
 ### Nostromo on the Night Shift — *Alien*
 

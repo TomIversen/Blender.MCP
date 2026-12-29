@@ -10,7 +10,9 @@ Cinder sleeps with its tail wrapped around its forepaws. The tucked hind leg car
 
 Import in millimetres at 100% scale, **105.9 × 94.9 × 61.4 mm**. Keep the flat underside on the bed. For PLA with a 0.4 mm nozzle, preview 0.16 mm layers, three walls and 12–15% infill with supports off. Check the chin and wing edges before printing. Add local supports only if needed.
 
-The mesh and reimported STL each have one closed shell with consistent winding, no detected self-intersections and no downward-facing local minima above 0.2 mm. Bed contact is 5,956 mm². Above 0.2 mm, downward facets sloping more than 45° from vertical total 47.4 mm² versus 1,512.9 mm² on [Ember](../ember-dragon/README.md). This geometric comparison cannot predict filament use. No physical print or printer-specific slicing test was performed.
+The mesh and reimported STL each have one closed shell with consistent winding, no detected self-intersections and no downward-facing local minima above 0.2 mm. Bed contact is 5,956 mm². Above 0.2 mm, downward facets sloping more than 45° from vertical total 47.4 mm² versus 1,512.9 mm² on [Ember](../ember-dragon/README.md). This geometric comparison cannot predict filament use.
+
+Cinder was successfully 3D printed without supports. The settings above are suggested starting points.
 
 ## Build with Docker
 
