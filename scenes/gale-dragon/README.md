@@ -8,11 +8,13 @@ Gale touches down on a small round plinth. Both hind feet and the tail anchor th
 
 ## Printing
 
+Gale was successfully 3D printed with supports. The supports were easy to remove after printing. The estimated print time was 5 hours 15 minutes.
+
 Import the STL in millimetres at 100% scale. The figure spans **170.9 × 101.3 × 139.5 mm** (X, Y, Z). Leave the 67.2 mm diameter base flat on the bed. Allow extra space around the wings for supports.
 
 For PLA with a 0.4 mm nozzle, try 0.16 mm layers, three walls and 15% infill. Enable organic supports. Inspect the wing scallops, chin, snout, raised claws, belly and tail in the layer preview. Some branches may need to start on the plinth. Remove supports carefully around the fingertips.
 
-Both the saved mesh and the reimported STL passed the single-shell, winding, manifold and self-intersection checks. The model has 3,280 mm² of flat bed contact. Assuming uniform density, the centre of mass projects about 24 mm inside the bottom rim. Actual balance depends on infill and walls. The geometry check found 31 downward local minima above 0.2 mm. No printer-specific slicing or physical print test was performed.
+Both the saved mesh and the reimported STL passed the single-shell, winding, manifold and self-intersection checks. The model has 3,280 mm² of flat bed contact. Assuming uniform density, the centre of mass projects about 24 mm inside the bottom rim. Actual balance depends on infill and walls. The geometry check found 31 downward local minima above 0.2 mm.
 
 ## Build with Docker
 

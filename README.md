@@ -8,12 +8,13 @@ Blender.MCP is a collection of reproducible Blender scenes, from miniature diora
 
 ## In review
 
-[Gale Dragon](scenes/gale-dragon/README.md) · [Print STL](scenes/gale-dragon/gale-dragon.stl) · [Blender project](scenes/gale-dragon/gale-dragon.blend) · [Still](scenes/gale-dragon/gale-dragon.png)
+[The Viking Longhouse](scenes/the-viking-longhouse/README.md) · [Hall STL](scenes/the-viking-longhouse/the-viking-longhouse-hall.stl) · [Roof STL](scenes/the-viking-longhouse/the-viking-longhouse-roof.stl) · [Blender project](scenes/the-viking-longhouse/the-viking-longhouse.blend) · [Still](scenes/the-viking-longhouse/the-viking-longhouse.png)
 
 ## Finished scenes
 
 | Scene | What it contains | Files |
 | --- | --- | --- |
+| [Gale Dragon](scenes/gale-dragon/README.md) | A dragon spreads its wings to land on a small basalt plinth. | [Print STL](scenes/gale-dragon/gale-dragon.stl) · [Blender project](scenes/gale-dragon/gale-dragon.blend) · [Still](scenes/gale-dragon/gale-dragon.png) |
 | [Cinder Dragon](scenes/cinder-dragon/README.md) | A sleeping dragon with folded wings and a curled tail, successfully printed without supports. | [Print STL](scenes/cinder-dragon/cinder-dragon.stl) · [Blender project](scenes/cinder-dragon/cinder-dragon.blend) · [Still](scenes/cinder-dragon/cinder-dragon.png) |
 | [Ember Dragon](scenes/ember-dragon/README.md) | A seated dragon with swept horns and outstretched wings on a round base. | [Print STL](scenes/ember-dragon/ember-dragon.stl) · [Blender project](scenes/ember-dragon/ember-dragon.blend) · [Still](scenes/ember-dragon/ember-dragon.png) |
 | [Animated New Year Card](scenes/animated-new-year-card/README.md) | A paper harbor unfolds as the clock strikes midnight and fireworks light up the fjord. | [Local film](scenes/animated-new-year-card/animated-new-year-card.mp4) · [Blender project](scenes/animated-new-year-card/animated-new-year-card.blend) · [4K still](scenes/animated-new-year-card/animated-new-year-card.png) |

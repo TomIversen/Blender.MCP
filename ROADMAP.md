@@ -51,12 +51,9 @@
 | [Cinder Dragon](scenes/cinder-dragon/) | A sleeping dragon with folded wings and a curled tail, successfully printed without supports. | Complete |
 | [Ember Dragon](scenes/ember-dragon/) | A seated dragon with swept horns and outstretched wings on a round base. | Complete |
 | [Animated New Year Card](scenes/animated-new-year-card/) | A paper harbor unfolds as the clock strikes midnight and fireworks light up the fjord. | Complete |
+| [Gale Dragon](scenes/gale-dragon/) | A dragon landing on a basalt plinth, successfully printed with supports. | Complete |
 
 ## New scene ideas
-
-### Gale Dragon
-
-Create a printable 3D model of a dragon landing on a small plinth. [Model and print notes](scenes/gale-dragon/README.md)
 
 ### Printable sculptures
 
@@ -99,6 +96,10 @@ The dragon series can follow one creature from hatchling to elder. Start with Th
 
 <details>
 <summary>Original concepts for the completed scenes</summary>
+
+### Gale Dragon
+
+Create a printable 3D model of a dragon landing on a small plinth. [Model and print notes](scenes/gale-dragon/README.md)
 
 ### Cinder Dragon
 

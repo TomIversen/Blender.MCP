@@ -6,7 +6,7 @@ Build any scene with `.\build.ps1 <scene-slug>` in PowerShell. Use the scene fol
 
 ## Docker MCP builds
 
-The [MCP server and client](../docker/flight_mcp.py) use the Python MCP SDK over standard input and output on Windows. The server runs the PowerShell build wrapper and reopens the saved project in Blender in Docker. It supports the four flights below, the [Animated New Year Card](#animated-new-year-card), [Ember Dragon](#ember-dragon), [Cinder Dragon](#cinder-dragon) and [Gale Dragon](#gale-dragon). It needs no desktop Blender session, network listener or client configuration change.
+The [MCP server and client](../docker/flight_mcp.py) use the Python MCP SDK over standard input and output on Windows. The server runs the PowerShell build wrapper and reopens the saved project in Blender in Docker. It supports the four flights below, the [Animated New Year Card](#animated-new-year-card), [Ember Dragon](#ember-dragon), [Cinder Dragon](#cinder-dragon), [Gale Dragon](#gale-dragon) and [The Viking Longhouse](#the-viking-longhouse). It needs no desktop Blender session, network listener or client configuration change.
 
 Install PowerShell 7 and uv alongside the [WSL2 Docker setup](../docker/README.md#install-or-rebuild-the-image). On a fresh machine, omit `--offline` on the first call so uv can cache the MCP 1.x SDK. Use `build` for a fresh build and readback, or `check` for an existing generated project. To connect another stdio MCP client, pass `server` in place of both scene and mode.
 
@@ -20,6 +20,17 @@ The builders share [geometry and lighting tools](flight_tools.py). Each scene gu
 - [Endurance over an Ice Moon](../scenes/endurance-ice-moon/README.md) · [endurance-ice-moon](endurance-ice-moon/build_scene.py)
 - [Discovery One in Profile](../scenes/discovery-one/README.md) · [discovery-one](discovery-one/build_scene.py)
 - [Serenity at a Desert Outpost](../scenes/serenity-desert-outpost/README.md) · [serenity-desert-outpost](serenity-desert-outpost/build_scene.py)
+
+## The Viking Longhouse
+
+The [builder](the-viking-longhouse/build_scene.py) keeps the hall and lift-off roof editable. The [inspector](the-viking-longhouse/inspect.py) exports four millimetre STL files, including a pair of test corners, and checks clearances. The [print guide](../scenes/the-viking-longhouse/README.md) covers orientation, fit and layer checks.
+
+```powershell
+uv run --offline --with "mcp<2" python docker/flight_mcp.py the-viking-longhouse build
+.\render.ps1 the-viking-longhouse -Format Still
+uv run --offline --with "mcp<2" python docker/flight_mcp.py the-viking-longhouse preview
+.\verify.ps1 the-viking-longhouse -Format Still
+```
 
 ## Gale Dragon
 
