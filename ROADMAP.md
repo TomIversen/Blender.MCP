@@ -58,6 +58,43 @@
 
 Create a printable 3D model of a dragon landing on a small plinth. [Model and print notes](scenes/gale-dragon/README.md)
 
+### Printable sculptures
+
+| Scene | Concept | Estimated support needs |
+| --- | --- | --- |
+| [The Dragon's Egg](scenes/the-dragons-egg/brief.md) | A hatchling peeks through a jagged opening in a cracked dragon egg. | Low |
+| [Guardian of the Library](scenes/guardian-of-the-library/brief.md) | A dragon asleep on a stack of old books doubles as a bookend. | Low |
+| [The Ancient Dragon Skull](scenes/the-ancient-dragon-skull/brief.md) | A horned dragon skull with worn teeth rests on a museum stand. | Medium |
+| [The Mushroom Village](scenes/the-mushroom-village/brief.md) | A winding stair leads to a tiny house inside a mushroom stem. | Low |
+| [The Mechanical Owl](scenes/the-mechanical-owl/brief.md) | A clockwork owl perches on a brass housing with gears beneath its layered feathers. | Medium |
+| [The Viking Longhouse](scenes/the-viking-longhouse/brief.md) | A removable roof with carved dragon heads reveals a Viking longhouse interior. | Low |
+| [The Kraken](scenes/the-kraken/brief.md) | A kraken wraps its tentacles around a listing sailing ship as the bow slips beneath the waves. | High |
+| [The Mountain Fortress](scenes/the-mountain-fortress/brief.md) | A stairway cut into a cliff connects a medieval gatehouse to a summit keep. | Low |
+
+The dragon series can follow one creature from hatchling to elder. Start with The Dragon's Egg and carry the same horn shape and scale pattern through later models.
+
+### Animated scenes
+
+| Scene | Concept | Duration |
+| --- | --- | --- |
+| [The Last Lightkeeper](scenes/the-last-lightkeeper/brief.md) | A keeper climbs a lighthouse staircase to relight the beacon during a storm. | 30 s |
+| [The Clockwork Dragon](scenes/the-clockwork-dragon/brief.md) | A clockwork dragon wakes on a watchmaker’s bench as its spring unwinds. | 25 s |
+| [Northern Lights Express](scenes/northern-lights-express/brief.md) | A night train winds through northern Norway beneath a slowly shifting aurora. | 30 s |
+| [The Hidden Submarine](scenes/the-hidden-submarine/brief.md) | A submarine discovers a submerged city among bioluminescent plants. | 30 s |
+| [The Impossible Machine](scenes/the-impossible-machine/brief.md) | A chain reaction of marbles, levers and counterweights pours a cup of coffee. | 45 s |
+| [A Year in Thirty Seconds](scenes/a-year-in-thirty-seconds/brief.md) | A lone tree beside a lake passes through four seasons in a single view. | 30 s |
+| [The Dragon's Lair](scenes/the-dragons-lair/brief.md) | A camera glides through a treasure cave until a sleeping dragon opens one eye. | 20 s |
+
+### Functional prints
+
+| Scene | Concept |
+| --- | --- |
+| [Dragon Phone Stand](scenes/dragon-phone-stand/brief.md) | A dragon cradles a phone between its wings, with a clear path for a charging cable. |
+| [Castle Dice Tower](scenes/castle-dice-tower/brief.md) | Dice tumble through staggered ramps inside a castle and roll out through the gate into a tray. |
+| [Dragon Headphone Stand](scenes/dragon-headphone-stand/brief.md) | A dragon on a cliff supports a headset on a broad saddle between its wings. |
+| [Rotating Planetary Gear](scenes/rotating-planetary-gear/brief.md) | A hand-driven sun gear turns three planets inside a fixed ring and rotates the carrier. |
+| [Secret Book Box](scenes/secret-book-box/brief.md) | A disguised book opens a hidden compartment when a spine ornament slides into place. |
+
 ## Scene archive
 
 <details>
