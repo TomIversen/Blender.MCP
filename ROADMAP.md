@@ -54,7 +54,9 @@
 
 ## New scene ideas
 
-No open ideas.
+### Gale Dragon
+
+Create a printable 3D model of a dragon landing on a small plinth. [Model and print notes](scenes/gale-dragon/README.md)
 
 ## Scene archive
 

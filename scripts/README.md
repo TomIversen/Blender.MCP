@@ -6,7 +6,7 @@ Build any scene with `.\build.ps1 <scene-slug>` in PowerShell. Use the scene fol
 
 ## Docker MCP builds
 
-The [MCP server and client](../docker/flight_mcp.py) use the Python MCP SDK over standard input and output on Windows. The server runs the PowerShell build wrapper and reopens the saved project in Blender in Docker. It supports the four flights below, the [Animated New Year Card](#animated-new-year-card), [Ember Dragon](#ember-dragon) and [Cinder Dragon](#cinder-dragon). It needs no desktop Blender session, network listener or client configuration change.
+The [MCP server and client](../docker/flight_mcp.py) use the Python MCP SDK over standard input and output on Windows. The server runs the PowerShell build wrapper and reopens the saved project in Blender in Docker. It supports the four flights below, the [Animated New Year Card](#animated-new-year-card), [Ember Dragon](#ember-dragon), [Cinder Dragon](#cinder-dragon) and [Gale Dragon](#gale-dragon). It needs no desktop Blender session, network listener or client configuration change.
 
 Install PowerShell 7 and uv alongside the [WSL2 Docker setup](../docker/README.md#install-or-rebuild-the-image). On a fresh machine, omit `--offline` on the first call so uv can cache the MCP 1.x SDK. Use `build` for a fresh build and readback, or `check` for an existing generated project. To connect another stdio MCP client, pass `server` in place of both scene and mode.
 
@@ -20,6 +20,16 @@ The builders share [geometry and lighting tools](flight_tools.py). Each scene gu
 - [Endurance over an Ice Moon](../scenes/endurance-ice-moon/README.md) · [endurance-ice-moon](endurance-ice-moon/build_scene.py)
 - [Discovery One in Profile](../scenes/discovery-one/README.md) · [discovery-one](discovery-one/build_scene.py)
 - [Serenity at a Desert Outpost](../scenes/serenity-desert-outpost/README.md) · [serenity-desert-outpost](serenity-desert-outpost/build_scene.py)
+
+## Gale Dragon
+
+The [builder](gale-dragon/build_scene.py) uses [Ember's distance fields](ember-dragon/field.py) to join a landing dragon to a small plinth. The [MCP inspection](gale-dragon/inspect.py) checks the geometry, exports and reimports the STL, and estimates the centre of mass for uniform density. See the [print notes](../scenes/gale-dragon/README.md) for support placement.
+
+```powershell
+uv run --offline --with "mcp<2" python docker/flight_mcp.py gale-dragon build
+.\render.ps1 gale-dragon -Format Still
+.\verify.ps1 gale-dragon -Format Still
+```
 
 ## Cinder Dragon
 

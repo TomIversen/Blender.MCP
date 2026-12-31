@@ -6,6 +6,10 @@ Blender.MCP is a collection of reproducible Blender scenes, from miniature diora
 
 [View all eight flight studies locally](scenes/flight-review.html). Play all shows each still for five seconds and plays available MP4 files from the scene folders. Git excludes the films.
 
+## In review
+
+[Gale Dragon](scenes/gale-dragon/README.md) · [Print STL](scenes/gale-dragon/gale-dragon.stl) · [Blender project](scenes/gale-dragon/gale-dragon.blend) · [Still](scenes/gale-dragon/gale-dragon.png)
+
 ## Finished scenes
 
 | Scene | What it contains | Files |
