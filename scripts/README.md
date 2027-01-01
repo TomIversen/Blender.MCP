@@ -6,7 +6,7 @@ Build any scene with `.\build.ps1 <scene-slug>` in PowerShell. Use the scene fol
 
 ## Docker MCP builds
 
-The [MCP server and client](../docker/flight_mcp.py) use the Python MCP SDK over standard input and output on Windows. The server runs the PowerShell build wrapper and reopens the saved project in Blender in Docker. It supports the four flights below, the [Animated New Year Card](#animated-new-year-card), [Ember Dragon](#ember-dragon), [Cinder Dragon](#cinder-dragon), [Gale Dragon](#gale-dragon) and [The Viking Longhouse](#the-viking-longhouse). It needs no desktop Blender session, network listener or client configuration change.
+The [MCP server and client](../docker/flight_mcp.py) use the Python MCP SDK over standard input and output on Windows. The server runs the PowerShell build wrapper and reopens the saved project in Blender in Docker. It supports the four flights below, the [Animated New Year Card](#animated-new-year-card), [Ember Dragon](#ember-dragon), [Cinder Dragon](#cinder-dragon), [Gale Dragon](#gale-dragon), [The Viking Longhouse](#the-viking-longhouse), [Dragon Phone Stand](#dragon-phone-stand) and [The Dragon's Egg](#the-dragons-egg). It needs no desktop Blender session, network listener or client configuration change.
 
 Install PowerShell 7 and uv alongside the [WSL2 Docker setup](../docker/README.md#install-or-rebuild-the-image). On a fresh machine, omit `--offline` on the first call so uv can cache the MCP 1.x SDK. Use `build` for a fresh build and readback, or `check` for an existing generated project. To connect another stdio MCP client, pass `server` in place of both scene and mode.
 
@@ -20,6 +20,28 @@ The builders share [geometry and lighting tools](flight_tools.py). Each scene gu
 - [Endurance over an Ice Moon](../scenes/endurance-ice-moon/README.md) · [endurance-ice-moon](endurance-ice-moon/build_scene.py)
 - [Discovery One in Profile](../scenes/discovery-one/README.md) · [discovery-one](discovery-one/build_scene.py)
 - [Serenity at a Desert Outpost](../scenes/serenity-desert-outpost/README.md) · [serenity-desert-outpost](serenity-desert-outpost/build_scene.py)
+
+## Dragon Phone Stand
+
+The [builder](dragon-phone-stand/build_scene.py) creates a one-piece cradle and a separate cased phone. The [inspector](dragon-phone-stand/inspect.py) exports and checks the STL. See the [print notes](../scenes/dragon-phone-stand/README.md) for the [fit test](dragon-phone-stand/fit.py) and both render commands.
+
+```powershell
+uv run --offline --with "mcp<2" python docker/flight_mcp.py dragon-phone-stand build
+.\render.ps1 dragon-phone-stand -Format Still
+uv run --offline --with "mcp<2" python docker/flight_mcp.py dragon-phone-stand preview
+.\verify.ps1 dragon-phone-stand -Format Still
+```
+
+## The Dragon's Egg
+
+The [builder](the-dragons-egg/build_scene.py) combines [Ember’s distance fields](ember-dragon/field.py) with the layer shaping used for Cinder. The [inspector](the-dragons-egg/inspect.py) checks the STL and renders a single-colour view. See the [print notes](../scenes/the-dragons-egg/README.md) for the cross-section test.
+
+```powershell
+uv run --offline --with "mcp<2" python docker/flight_mcp.py the-dragons-egg build
+.\render.ps1 the-dragons-egg -Format Still
+uv run --offline --with "mcp<2" python docker/flight_mcp.py the-dragons-egg preview
+.\verify.ps1 the-dragons-egg -Format Still
+```
 
 ## The Viking Longhouse
 

@@ -8,6 +8,8 @@ Use the tail as a front lip and the folded wings as two broad backrests. Leave t
 
 ## Fit and mechanism
 
+With the case fitted, the iPhone 18 Pro Max measures 84 mm wide and 13 mm thick at the lower edge and 15 mm thick at the camera surround. Space the wings 86 mm apart, leaving 1 mm on each side when centred. Set the backrest at 65° to the tabletop. Leave a 15 mm gap between the backrest and the front lip, measured perpendicular to the backrest, for 2 mm of total clearance. Check that any raised camera surround clears the wings.
+
 Expose phone width, thickness including the case, viewing angle, lip depth and connector clearance. Round the contact surfaces and keep the wings clear of side buttons.
 
 ## Preview and checks

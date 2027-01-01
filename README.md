@@ -6,6 +6,12 @@ Blender.MCP is a collection of reproducible Blender scenes, from miniature diora
 
 [View all eight flight studies locally](scenes/flight-review.html). Play all shows each still for five seconds and plays available MP4 files from the scene folders. Git excludes the films.
 
+## In review
+
+[Dragon Phone Stand](scenes/dragon-phone-stand/README.md) · [Print STL](scenes/dragon-phone-stand/dragon-phone-stand.stl) · [Blender project](scenes/dragon-phone-stand/dragon-phone-stand.blend) · [With phone](scenes/dragon-phone-stand/dragon-phone-stand.png) · [Bare stand](scenes/dragon-phone-stand/dragon-phone-stand-single.png)
+
+[The Dragon's Egg](scenes/the-dragons-egg/README.md) · [Print STL](scenes/the-dragons-egg/the-dragons-egg.stl) · [Blender project](scenes/the-dragons-egg/the-dragons-egg.blend) · [Painted](scenes/the-dragons-egg/the-dragons-egg.png) · [Single colour](scenes/the-dragons-egg/the-dragons-egg-single.png)
+
 ## Finished scenes
 
 [Static scenes](#static-scenes) · [Animated scenes and films](#animated-scenes-and-films) · [3D models for printing](#3d-models-for-printing)
