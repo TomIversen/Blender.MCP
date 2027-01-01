@@ -2,55 +2,69 @@
 
 ## Completed scenes
 
+[Static scenes](#static-scenes) · [Animated scenes and films](#animated-scenes-and-films) · [3D models for printing](#3d-models-for-printing)
+
+### Static scenes
+
+| Scene | Description | Status |
+| --- | --- | --- |
+| [Matchbox Café](scenes/matchbox-cafe/) | An open matchbox with a café counter, miniature tables, and a matchstick streetlamp outside. | Complete |
+| [Parametric City](scenes/parametric-city/) | Use Geometry Nodes to control the number of blocks, building height, and amount of green space. | Complete |
+| [Room from a Sketch](scenes/room-from-sketch/) | Turn a hand-drawn floor plan into a furnished room that can be viewed from several camera angles. | Complete |
+| [A Winter Morning Through the Kitchen Window](scenes/winter-kitchen-window/) | A warm kitchen sill and snowy garden, with a camera focus shift from coffee to the neighbor outside. | Complete |
+| [Orange and Cloves](scenes/orange-and-cloves/) | A half-studded orange, loose cloves, and curled peel on a worn wooden table in soft window light. | Complete |
+| [A Christmas Bauble on the Mountain Plateau](scenes/christmas-bauble-mountain-plateau/) | A glossy red ornament lies half buried in windblown snow, with a small gnome and a boot trail beneath layered mountain ridges. | Complete |
+| [The Watchmaker's Bench](scenes/the-watchmakers-bench/) | A macro still shows the gears, balance spring, and ruby bearings of an open pocket watch beside the tools used to service it. | Complete |
+| [A Greenhouse After the Rain](scenes/greenhouse-after-the-rain/) | A water drop hangs from the tip of a bent seedling leaf and refracts nearby greenhouse glazing. A shallow focus keeps the drop and leaf edge distinct from the misty greenhouse behind. | Complete |
+| [A Dropped Pomegranate](scenes/dropped-pomegranate/) | A split pomegranate and its pith sit on pale limestone. A trail of translucent arils and a little juice lead from the fruit to a single foreground seed. | Complete |
+| [Compact Home 70](scenes/compact-home/) | A raised two-bedroom home in a Thai village with a covered terrace and an interactive room tour. | Complete |
+| [USS Voyager](scenes/uss-voyager/) | An editable model of NCC-74656 based on three supplied reference images. | Complete |
+| [Millennium Falcon](scenes/millennium-falcon/) | An editable model of the classic freighter with a round radar dish, based on six photographs of the studio miniature. | Complete |
+
+### Animated scenes and films
+
 | Scene | Description | Status |
 | --- | --- | --- |
 | [Cabin in a Snow Globe](scenes/snow-globe/) | A tiny cabin with glowing windows, snow-covered spruce trees, falling snow, and an orbiting camera. | Complete |
-| [Matchbox Café](scenes/matchbox-cafe/) | An open matchbox with a café counter, miniature tables, and a matchstick streetlamp outside. | Complete |
 | [3D Logo Sign](scenes/logo-sign/) | Turn a name or simple logo into a brushed-metal, glass, or neon sign and animate the lights switching on. | Complete |
-| [Parametric City](scenes/parametric-city/) | Use Geometry Nodes to control the number of blocks, building height, and amount of green space. | Complete |
 | [Marble Run](scenes/marble-run/) | A marble rolls down a spiral, knocks over dominoes, and rings a bell. | Complete |
-| [Room from a Sketch](scenes/room-from-sketch/) | Turn a hand-drawn floor plan into a furnished room that can be viewed from several camera angles. | Complete |
 | [Santa's Emergency Landing](scenes/santas-emergency-landing/) | Santa digs out a stranded sleigh while the reindeer sits on a gift. The sleigh breaks loose and slides downhill. | Complete |
 | [The Last Bus Stop](scenes/the-last-bus-stop/) | A snowy bus stop at blue hour, with a lone traveler, a trail of footprints, and an animated bus approaching with its headlights on. | Complete |
-| [A Winter Morning Through the Kitchen Window](scenes/winter-kitchen-window/) | A warm kitchen sill and snowy garden, with a camera focus shift from coffee to the neighbor outside. | Complete |
 | [The Gnomes Decorate the Forest](scenes/gnomes-decorate-the-forest/) | Three gnomes bring a sled and a string of lights to a snowy spruce. The tree lights up once the star is in place. | Complete |
 | [The Christmas Market After Closing](scenes/christmas-market-after-closing/) | A camera follows footprints between closed market stalls and finds a red mitten in the snow. | Complete |
 | [Christmas Mail in a Snowstorm](scenes/christmas-mail-in-a-snowstorm/) | A gnome on skis catches an envelope blown away by a gust and delivers it to a red mailbox. | Complete |
 | [The Barn Gnome and the Bowl of Porridge](scenes/barn-gnome-and-porridge/) | A ginger cat climbs three snowy steps to the gnome's porridge while the gnome looks into the barn. | Complete |
-| [Orange and Cloves](scenes/orange-and-cloves/) | A half-studded orange, loose cloves, and curled peel on a worn wooden table in soft window light. | Complete |
 | [A Frozen Pond at Blue Hour](scenes/frozen-pond-blue-hour/) | A pair of skates rests on a snowy bank where curved skate marks catch the last light. Reeds sway and snow drifts across the pond. | Complete |
 | [Polar Night at the Quay](scenes/polar-night-at-the-quay/) | A single work lamp aboard a moored fishing boat lights a snowy quay. The boat rocks as ripples break up its reflection. | Complete |
 | [New Year's Eve from an Attic Window](scenes/new-years-eve-attic-window/) | From a dark timber attic, a small window looks over snow-covered rooftops. Four fireworks light the frame and beams in bursts of color. | Complete |
-| [A Christmas Bauble on the Mountain Plateau](scenes/christmas-bauble-mountain-plateau/) | A glossy red ornament lies half buried in windblown snow, with a small gnome and a boot trail beneath layered mountain ridges. | Complete |
 | [The Christmas Tree on the Frozen Lake](scenes/christmas-tree-frozen-lake/) | The camera glides from a red ornament on the shore to a lone decorated spruce, with colored lights reflected on the ice. | Complete |
 | [The Gnome's Christmas Workshop Beneath the Snow](scenes/gnomes-christmas-workshop-beneath-snow/) | A cutaway shows a gnome painting a toy wagon at a workbench beneath a snow-covered spruce. A wooden train circles the floor as smoke drifts from a brass chimney above. | Complete |
 | [Kelp Forest at Low Tide](scenes/kelp-forest-at-low-tide/) | A silver fish passes through swaying kelp as rippled sunlight drifts over the seabed. | Complete |
 | [Lighthouse in Sea Fog](scenes/lighthouse-in-sea-fog/) | A rotating lighthouse beam crosses the fog and briefly lights up a bell buoy rocking offshore. | Complete |
-| [The Watchmaker's Bench](scenes/the-watchmakers-bench/) | A macro still shows the gears, balance spring, and ruby bearings of an open pocket watch beside the tools used to service it. | Complete |
 | [A Paper Fjord in an Open Book](scenes/paper-fjord-in-an-open-book/) | A pop-up atlas opens to reveal a paper fjord, folded cliffs, cutout spruces, and a tiny ferry that rises on a tab. | Complete |
 | [Rain on the Tram Table](scenes/rain-on-the-tram-table/) | A tram ticket and wet umbrella sit under the window. Rain slides down the glass as a passing streetcar sends warm reflections across the varnished tabletop. | Complete |
-| [A Greenhouse After the Rain](scenes/greenhouse-after-the-rain/) | A water drop hangs from the tip of a bent seedling leaf and refracts nearby greenhouse glazing. A shallow focus keeps the drop and leaf edge distinct from the misty greenhouse behind. | Complete |
 | [An Old Mill Under the Floorboards](scenes/old-mill-under-the-floorboards/) | A timber mill in cutaway exposes a waterwheel, wooden gears, millstones, and a chute that drops flour into an open sack. | Complete |
 | [A Printshop in Two Colors](scenes/printshop-in-two-colors/) | A blank sheet on a hand-cranked proof press lifts to reveal a navy and vermilion railway poster. One ink layer sits slightly out of register. | Complete |
 | [A Weather Station Above the Clouds](scenes/weather-station-above-the-clouds/) | Cup anemometers turn beside a small summit shelter. The first warm light reaches the ridge as a drifting cloud bank uncovers a neighboring peak. | Complete |
-| [A Dropped Pomegranate](scenes/dropped-pomegranate/) | A split pomegranate and its pith sit on pale limestone. A trail of translucent arils and a little juice lead from the fruit to a single foreground seed. | Complete |
 | [Animated Christmas Card](scenes/animated-christmas-card/) | A pop-up village comes to life beneath the northern lights. [Original brief](scenes/animated-christmas-card/BRIEF.md) | Complete |
 | [Winter Rally on the Living Room Floor](scenes/winter-rally/) | Two toy cars race through a snowy landscape beneath the Christmas tree and emerge from a tunnel at the finish line. | Complete |
-| [Compact Home 70](scenes/compact-home/) | A raised two-bedroom home in a Thai village with a covered terrace and an interactive room tour. | Complete |
 | [The Bookshelf to Harbour Rally](scenes/bookshelf-to-harbour-rally/) | Six Matchbox cars race from a bookshelf to a handmade Norwegian harbour. [Original brief](scenes/bookshelf-to-harbour-rally/BRIEF.md) | Complete |
 | [The Rainforest Suspension Bridge](scenes/rainforest-suspension-bridge/) | An orange leaf slips off a rain-soaked footbridge as the mist reveals the river below. [Original brief](scenes/rainforest-suspension-bridge/brief.md) | Complete |
 | [The Last Train Through the Mountains](scenes/last-train-through-the-mountains/) | A steam train crosses a Norwegian gorge and passes Skardli station at dusk. [Original brief](scenes/last-train-through-the-mountains/brief.md) | Complete |
-| [USS Voyager](scenes/uss-voyager/) | An editable model of NCC-74656 based on three supplied reference images. | Complete |
-| [Millennium Falcon](scenes/millennium-falcon/) | An editable model of the classic freighter with a round radar dish, based on six photographs of the studio miniature. | Complete |
 | [USS Enterprise in Drydock](scenes/enterprise-drydock/) | An inspection pod sweeps its searchlight across the underside of the refitted NCC-1701 in a 12-second shot. | Complete |
 | [X-wing at First Light](scenes/x-wing-at-first-light/) | Red Five lifts off from a rain-soaked apron as ripples break up its reflection. | Complete |
 | [Nostromo on the Night Shift](scenes/nostromo-night-shift/) | A maintenance cage descends through escaping vapor beside the tug’s engines. | Complete |
 | [Endurance over an Ice Moon](scenes/endurance-ice-moon/) | Sunlight glints across the windows as the twelve modules rotate above an icy moon. | Complete |
 | [Discovery One in Profile](scenes/discovery-one/) | The camera tracks past the cargo pods toward the illuminated windows of the spherical command module. | Complete |
 | [Serenity at a Desert Outpost](scenes/serenity-desert-outpost/) | Serenity tilts its engines downward and rises into a hover as dust rolls past parked cargo carts. | Complete |
+| [Animated New Year Card](scenes/animated-new-year-card/) | A paper harbor unfolds as the clock strikes midnight and fireworks light up the fjord. | Complete |
+
+### 3D models for printing
+
+| Scene | Description | Status |
+| --- | --- | --- |
 | [Cinder Dragon](scenes/cinder-dragon/) | A sleeping dragon with folded wings and a curled tail, successfully printed without supports. | Complete |
 | [Ember Dragon](scenes/ember-dragon/) | A seated dragon with swept horns and outstretched wings on a round base. | Complete |
-| [Animated New Year Card](scenes/animated-new-year-card/) | A paper harbor unfolds as the clock strikes midnight and fireworks light up the fjord. | Complete |
 | [Gale Dragon](scenes/gale-dragon/) | A dragon landing on a basalt plinth, successfully printed with supports. | Complete |
 
 ## New scene ideas
