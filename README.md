@@ -6,10 +6,6 @@ Blender.MCP is a collection of reproducible Blender scenes, from miniature diora
 
 [View all eight flight studies locally](scenes/flight-review.html). Play all shows each still for five seconds and plays available MP4 files from the scene folders. Git excludes the films.
 
-## In review
-
-[The Viking Longhouse](scenes/the-viking-longhouse/README.md) · [Hall STL](scenes/the-viking-longhouse/the-viking-longhouse-hall.stl) · [Roof STL](scenes/the-viking-longhouse/the-viking-longhouse-roof.stl) · [Blender project](scenes/the-viking-longhouse/the-viking-longhouse.blend) · [Still](scenes/the-viking-longhouse/the-viking-longhouse.png)
-
 ## Finished scenes
 
 [Static scenes](#static-scenes) · [Animated scenes and films](#animated-scenes-and-films) · [3D models for printing](#3d-models-for-printing)
@@ -73,6 +69,7 @@ Blender.MCP is a collection of reproducible Blender scenes, from miniature diora
 
 | Scene | What it contains | Files |
 | --- | --- | --- |
+| [The Viking Longhouse](scenes/the-viking-longhouse/README.md) | A removable roof with carved dragon heads reveals a Viking longhouse interior. | [Hall STL](scenes/the-viking-longhouse/the-viking-longhouse-hall.stl) · [Roof STL](scenes/the-viking-longhouse/the-viking-longhouse-roof.stl) · [Blender project](scenes/the-viking-longhouse/the-viking-longhouse.blend) · [Still](scenes/the-viking-longhouse/the-viking-longhouse.png) |
 | [Gale Dragon](scenes/gale-dragon/README.md) | A dragon spreads its wings to land on a small basalt plinth. | [Print STL](scenes/gale-dragon/gale-dragon.stl) · [Blender project](scenes/gale-dragon/gale-dragon.blend) · [Still](scenes/gale-dragon/gale-dragon.png) |
 | [Cinder Dragon](scenes/cinder-dragon/README.md) | A sleeping dragon with folded wings and a curled tail, successfully printed without supports. | [Print STL](scenes/cinder-dragon/cinder-dragon.stl) · [Blender project](scenes/cinder-dragon/cinder-dragon.blend) · [Still](scenes/cinder-dragon/cinder-dragon.png) |
 | [Ember Dragon](scenes/ember-dragon/README.md) | A seated dragon with swept horns and outstretched wings on a round base. | [Print STL](scenes/ember-dragon/ember-dragon.stl) · [Blender project](scenes/ember-dragon/ember-dragon.blend) · [Still](scenes/ember-dragon/ember-dragon.png) |

@@ -65,6 +65,7 @@
 | --- | --- | --- |
 | [Cinder Dragon](scenes/cinder-dragon/) | A sleeping dragon with folded wings and a curled tail, successfully printed without supports. | Complete |
 | [Ember Dragon](scenes/ember-dragon/) | A seated dragon with swept horns and outstretched wings on a round base. | Complete |
+| [The Viking Longhouse](scenes/the-viking-longhouse/) | A removable roof with carved dragon heads reveals a Viking longhouse interior. | Complete |
 | [Gale Dragon](scenes/gale-dragon/) | A dragon landing on a basalt plinth, successfully printed with supports. | Complete |
 
 ## New scene ideas
@@ -78,7 +79,6 @@
 | [The Ancient Dragon Skull](scenes/the-ancient-dragon-skull/brief.md) | A horned dragon skull with worn teeth rests on a museum stand. | Medium |
 | [The Mushroom Village](scenes/the-mushroom-village/brief.md) | A winding stair leads to a tiny house inside a mushroom stem. | Low |
 | [The Mechanical Owl](scenes/the-mechanical-owl/brief.md) | A clockwork owl perches on a brass housing with gears beneath its layered feathers. | Medium |
-| [The Viking Longhouse](scenes/the-viking-longhouse/brief.md) | A removable roof with carved dragon heads reveals a Viking longhouse interior. | Low |
 | [The Kraken](scenes/the-kraken/brief.md) | A kraken wraps its tentacles around a listing sailing ship as the bow slips beneath the waves. | High |
 | [The Mountain Fortress](scenes/the-mountain-fortress/brief.md) | A stairway cut into a cliff connects a medieval gatehouse to a summit keep. | Low |
 
@@ -110,6 +110,10 @@ The dragon series can follow one creature from hatchling to elder. Start with Th
 
 <details>
 <summary>Original concepts for the completed scenes</summary>
+
+### The Viking Longhouse
+
+A removable roof with carved dragon heads reveals a Viking longhouse interior. [Original brief](scenes/the-viking-longhouse/brief.md) · [Model and print notes](scenes/the-viking-longhouse/README.md)
 
 ### Gale Dragon
 

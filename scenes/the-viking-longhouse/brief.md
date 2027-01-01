@@ -1,6 +1,6 @@
 # The Viking Longhouse
 
-[Scene roadmap](../../ROADMAP.md#printable-sculptures) · Printable sculptures
+[Scene roadmap](../../ROADMAP.md#the-viking-longhouse) · [Completed model](README.md)
 
 A removable roof with carved dragon heads reveals a Viking longhouse interior.
 
