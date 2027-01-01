@@ -8,8 +8,6 @@ Blender.MCP is a collection of reproducible Blender scenes, from miniature diora
 
 ## In review
 
-[Dragon Phone Stand](scenes/dragon-phone-stand/README.md) · [Print STL](scenes/dragon-phone-stand/dragon-phone-stand.stl) · [Blender project](scenes/dragon-phone-stand/dragon-phone-stand.blend) · [With phone](scenes/dragon-phone-stand/dragon-phone-stand.png) · [Bare stand](scenes/dragon-phone-stand/dragon-phone-stand-single.png)
-
 [The Dragon's Egg](scenes/the-dragons-egg/README.md) · [Print STL](scenes/the-dragons-egg/the-dragons-egg.stl) · [Blender project](scenes/the-dragons-egg/the-dragons-egg.blend) · [Painted](scenes/the-dragons-egg/the-dragons-egg.png) · [Single colour](scenes/the-dragons-egg/the-dragons-egg-single.png)
 
 ## Finished scenes
@@ -75,6 +73,7 @@ Blender.MCP is a collection of reproducible Blender scenes, from miniature diora
 
 | Scene | What it contains | Files |
 | --- | --- | --- |
+| [Dragon Phone Stand](scenes/dragon-phone-stand/README.md) | A dragon holds a phone between its wings and hides the charging cable under the base. Printed without supports. | [Print STL](scenes/dragon-phone-stand/dragon-phone-stand.stl) · [Blender project](scenes/dragon-phone-stand/dragon-phone-stand.blend) · [With phone](scenes/dragon-phone-stand/dragon-phone-stand.png) · [Bare stand](scenes/dragon-phone-stand/dragon-phone-stand-single.png) · [Cable route](scenes/dragon-phone-stand/dragon-phone-stand-underside.png) |
 | [The Viking Longhouse](scenes/the-viking-longhouse/README.md) | A removable roof with carved dragon heads reveals a Viking longhouse interior. | [Hall STL](scenes/the-viking-longhouse/the-viking-longhouse-hall.stl) · [Roof STL](scenes/the-viking-longhouse/the-viking-longhouse-roof.stl) · [Blender project](scenes/the-viking-longhouse/the-viking-longhouse.blend) · [Still](scenes/the-viking-longhouse/the-viking-longhouse.png) |
 | [Gale Dragon](scenes/gale-dragon/README.md) | A dragon spreads its wings to land on a small basalt plinth. | [Print STL](scenes/gale-dragon/gale-dragon.stl) · [Blender project](scenes/gale-dragon/gale-dragon.blend) · [Still](scenes/gale-dragon/gale-dragon.png) |
 | [Cinder Dragon](scenes/cinder-dragon/README.md) | A sleeping dragon with folded wings and a curled tail, successfully printed without supports. | [Print STL](scenes/cinder-dragon/cinder-dragon.stl) · [Blender project](scenes/cinder-dragon/cinder-dragon.blend) · [Still](scenes/cinder-dragon/cinder-dragon.png) |

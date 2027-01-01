@@ -67,6 +67,7 @@
 | [Ember Dragon](scenes/ember-dragon/) | A seated dragon with swept horns and outstretched wings on a round base. | Complete |
 | [The Viking Longhouse](scenes/the-viking-longhouse/) | A removable roof with carved dragon heads reveals a Viking longhouse interior. | Complete |
 | [Gale Dragon](scenes/gale-dragon/) | A dragon landing on a basalt plinth, successfully printed with supports. | Complete |
+| [Dragon Phone Stand](scenes/dragon-phone-stand/) | Drake holds a cased iPhone 18 Pro Max between its wings. Printed without supports in 5 h 26 min. | Complete |
 
 ## New scene ideas
 
@@ -100,7 +101,6 @@ The dragon series can follow one creature from hatchling to elder. Start with Th
 
 | Scene | Concept |
 | --- | --- |
-| [Dragon Phone Stand](scenes/dragon-phone-stand/brief.md) | A dragon cradles a phone between its wings, with a clear path for a charging cable. |
 | [Castle Dice Tower](scenes/castle-dice-tower/brief.md) | Dice tumble through staggered ramps inside a castle and roll out through the gate into a tray. |
 | [Dragon Headphone Stand](scenes/dragon-headphone-stand/brief.md) | A dragon on a cliff supports a headset on a broad saddle between its wings. |
 | [Rotating Planetary Gear](scenes/rotating-planetary-gear/brief.md) | A hand-driven sun gear turns three planets inside a fixed ring and rotates the carrier. |
@@ -110,6 +110,10 @@ The dragon series can follow one creature from hatchling to elder. Start with Th
 
 <details>
 <summary>Original concepts for the completed scenes</summary>
+
+### Dragon Phone Stand
+
+A dragon cradles a phone between its wings, with a clear path for a charging cable. [Original brief](scenes/dragon-phone-stand/brief.md) · [Model and print notes](scenes/dragon-phone-stand/README.md)
 
 ### The Viking Longhouse
 

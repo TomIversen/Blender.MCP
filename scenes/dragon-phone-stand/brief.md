@@ -1,6 +1,6 @@
 # Dragon Phone Stand
 
-[Scene roadmap](../../ROADMAP.md#functional-prints) · Functional prints
+[Scene roadmap](../../ROADMAP.md#3d-models-for-printing) · Functional prints
 
 A dragon cradles a phone between its wings, with a clear path for a charging cable.
 
