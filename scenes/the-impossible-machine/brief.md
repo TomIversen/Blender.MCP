@@ -1,6 +1,6 @@
 # The Impossible Machine
 
-[Scene roadmap](../../ROADMAP.md#animated-scenes) · Animated scenes
+[Scene roadmap](../../ROADMAP.md#animated-scenes-and-films) · Animated scenes
 
 A chain reaction of marbles, levers and counterweights pours a cup of coffee.
 
