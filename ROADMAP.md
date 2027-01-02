@@ -25,6 +25,7 @@
 
 | Scene | Description | Status |
 | --- | --- | --- |
+| [The Hidden Submarine](scenes/the-hidden-submarine/) | Finch follows a carved sun symbol through glowing kelp to a submerged city. | Complete |
 | [Cabin in a Snow Globe](scenes/snow-globe/) | A tiny cabin with glowing windows, snow-covered spruce trees, falling snow, and an orbiting camera. | Complete |
 | [3D Logo Sign](scenes/logo-sign/) | Turn a name or simple logo into a brushed-metal, glass, or neon sign and animate the lights switching on. | Complete |
 | [Marble Run](scenes/marble-run/) | A marble rolls down a spiral, knocks over dominoes, and rings a bell. | Complete |
@@ -92,7 +93,6 @@ The dragon series can follow one creature from hatchling to elder. Start with Th
 | [The Last Lightkeeper](scenes/the-last-lightkeeper/brief.md) | A keeper climbs a lighthouse staircase to relight the beacon during a storm. | 30 s |
 | [The Clockwork Dragon](scenes/the-clockwork-dragon/brief.md) | A clockwork dragon wakes on a watchmaker’s bench as its spring unwinds. | 25 s |
 | [Northern Lights Express](scenes/northern-lights-express/brief.md) | A night train winds through northern Norway beneath a slowly shifting aurora. | 30 s |
-| [The Hidden Submarine](scenes/the-hidden-submarine/brief.md) | A submarine discovers a submerged city among bioluminescent plants. | 30 s |
 | [The Impossible Machine](scenes/the-impossible-machine/brief.md) | A chain reaction of marbles, levers and counterweights pours a cup of coffee. | 45 s |
 | [A Year in Thirty Seconds](scenes/a-year-in-thirty-seconds/brief.md) | A lone tree beside a lake passes through four seasons in a single view. | 30 s |
 | [The Dragon's Lair](scenes/the-dragons-lair/brief.md) | A camera glides through a treasure cave until a sleeping dragon opens one eye. | 20 s |
@@ -110,6 +110,10 @@ The dragon series can follow one creature from hatchling to elder. Start with Th
 
 <details>
 <summary>Original concepts for the completed scenes</summary>
+
+### The Hidden Submarine
+
+A submarine discovers a submerged city among bioluminescent plants. [Original brief](scenes/the-hidden-submarine/brief.md) · [Film and scene notes](scenes/the-hidden-submarine/README.md)
 
 ### Dragon Phone Stand
 

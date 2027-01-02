@@ -1,6 +1,6 @@
 # The Hidden Submarine
 
-[Scene roadmap](../../ROADMAP.md#animated-scenes) · Animated scenes
+[Scene roadmap](../../ROADMAP.md#animated-scenes-and-films) · Animated scenes
 
 A submarine discovers a submerged city among bioluminescent plants.
 
