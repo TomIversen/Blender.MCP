@@ -21,6 +21,16 @@ The builders share [geometry and lighting tools](flight_tools.py). Each scene gu
 - [Discovery One in Profile](../scenes/discovery-one/README.md) · [discovery-one](discovery-one/build_scene.py)
 - [Serenity at a Desert Outpost](../scenes/serenity-desert-outpost/README.md) · [serenity-desert-outpost](serenity-desert-outpost/build_scene.py)
 
+## The Hidden Submarine
+
+The [builder](the-hidden-submarine/build_scene.py) creates Finch, the kelp forest and the submerged observatory. The [animation](the-hidden-submarine/motion.py) runs for 720 frames at 24 fps. The [shot check](the-hidden-submarine/inspect.py) tests the dome and searchlights across the saved timeline. See the [scene guide](../scenes/the-hidden-submarine/README.md) for the review and export steps.
+
+```powershell
+.\build.ps1 the-hidden-submarine
+.\render.ps1 the-hidden-submarine
+.\verify.ps1 the-hidden-submarine
+```
+
 ## Dragon Phone Stand
 
 The [builder](dragon-phone-stand/build_scene.py) creates a one-piece cradle and a separate cased phone. The [inspector](dragon-phone-stand/inspect.py) exports and checks the STL. See the [print notes](../scenes/dragon-phone-stand/README.md) for the [fit test](dragon-phone-stand/fit.py) and both render commands.

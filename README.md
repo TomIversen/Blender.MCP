@@ -8,6 +8,8 @@ Blender.MCP is a collection of reproducible Blender scenes, from miniature diora
 
 ## In review
 
+[The Hidden Submarine](scenes/the-hidden-submarine/README.md) · [Film](scenes/the-hidden-submarine/the-hidden-submarine.mp4) · [Blender project](scenes/the-hidden-submarine/the-hidden-submarine.blend) · [Still](scenes/the-hidden-submarine/the-hidden-submarine.png)
+
 [The Dragon's Egg](scenes/the-dragons-egg/README.md) · [Print STL](scenes/the-dragons-egg/the-dragons-egg.stl) · [Blender project](scenes/the-dragons-egg/the-dragons-egg.blend) · [Painted](scenes/the-dragons-egg/the-dragons-egg.png) · [Single colour](scenes/the-dragons-egg/the-dragons-egg-single.png)
 
 ## Finished scenes
