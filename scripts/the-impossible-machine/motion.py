@@ -1,5 +1,5 @@
 """The Impossible Machine. One-based frames, counter dimensions in scene units."""
-from math import pi, sin, cos, acos, asin, sqrt
+from math import pi, sin, cos, acos, asin, atan2, sqrt
 import bpy
 from mathutils import Vector
 from scene_tools import key
@@ -7,16 +7,14 @@ from scene_tools import key
 Y=-1.46
 Z=3.7
 R=.235
-STEP=.75
+STEP=.714
 W=.34
-H=.78
+H=.84
 FIRST=-4.04
 N=7
-LAST=FIRST+(N-1)*STEP
+LAST=.46
 BALL=FIRST-W-R
-CONTACT=asin((STEP-W)/H)
-REST=acos(W/STEP)
-LEVER=LAST
+
 CUP=3.76
 POT=6.08
 PZ=3.64
@@ -64,15 +62,34 @@ def ball(f):
             t-=length
     return BALL,Y,z+R
 
+def pivot(i):
+    return LAST if i==N-1 else FIRST+i*STEP
+
 def sugar(i,f):
     start=205+i*12
-    if f<start: return 0
-    if f<start+12: return CONTACT*((f-start)/12)**1.65
-    if i<N-1:
-        # Once the next tile moves, the leading corner stays against its face.
-        next_angle=sugar(i+1,f)
-        return min(REST,next_angle+asin(max(-1,min(1,(STEP*cos(next_angle)-W)/H))))
-    return CONTACT+(pi/2-CONTACT)*ease(f,start+12,301)+.19*ease(f,301,324)
+    if f<=start: return 0
+    if i==N-1:
+        return pi/2*clamp((f-start)/24)**1.6+.19*ease(f,301,324)
+    gap=pivot(i+1)-pivot(i)
+    if f<start+12:
+        return asin((gap-W)/H)*((f-start)/12)**1.65
+    b=sugar(i+1,f)
+    # First the leading tip pushes the back of the next block.
+    if i<N-2 and b<=acos(W/gap):
+        return b+asin((gap*cos(b)-W)/H)
+    if i==N-2:
+        # Across the wider last gap the tip clears the other block.
+        # Continue from the release angle to the stationary wooden runway.
+        release=acos((gap*gap+W*W-H*H)/(2*gap*W))
+        if b<=release:
+            return b+asin((gap*cos(b)-W)/H)
+        angle=atan2(gap-W*cos(release),W*sin(release))
+        t=clamp((b-release)/(pi/2-release))
+        return angle+(pi/2-angle)*t*t
+    # At close spacing the lower back corner of the next block now
+    # supports the underside of this one, even when block six lies flat.
+    return atan2(gap-W*cos(b),W*sin(b))
+
 
 def travel(f):
     return ease(f,333,625)

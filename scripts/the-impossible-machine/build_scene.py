@@ -8,8 +8,8 @@ start=time.perf_counter()
 here=Path(__file__).resolve().parent
 sys.path[:0]=[str(here),str(here.parent)]
 from scene_tools import Stage,key
-from motion import (Y,Z,R,W,H,FIRST,N,STEP,LAST,BALL,CUP,POT,PZ,TURN,DROP,
-                    clamp,ease,spiral,spoon_angle,ball,sugar,travel,tilt,surface,spout,pose,camera)
+from motion import (Y,Z,R,W,H,N,LAST,BALL,CUP,POT,PZ,TURN,DROP,
+                    clamp,ease,spiral,spoon_angle,ball,pivot,sugar,travel,tilt,surface,spout,pose,camera)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 a=Stage('The Impossible Machine | First Light')
 s=a.scene
@@ -170,18 +170,25 @@ for y in [Y-.32,Y+.32]:
 a.lathe('Catch saucer',(BALL,Y,.47),[(.52,0),(.6,.02),(.99,.2),(1,.246),(.92,.247),(.54,.07),(.01,.07)],ivory,64)
 hoop('Gold edge',(BALL,Y,.711),.973,.023,brass)
 for i in range(N):
-    hinge=a.obj('Sugar hinge %d'%i,location=(FIRST+i*STEP,Y,Z))
-    box('Sugar block',(-W/2,0,H/2),(W,.57,H),sugar_mat,.032,hinge)
+    hinge=a.obj('Sugar hinge %d'%i,location=(pivot(i),Y,Z))
+    box('Sugar block',(-W/2,0,H/2),(W,.57,H),sugar_mat,.014,hinge)
     for f in range(204+i*12,326):
         pose(hinge,f,rot=(0,sugar(i,f),0))
 
 
 a.group('03 | Balance, fusee and haulage')
 post(LAST,Y+.45,Z-.51)
-axle((LAST,Y,Z-.085),1.12)
+axle((LAST,Y-.464,Z),.19,.052)
+axle((LAST,Y+.464,Z),.19,.052)
 lever=a.obj('Balance',location=(LAST,Y,Z))
-box('Scale beam',(.73,0,-.083),(1.46,.67,.166),teal,.035,lever)
-box('Scale pan',(.54,0,-.019),(.96,.81,.038),brass,.014,lever)
+# Leave the top face at the pivot height. Two brass feet carry the pan
+# above the beam, so their top faces never compete in the render.
+box('Scale beam',(.78,0,-.26),(1.36,.67,.16),teal,.028,lever)
+box('Scale pan',(.53,0,-.04),(1.04,.81,.08),brass,.014,lever)
+for x in (.21,.84):
+    cyl('Pan foot',(x,0,-.13),.075,.10,brass,lever)
+for y in (-.364,.364):
+    box('Pivot cheek',(.096,y,-.115),(.112,.105,.325),teal,.015,lever,rot=(0,-.69,0))
 for f in range(300,326):
     pose(lever,f,rot=(0,.19*ease(f,301,324),0))
 for x in [1.9]:
@@ -204,10 +211,18 @@ def bob(obj):
     for z in [-.24,-.15,.17]:
         hoop('Weight band',(0,0,z),.32,.022,black,obj)
 bob(weight)
-# A translating stop is pushed off the bottom of the drive weight.
-stop=box('Weight pawl',(2.16,Y,3.992),(.85,.48,.116),satin,.029)
-post(1.68,Y+.43,3.52)
-line('Trip linkage',(1.76,Y+.25,3.58),(1.76,Y+.25,4.02),.055,steel)
+# A sprung swing shelf turns on a rear journal. The spindle ends below
+# the rotating arm and the cap sits above it, never in the shelf path.
+post(1.55,Y+.54,3.53)
+cyl('Shelf bearing',(1.55,Y+.54,3.904),.135,.068,brass)
+stop=a.obj('Shelf spindle',location=(1.55,Y+.54,3.992))
+cyl('Rotating hub',(0,0,0),.14,.108,teal,stop)
+cyl('Shelf bolt',(1.55,Y+.54,4.083),.096,.074,steel,None,'Z',6)
+box('Shelf arm',(.27,-.31,0),(.82,.13,.10),teal,.018,stop,rot=(0,0,-.86))
+box('Weight pawl',(.84,-.54,0),(.84,.53,.116),satin,.024,stop)
+# The pin is fixed to the tipping beam and clears the arm before release.
+box('Trip shoe',(1.39,.286,-.165),(.134,.095,.05),brass,.012,lever)
+cyl('Lock pin',(1.435,.30,.097),.037,.474,steel,lever)
 rope=strand('Lift rope',(2.49,Y,5.92),(0,0,-1))
 # Rear return cable turns through two idlers behind the rails.
 dr=6.06*.59/DROP
@@ -217,8 +232,8 @@ for x,z in [(1.9-dr+.2,1.35),(6.74,1.02)]:
 line('Belt lead',(1.9-dr,1.36,5.92),(1.9-dr,1.36,1.35))
 line('Return line',(1.9-dr+.2,1.36,1.15),(6.74,1.36,1.22))
 draw=strand('Draw line',(6.74,1.36,.82),(-1,0,0))
-for f in range(311,335):
-    pose(stop,f,(2.16,Y+.65*ease(f,311,333),3.992))
+for f in range(319,335):
+    pose(stop,f,rot=(0,0,1.43*ease(f,319,334)))
 for y in [-.66,.66]:
     line('Rail',(-3.84,y,.574),(4.97,y,.574),.062,brass)
     for x in [-3.45,-.51,2.21,4.85]:

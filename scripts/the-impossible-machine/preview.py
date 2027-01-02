@@ -7,12 +7,12 @@ from render_scene import configure_device
 s=bpy.context.scene
 assert s.cycles.device=='GPU'
 configure_device(s,'CUDA')
-s.render.resolution_percentage=20
+s.render.resolution_percentage=35
 s.cycles.samples=4
 s.render.image_settings.file_format='PNG'
 folder=Path(os.environ.get('PREVIEW_DIR','/tmp/coffee-check'))
 folder.mkdir(parents=True,exist_ok=True)
-for f in (1,70,145,205,257,301,347,420,550,625,711,760,841,920,982,1003,1008,1011,1014,1021,1051,1080):
+for f in (301,319,324,326,328,330,332,334,345,370,401,841):
     s.frame_set(f)
     s.render.filepath=str(folder/('check-%d.png'%f))
     t=time.perf_counter()

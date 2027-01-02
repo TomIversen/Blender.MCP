@@ -11,7 +11,7 @@ The silent film is one continuous 45-second shot at 24 fps. The Blender file ope
 | Frames | Action |
 | --- | --- |
 | 1–204 | The spoon tips and the marble follows the spiral. |
-| 205–332 | The sugar pieces fall in sequence and the scale tips. |
+| 205–332 | The sixth block lies flat on the runway. The seventh lands on the raised brass pan. The beam tips and the shelf swings clear. |
 | 333–624 | A weighted pulley draws the carriage along the rails. |
 | 625–912 | The cup trips the latch. The geared pot tilts and the coffee rises. |
 | 913–1080 | The second weight descends, the stream drains and the marble lands. |
@@ -38,11 +38,11 @@ Render the generated project and verify the PNG and MP4 beside it. Both output n
 wsl.exe -d Ubuntu-24.04 -- docker compose run --rm -T blender scenes/the-impossible-machine/the-impossible-machine-generated.blend -P scripts/the-impossible-machine/inspect.py
 ```
 
-The [scene check](../../scripts/the-impossible-machine/inspect.py) reads all 1,080 frames. It compares the nominal contact points and gear angles, checks that the stream reaches the rising surface and tests the ripples against the inside of the cup. It also checks the marble framing at release and landing.
+The [scene check](../../scripts/the-impossible-machine/inspect.py) reads all 1,080 frames. It compares the nominal contact points and gear angles, checks that the stream reaches the rising surface and tests the ripples against the inside of the cup. It also checks the marble framing at release and landing. The verifier checks the gap between the pan and beam and the support under the last two blocks. On frames 300–374 it tests the shelf and arm meshes for intersections with the bolt, bearing, pin, beam and pan.
 
-Build and save took 1.00 s inside Blender 5.2.6 LTS. Cycles on the GPU rendered the 2560 × 1440 PNG in 10.36 s and the 1280 × 720 H.264 film in 15 min 9 s, including Docker startup. Design and scripting time were untracked.
+Build and save took 0.99 s inside Blender 5.2.6 LTS. Cycles on the GPU rendered the 2560 × 1440 PNG in 10.49 s and the 1280 × 720 H.264 film in 15 min 16 s, including Docker startup. Design and scripting time were untracked.
 
-FFprobe counted 1,080 frames at 24 fps. I reviewed 20 frames across the film. Frame 841 matched the composition of the downscaled still (SSIM 0.977).
+FFprobe counted 1,080 frames at 24 fps. I reviewed 24 frames across the film. Frame 841 matched the composition of the downscaled still (SSIM 0.977).
 
 ## Post-processing
 
