@@ -21,6 +21,16 @@ The builders share [geometry and lighting tools](flight_tools.py). Each scene gu
 - [Discovery One in Profile](../scenes/discovery-one/README.md) · [discovery-one](discovery-one/build_scene.py)
 - [Serenity at a Desert Outpost](../scenes/serenity-desert-outpost/README.md) · [serenity-desert-outpost](serenity-desert-outpost/build_scene.py)
 
+## A Year in Thirty Seconds
+
+The [builder](a-year-in-thirty-seconds/build_scene.py) creates a lakeside maple, mountain ridges and the changing light. The [motion script](a-year-in-thirty-seconds/motion.py) animates buds, leaves and petals. The [scene check](a-year-in-thirty-seconds/inspect.py) tests the fixed composition, leaf growth and snow contact. See the [scene guide](../scenes/a-year-in-thirty-seconds/README.md) for seasonal previews and export commands.
+
+```powershell
+.\build.ps1 a-year-in-thirty-seconds
+.\render.ps1 a-year-in-thirty-seconds
+.\verify.ps1 a-year-in-thirty-seconds
+```
+
 ## The Impossible Machine
 
 The [builder](the-impossible-machine/build_scene.py) creates the kitchen and coffee machine. The [motion script](the-impossible-machine/motion.py) controls the chain reaction and camera. The [scene check](the-impossible-machine/inspect.py) tests contacts, gear motion and the pour across 1,080 frames. See the [scene guide](../scenes/the-impossible-machine/README.md) for inspection and export commands.
