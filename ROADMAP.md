@@ -25,6 +25,7 @@
 
 | Scene | Description | Status |
 | --- | --- | --- |
+| [A Year in Thirty Seconds](scenes/a-year-in-thirty-seconds/) | A lone tree beside a lake passes through four seasons in a single view. | Complete |
 | [The Impossible Machine](scenes/the-impossible-machine/) | A red marble topples a row of sugar cubes and sets a clockwork coffee machine in motion. | Complete |
 | [The Hidden Submarine](scenes/the-hidden-submarine/) | Finch follows a carved sun symbol through glowing kelp to a submerged city. | Complete |
 | [Cabin in a Snow Globe](scenes/snow-globe/) | A tiny cabin with glowing windows, snow-covered spruce trees, falling snow, and an orbiting camera. | Complete |
@@ -94,7 +95,6 @@ The dragon series can follow one creature from hatchling to elder. Start with Th
 | [The Last Lightkeeper](scenes/the-last-lightkeeper/brief.md) | A keeper climbs a lighthouse staircase to relight the beacon during a storm. | 30 s |
 | [The Clockwork Dragon](scenes/the-clockwork-dragon/brief.md) | A clockwork dragon wakes on a watchmaker’s bench as its spring unwinds. | 25 s |
 | [Northern Lights Express](scenes/northern-lights-express/brief.md) | A night train winds through northern Norway beneath a slowly shifting aurora. | 30 s |
-| [A Year in Thirty Seconds](scenes/a-year-in-thirty-seconds/brief.md) | A lone tree beside a lake passes through four seasons in a single view. | 30 s |
 | [The Dragon's Lair](scenes/the-dragons-lair/brief.md) | A camera glides through a treasure cave until a sleeping dragon opens one eye. | 20 s |
 
 ### Functional prints
@@ -110,6 +110,10 @@ The dragon series can follow one creature from hatchling to elder. Start with Th
 
 <details>
 <summary>Original concepts for the completed scenes</summary>
+
+### A Year in Thirty Seconds
+
+A lone tree beside a lake passes through four seasons in a single view. [Original brief](scenes/a-year-in-thirty-seconds/brief.md) · [Film and scene notes](scenes/a-year-in-thirty-seconds/README.md)
 
 ### The Impossible Machine
 

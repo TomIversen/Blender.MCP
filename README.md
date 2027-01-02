@@ -8,8 +8,6 @@ Blender.MCP is a collection of reproducible Blender scenes, from miniature diora
 
 ## In review
 
-[A Year in Thirty Seconds](scenes/a-year-in-thirty-seconds/README.md) · [Local film](scenes/a-year-in-thirty-seconds/a-year-in-thirty-seconds.mp4) · [Blender project](scenes/a-year-in-thirty-seconds/a-year-in-thirty-seconds.blend) · [Still](scenes/a-year-in-thirty-seconds/a-year-in-thirty-seconds.png)
-
 [The Dragon's Egg](scenes/the-dragons-egg/README.md) · [Print STL](scenes/the-dragons-egg/the-dragons-egg.stl) · [Blender project](scenes/the-dragons-egg/the-dragons-egg.blend) · [Painted](scenes/the-dragons-egg/the-dragons-egg.png) · [Single colour](scenes/the-dragons-egg/the-dragons-egg-single.png)
 
 ## Finished scenes
@@ -37,6 +35,7 @@ Blender.MCP is a collection of reproducible Blender scenes, from miniature diora
 
 | Scene | What it contains | Files |
 | --- | --- | --- |
+| [A Year in Thirty Seconds](scenes/a-year-in-thirty-seconds/README.md) | A lone tree beside a lake passes through four seasons in a single view. | [Local film](scenes/a-year-in-thirty-seconds/a-year-in-thirty-seconds.mp4) · [Blender project](scenes/a-year-in-thirty-seconds/a-year-in-thirty-seconds.blend) · [Still](scenes/a-year-in-thirty-seconds/a-year-in-thirty-seconds.png) |
 | [The Impossible Machine](scenes/the-impossible-machine/README.md) | A red marble topples a row of sugar cubes and sets a clockwork coffee machine in motion. | [Local film](scenes/the-impossible-machine/the-impossible-machine.mp4) · [Blender project](scenes/the-impossible-machine/the-impossible-machine.blend) · [Still](scenes/the-impossible-machine/the-impossible-machine.png) |
 | [The Hidden Submarine](scenes/the-hidden-submarine/README.md) | Finch follows a carved sun symbol through glowing kelp to a submerged city. | [Local film](scenes/the-hidden-submarine/the-hidden-submarine.mp4) · [Blender project](scenes/the-hidden-submarine/the-hidden-submarine.blend) · [Still](scenes/the-hidden-submarine/the-hidden-submarine.png) |
 | [Animated New Year Card](scenes/animated-new-year-card/README.md) | A paper harbor unfolds as the clock strikes midnight and fireworks light up the fjord. | [Local film](scenes/animated-new-year-card/animated-new-year-card.mp4) · [Blender project](scenes/animated-new-year-card/animated-new-year-card.blend) · [4K still](scenes/animated-new-year-card/animated-new-year-card.png) |

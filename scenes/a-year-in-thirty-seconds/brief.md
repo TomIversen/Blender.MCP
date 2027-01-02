@@ -1,6 +1,6 @@
 # A Year in Thirty Seconds
 
-[Scene roadmap](../../ROADMAP.md#animated-scenes) · Animated scenes
+[Scene roadmap](../../ROADMAP.md#animated-scenes-and-films) · Animated scenes
 
 A lone tree beside a lake passes through four seasons in a single view.
 
