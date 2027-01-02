@@ -8,6 +8,7 @@
 
 | Scene | Description | Status |
 | --- | --- | --- |
+| [Serpent Guards](scenes/serpent-guards/) | Five cobra-helmeted guards stand in formation in a torchlit temple. | Complete |
 | [Matchbox Café](scenes/matchbox-cafe/) | An open matchbox with a café counter, miniature tables, and a matchstick streetlamp outside. | Complete |
 | [Parametric City](scenes/parametric-city/) | Use Geometry Nodes to control the number of blocks, building height, and amount of green space. | Complete |
 | [Room from a Sketch](scenes/room-from-sketch/) | Turn a hand-drawn floor plan into a furnished room that can be viewed from several camera angles. | Complete |
@@ -66,6 +67,7 @@
 
 | Scene | Description | Status |
 | --- | --- | --- |
+| [Serpent Guards](scenes/serpent-guards/README.md#individual-figures) | Five 150 mm figures with individual poses and oval bases. | Complete |
 | [Cinder Dragon](scenes/cinder-dragon/) | A sleeping dragon with folded wings and a curled tail, successfully printed without supports. | Complete |
 | [Ember Dragon](scenes/ember-dragon/) | A seated dragon with swept horns and outstretched wings on a round base. | Complete |
 | [The Viking Longhouse](scenes/the-viking-longhouse/) | A removable roof with carved dragon heads reveals a Viking longhouse interior. | Complete |
@@ -110,6 +112,10 @@ The dragon series can follow one creature from hatchling to elder. Start with Th
 
 <details>
 <summary>Original concepts for the completed scenes</summary>
+
+### Serpent Guards
+
+Five cobra-helmeted guards in a temple and five individual printable figures. [Original brief](scenes/serpent-guards/brief.md) · [Scene and print notes](scenes/serpent-guards/README.md)
 
 ### A Year in Thirty Seconds
 

@@ -21,6 +21,17 @@ The builders share [geometry and lighting tools](flight_tools.py). Each scene gu
 - [Discovery One in Profile](../scenes/discovery-one/README.md) · [discovery-one](discovery-one/build_scene.py)
 - [Serenity at a Desert Outpost](../scenes/serenity-desert-outpost/README.md) · [serenity-desert-outpost](serenity-desert-outpost/build_scene.py)
 
+## Serpent Guards
+
+The [builder](serpent-guards/build_scene.py) creates five guards in individual collections and a temple. The [exporter](serpent-guards/print_models.py) creates and checks five 150 mm figures from the saved project. See the [scene guide](../scenes/serpent-guards/README.md) for the STL preview and individual export options.
+
+```powershell
+.\build.ps1 serpent-guards
+.\render.ps1 serpent-guards -Format Still
+.\verify.ps1 serpent-guards -Format Still
+wsl.exe -d Ubuntu-24.04 --exec docker compose run --rm -T blender scenes/serpent-guards/serpent-guards-generated.blend -P scripts/serpent-guards/print_models.py -- all
+```
+
 ## A Year in Thirty Seconds
 
 The [builder](a-year-in-thirty-seconds/build_scene.py) creates a lakeside maple, mountain ridges and the changing light. The [motion script](a-year-in-thirty-seconds/motion.py) animates buds, leaves and petals. The [scene check](a-year-in-thirty-seconds/inspect.py) tests the fixed composition, leaf growth and snow contact. See the [scene guide](../scenes/a-year-in-thirty-seconds/README.md) for seasonal previews and export commands.

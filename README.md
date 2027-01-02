@@ -18,6 +18,7 @@ Blender.MCP is a collection of reproducible Blender scenes, from miniature diora
 
 | Scene | What it contains | Files |
 | --- | --- | --- |
+| [Serpent Guards](scenes/serpent-guards/README.md) | Five cobra-helmeted guards stand in formation in a torchlit temple. | [Blender](scenes/serpent-guards/serpent-guards.blend) · [Temple still](scenes/serpent-guards/serpent-guards.png) |
 | [Millennium Falcon](scenes/millennium-falcon/README.md) | Classic freighter with a round dish and illuminated engines. | [Blender](scenes/millennium-falcon/millennium-falcon.blend) · [Still](scenes/millennium-falcon/millennium-falcon.png) |
 | [USS Voyager](scenes/uss-voyager/README.md) | Editable starship exterior with three camera views. | [Blender](scenes/uss-voyager/uss-voyager.blend) · [Still](scenes/uss-voyager/uss-voyager.png) |
 | [Matchbox Café](scenes/matchbox-cafe/README.md) | A miniature café in an open matchbox, with a tiled counter, bistro tables, and a matchstick streetlamp. | [Blender](scenes/matchbox-cafe/matchbox-cafe.blend) · [Still](scenes/matchbox-cafe/matchbox-cafe.png) |
@@ -76,6 +77,7 @@ Blender.MCP is a collection of reproducible Blender scenes, from miniature diora
 
 | Scene | What it contains | Files |
 | --- | --- | --- |
+| [Serpent Guards](scenes/serpent-guards/README.md) | Five 150 mm figures with individual poses and oval bases. | [Five STL figures](scenes/serpent-guards/README.md#individual-figures) · [Print preview](scenes/serpent-guards/serpent-guards-prints.png) |
 | [Dragon Phone Stand](scenes/dragon-phone-stand/README.md) | A dragon holds a phone between its wings and hides the charging cable under the base. Printed without supports. | [Print STL](scenes/dragon-phone-stand/dragon-phone-stand.stl) · [Blender project](scenes/dragon-phone-stand/dragon-phone-stand.blend) · [With phone](scenes/dragon-phone-stand/dragon-phone-stand.png) · [Bare stand](scenes/dragon-phone-stand/dragon-phone-stand-single.png) · [Cable route](scenes/dragon-phone-stand/dragon-phone-stand-underside.png) |
 | [The Viking Longhouse](scenes/the-viking-longhouse/README.md) | A removable roof with carved dragon heads reveals a Viking longhouse interior. | [Hall STL](scenes/the-viking-longhouse/the-viking-longhouse-hall.stl) · [Roof STL](scenes/the-viking-longhouse/the-viking-longhouse-roof.stl) · [Blender project](scenes/the-viking-longhouse/the-viking-longhouse.blend) · [Still](scenes/the-viking-longhouse/the-viking-longhouse.png) |
 | [Gale Dragon](scenes/gale-dragon/README.md) | A dragon spreads its wings to land on a small basalt plinth. | [Print STL](scenes/gale-dragon/gale-dragon.stl) · [Blender project](scenes/gale-dragon/gale-dragon.blend) · [Still](scenes/gale-dragon/gale-dragon.png) |
